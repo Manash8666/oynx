@@ -121,15 +121,15 @@ export const Navbar: React.FC = () => {
             </span>
           </a>
 
-          {/* Retina 4K/5K Ready Compliance Badge (Internal Page) */}
+          {/* Retina Display Indicator */}
           <a
             href="/retina-ready"
             onClick={(e) => navigateTo('/retina-ready', e)}
-            className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0e1713] text-[#4ade80] border border-[#22c55e]/30 text-[11px] font-mono hover:bg-[#13221b] hover:border-[#22c55e]/60 transition-colors shadow-sm cursor-pointer"
-            title="ISO/IEC 25010 and Apple Retina Subpixel Calibrated"
+            className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0e1713] text-[#4ade80] border border-[#22c55e]/25 text-[11px] font-mono hover:bg-[#13221b] transition-colors cursor-pointer"
+            title="Calibrated for Apple Retina and 4K/5K displays"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] animate-pulse" />
-            <span className="font-semibold tracking-wide">RETINA 4K/5K READY</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e]" />
+            <span className="font-medium">Retina calibrated</span>
           </a>
 
           {/* Desktop Navigation Links with Segregated Mega-Menus */}

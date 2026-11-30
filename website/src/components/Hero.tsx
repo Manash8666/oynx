@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Terminal, Shield, Zap, ArrowRight, Copy, Check, Sparkles, Download, Layers, Monitor, Cpu, Laptop, Box, RefreshCw } from 'lucide-react'
+import { Terminal, Shield, Zap, ArrowRight, Copy, Check, Download, Layers, Monitor, Cpu, Laptop, Box, RefreshCw, FileCode } from 'lucide-react'
 import { GithubIcon } from './icons'
 
 export const Hero: React.FC = () => {
@@ -18,55 +18,44 @@ export const Hero: React.FC = () => {
   }
 
   const platforms = [
-    { name: 'VS Code', desc: 'Native .vsix for VS Code, Cursor & Windsurf', badge: 'Ready', icon: Box, active: true, href: '/download/onyx-code-1.0.0.vsix' },
-    { name: 'Terminal CLI', desc: 'Run autonomous agent in any shell or CI', badge: 'Active', icon: Terminal, active: true, href: '/download/onyx-windows-x64.zip' },
-    { name: 'Desktop App', desc: 'Standalone IDE with live preview sandbox', badge: 'v1.0', icon: Monitor, active: true, href: '/download/onyx-windows-x64.exe' },
-    { name: 'Local Ollama', desc: '153 tok/s GPU inference with zero data egress', badge: '100% Offline', icon: Cpu, active: true, href: '#byoai' },
-    { name: 'Agent Swarms', desc: 'Autonomous planner, coder & sentry swarm', badge: 'Multi-Agent', icon: Layers, active: true, href: '#live-studio' },
-    { name: 'MotionSites', desc: '70 Living Hero WebGL shaders & UI templates', badge: '70 Templates', icon: Sparkles, active: true, href: '/templates' },
+    { name: 'VS Code', desc: 'Native extension for VS Code, Cursor & Windsurf', badge: 'Ready', icon: Box, active: true, href: '/download/onyx-code-1.0.0.vsix' },
+    { name: 'Terminal CLI', desc: 'Autonomous agent in any terminal or CI pipeline', badge: 'Active', icon: Terminal, active: true, href: '/download/onyx-windows-x64.zip' },
+    { name: 'Desktop App', desc: 'Standalone IDE with shadow worktree isolation', badge: 'v1.0', icon: Monitor, active: true, href: '/download/onyx-windows-x64.exe' },
+    { name: 'Local Ollama', desc: '153 tok/s GPU inference with zero data egress', badge: 'Offline', icon: Cpu, active: true, href: '#byoai' },
+    { name: 'Agent Swarms', desc: 'Autonomous planning, coding, and review swarms', badge: 'Multi-Agent', icon: Layers, active: true, href: '#live-studio' },
+    { name: 'Living Templates', desc: 'Component architectures and interactive UI layouts', badge: '70 Presets', icon: FileCode, active: true, href: '/templates' },
   ]
 
   return (
     <section className="pt-28 sm:pt-32 pb-16 sm:pb-20 px-3 sm:px-6 lg:px-8 relative overflow-hidden grid-lines w-full max-w-full">
-      {/* Ambient Volt / Electric Lime Radial Glow Backdrop */}
-      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[90vw] max-w-[700px] h-[350px] sm:h-[450px] radial-glow-volt pointer-events-none -z-10"></div>
-
       <div className="max-w-6xl mx-auto flex flex-col items-center text-center w-full">
 
         {/* Eyebrow Announcement Pill & Retina Ready Indicator */}
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-6 sm:mb-8 w-full max-w-full px-1">
-          <div className="inline-flex items-center justify-center gap-1.5 sm:gap-2.5 px-3 sm:px-4 py-1.5 rounded-full bg-anthracite-charcoal border border-white/[0.08] text-zinc-300 font-sans text-xs font-medium tracking-micro shadow-sm max-w-full">
-            <span className="w-2 h-2 rounded-full bg-[#d8ff38] animate-pulse shrink-0"></span>
-            <span className="text-[#d8ff38] font-bold shrink-0">AGENT LUCIFER:</span>
-            <span className="text-center sm:text-left text-[11px] sm:text-xs text-zinc-300 truncate max-w-[200px] xs:max-w-none">
-              Quad-Cortex (DeepSeek R1 + Qwen 2.5) • 100% IP
-            </span>
+          <div className="inline-flex items-center justify-center gap-2 px-3 py-1 rounded-md bg-[#111318] border border-white/[0.08] text-zinc-300 font-sans text-xs font-normal">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#d8ff38] shrink-0" />
+            <span className="text-zinc-200 font-medium">Dual-Cortex Engine:</span>
+            <span className="text-zinc-400">DeepSeek R1 + Qwen 2.5 • Open core AGPL-3.0</span>
           </div>
           <a
             href="/retina-ready"
-            className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#0e1713] border border-[#22c55e]/30 text-[11px] sm:text-xs font-mono text-[#4ade80] hover:bg-[#13221b] hover:border-[#22c55e]/60 transition-colors shadow-sm shrink-0"
-            title="Calibrated for Apple Retina, 4K, 5K and 6K Pro Display XDR"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0e1713] border border-[#22c55e]/25 text-[11px] font-mono text-[#4ade80] hover:bg-[#13221b] transition-colors"
+            title="Calibrated for Apple Retina and 4K/5K displays"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] animate-pulse" />
-            <span className="font-semibold tracking-wide">RETINA 4K/5K READY</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e]" />
+            <span className="font-medium">Retina calibrated</span>
           </a>
         </div>
 
-        {/* High-Impact Centered Hero Title (Geist font-bold tracking-tighter leading-[1.05]) */}
-        <h1 className="font-sans text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight sm:tracking-tighter text-white max-w-5xl leading-[1.12] sm:leading-[1.05] mb-5 sm:mb-6 text-balance break-words">
-          The Autonomous AI IDE <br className="hidden sm:inline" />
-          <span className="bg-gradient-to-r from-white via-zinc-200 to-[#d8ff38] bg-clip-text text-transparent">
-            You Actually Own.
-          </span>
+        {/* Hero Title */}
+        <h1 className="font-sans text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white max-w-4xl leading-[1.1] mb-5 sm:mb-6 text-balance">
+          Autonomous engineering IDE <br className="hidden sm:inline" />
+          with in-process compiler verification
         </h1>
 
-        {/* Lead Text (Geist text-lg font-normal leading-[1.5] tracking-lead) */}
-        <p className="font-sans text-sm sm:text-base md:text-lg font-normal leading-[1.55] sm:leading-[1.5] tracking-lead text-zinc-400 max-w-3xl mb-8 sm:mb-10 text-balance px-2">
-          Stop paying 300% SaaS markups and receiving broken code. Powered by <strong className="text-white font-medium">Agent Lucifer Quad-Cortex</strong>, Onyx harmonizes{' '}
-          <strong className="text-white font-medium">DeepSeek AST reasoning</strong>,{' '}
-          <strong className="text-white font-medium">Qwen multimodal UI</strong>,{' '}
-          <strong className="text-white font-medium">Nemotron PRM verification</strong>, and{' '}
-          <strong className="text-white font-medium">AlgoTraders quant finance</strong> with an in-process Tree-Sitter compiler guard and a 100% customer IP guarantee.
+        {/* Lead Text */}
+        <p className="font-sans text-base sm:text-lg font-normal leading-[1.6] text-zinc-400 max-w-2xl mb-8 sm:mb-10 text-balance px-2">
+          Onyx parses and verifies code through 37 embedded Tree-Sitter grammars before writing to disk. Run open-weight models locally on GPU or dispatch to isolated cloud microVMs with zero token markup.
         </p>
 
         {/* Primary Call-to-Action Group */}
@@ -75,28 +64,28 @@ export const Hero: React.FC = () => {
             href="https://app.oynx.si/cloud-agent"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl btn-volt text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-volt-glow transition-all group min-h-[46px]"
+            className="w-full sm:w-auto px-6 sm:px-8 py-3.5 rounded-lg btn-volt text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors min-h-[44px]"
           >
-            <Sparkles className="w-4 h-4 text-[#07080a] group-hover:scale-110 transition-transform" />
-            <span>Launch Cloud IDE (Agent Lucifer)</span>
+            <span>Launch cloud agent</span>
+            <ArrowRight className="w-4 h-4 text-[#07080a]" />
           </a>
 
           <a
             href="/download/onyx-windows-x64.exe"
             download="onyx-windows-x64.exe"
-            className="w-full sm:w-auto px-5 sm:px-6 py-3.5 sm:py-4 rounded-xl bg-anthracite-charcoal hover:bg-anthracite-elevated border border-white/[0.12] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all group min-h-[46px]"
+            className="w-full sm:w-auto px-5 sm:px-6 py-3.5 rounded-lg bg-[#141720] hover:bg-[#1b202c] border border-white/[0.12] text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-colors min-h-[44px]"
           >
-            <Download className="w-4 h-4 text-[#d8ff38] group-hover:translate-y-0.5 transition-transform" />
-            <span>Windows Installer (.exe)</span>
+            <Download className="w-4 h-4 text-zinc-300" />
+            <span>Windows installer (.exe)</span>
           </a>
 
           {/* Quick Install Copy Pill with OS Selector */}
-          <div className="w-full sm:w-auto flex items-center justify-between bg-anthracite-charcoal rounded-xl border border-white/[0.08] px-3 py-2 sm:px-3.5 sm:py-2.5 text-xs font-mono-code text-zinc-300 shadow-sm gap-2 max-w-full overflow-hidden min-h-[46px]">
-            <div className="flex items-center gap-1 bg-anthracite-surface p-0.5 rounded-lg border border-white/[0.04] shrink-0">
+          <div className="w-full sm:w-auto flex items-center justify-between bg-[#111318] rounded-lg border border-white/[0.08] px-3 py-2 text-xs font-mono-code text-zinc-300 gap-2 max-w-full overflow-hidden min-h-[44px]">
+            <div className="flex items-center gap-1 bg-[#181c26] p-0.5 rounded border border-white/[0.04] shrink-0">
               <button
                 type="button"
                 onClick={() => setInstallOs('windows')}
-                className={`px-1.5 sm:px-2 py-0.5 rounded text-[10px] font-sans transition-colors ${installOs === 'windows' ? 'bg-[#d8ff38] text-[#07080a] font-bold' : 'text-zinc-400 hover:text-white'
+                className={`px-1.5 sm:px-2 py-0.5 rounded text-[10px] font-sans transition-colors ${installOs === 'windows' ? 'bg-[#d8ff38] text-[#07080a] font-semibold' : 'text-zinc-400 hover:text-white'
                   }`}
               >
                 Win
@@ -104,17 +93,17 @@ export const Hero: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setInstallOs('posix')}
-                className={`px-1.5 sm:px-2 py-0.5 rounded text-[10px] font-sans transition-colors ${installOs === 'posix' ? 'bg-[#d8ff38] text-[#07080a] font-bold' : 'text-zinc-400 hover:text-white'
+                className={`px-1.5 sm:px-2 py-0.5 rounded text-[10px] font-sans transition-colors ${installOs === 'posix' ? 'bg-[#d8ff38] text-[#07080a] font-semibold' : 'text-zinc-400 hover:text-white'
                   }`}
               >
                 mac/sh
               </button>
             </div>
-            <span className="text-[#d8ff38] font-bold shrink-0">$</span>
-            <span className="text-zinc-200 select-all text-[10px] sm:text-[11px] truncate">{installCmd}</span>
+            <span className="text-zinc-500 font-mono shrink-0">$</span>
+            <span className="text-zinc-200 select-all text-[11px] truncate">{installCmd}</span>
             <button
               onClick={copyToClipboard}
-              className="p-1.5 rounded-lg bg-anthracite-surface hover:bg-anthracite-elevated text-zinc-300 hover:text-white transition-colors flex items-center gap-1 shrink-0 border border-white/[0.06]"
+              className="p-1.5 rounded bg-[#181c26] hover:bg-[#202534] text-zinc-300 hover:text-white transition-colors flex items-center gap-1 shrink-0 border border-white/[0.06]"
               title="Copy install command"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-[#22c55e]" /> : <Copy className="w-3.5 h-3.5" />}
@@ -123,46 +112,46 @@ export const Hero: React.FC = () => {
           </div>
 
           <a
-            href="https://github.com/Manash8666/oynx.git"
+            href="https://github.com/Manash8666/oynx"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto px-4 sm:px-5 py-3 sm:py-3.5 rounded-xl bg-anthracite-surface hover:bg-anthracite-elevated text-white font-semibold text-xs border border-white/[0.08] hover:border-volt/40 transition-all flex items-center justify-center gap-2 min-h-[46px]"
+            className="w-full sm:w-auto px-4 sm:px-5 py-3 rounded-lg bg-[#111318] hover:bg-[#181c26] text-zinc-300 hover:text-white font-medium text-xs border border-white/[0.08] transition-colors flex items-center justify-center gap-2 min-h-[44px]"
           >
             <GithubIcon className="w-4 h-4" />
             <span>GitHub</span>
           </a>
         </div>
 
-      {/* Secondary Download Direct Links */}
+      {/* Secondary Direct Download Links */}
       <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs text-zinc-400 mb-10 font-mono-code px-2">
-        <span className="text-zinc-500 hidden sm:inline">Fast Downloads:</span>
-        <a href="/download/onyx-windows-x64.zip" download="onyx-windows-x64.zip" className="text-zinc-300 hover:text-[#d8ff38] transition-colors underline underline-offset-4">
+        <span className="text-zinc-500 hidden sm:inline">Direct downloads:</span>
+        <a href="/download/onyx-windows-x64.zip" download="onyx-windows-x64.zip" className="text-zinc-300 hover:text-white transition-colors underline underline-offset-4">
           Windows (.zip)
         </a>
         <span className="text-zinc-700">•</span>
-        <a href="/download/onyx-code-1.0.0.vsix" download="onyx-code-1.0.0.vsix" className="text-zinc-300 hover:text-[#d8ff38] transition-colors underline underline-offset-4">
-          VS Code (.vsix)
+        <a href="/download/onyx-code-1.0.0.vsix" download="onyx-code-1.0.0.vsix" className="text-zinc-300 hover:text-white transition-colors underline underline-offset-4">
+          VS Code extension (.vsix)
         </a>
         <span className="text-zinc-700">•</span>
-        <a href="/what-is-onyx" className="text-[#d8ff38] font-bold hover:underline underline-offset-4 flex items-center gap-1">
-          <span>Enterprise Demo & Cockpit</span>
-          <ArrowRight className="w-3 h-3" />
+        <a href="/what-is-onyx" className="text-zinc-200 font-medium hover:text-white hover:underline underline-offset-4 flex items-center gap-1">
+          <span>Interactive demo cockpit</span>
+          <ArrowRight className="w-3 h-3 text-[#d8ff38]" />
         </a>
         <span className="text-zinc-700">•</span>
-        <a href="/templates/" target="_blank" rel="noopener noreferrer" className="text-zinc-300 hover:text-[#d8ff38] hover:underline underline-offset-4 flex items-center gap-1">
-          <span>70 Living Hero UI Templates</span>
-          <ArrowRight className="w-3 h-3" />
+        <a href="/templates/" target="_blank" rel="noopener noreferrer" className="text-zinc-300 hover:text-white hover:underline underline-offset-4 flex items-center gap-1">
+          <span>UI templates</span>
+          <ArrowRight className="w-3 h-3 text-zinc-500" />
         </a>
       </div>
 
-      {/* Use Onyx Everywhere - Platform Availability Bento Grid (2-columns on mobile!) */}
+      {/* Platform Availability Grid */}
       <div id="platforms" className="w-full max-w-6xl mt-2 mb-14 text-left px-1">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 mb-4 px-1">
-          <span className="text-xs uppercase font-mono-code tracking-wider text-zinc-400">
-            Use Onyx Everywhere You Code
+          <span className="text-xs font-mono-code text-zinc-400">
+            Supported environments
           </span>
-          <span className="text-xs font-mono-code text-[#d8ff38]">
-            No Cloud Lock-in • BYOK &amp; Local GPU
+          <span className="text-xs font-mono-code text-zinc-400">
+            Local GPU and self-hosted cloud execution
           </span>
         </div>
 

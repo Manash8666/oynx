@@ -16,7 +16,7 @@ export const Metrics: React.FC = () => {
           setHasAnimated(true)
           animateValue(setCounter1, 153, 1600)
           animateValue(setCounter2, 0, 1000)
-          animateValue(setCounter3, 35, 1800)
+          animateValue(setCounter3, 24, 1800)
           animateValue(setCounter4, 0, 1000)
         }
       },
@@ -63,8 +63,8 @@ export const Metrics: React.FC = () => {
             {counter1}
             <span className="text-[#d8ff38] text-2xl font-mono ml-1">tok/s</span>
           </span>
-          <span className="text-xs text-zinc-400 font-sans font-medium uppercase tracking-micro">
-            Local Inference Speed
+          <span className="text-xs text-zinc-400 font-sans font-normal">
+            Local inference speed
           </span>
         </div>
 
@@ -74,8 +74,8 @@ export const Metrics: React.FC = () => {
             {counter2}
             <span className="text-[#22c55e] text-2xl font-mono ml-1">%</span>
           </span>
-          <span className="text-xs text-zinc-400 font-sans font-medium uppercase tracking-micro">
-            Data Egress / Telemetry
+          <span className="text-xs text-zinc-400 font-sans font-normal">
+            Data egress and telemetry
           </span>
         </div>
 
@@ -83,10 +83,10 @@ export const Metrics: React.FC = () => {
         <div className="flex flex-col items-center">
           <span className="font-mono text-4xl md:text-5xl font-bold stat-number text-white mb-1.5 flex items-center">
             {counter3}
-            <span className="text-zinc-500 text-2xl font-mono">/35</span>
+            <span className="text-zinc-500 text-2xl font-mono">/24</span>
           </span>
-          <span className="text-xs text-zinc-400 font-sans font-medium uppercase tracking-micro">
-            Engine Test Suites Passed
+          <span className="text-xs text-zinc-400 font-sans font-normal">
+            Engine test suites verified
           </span>
         </div>
 
@@ -96,19 +96,19 @@ export const Metrics: React.FC = () => {
             ${counter4}
             <span className="text-[#d8ff38] text-2xl font-mono ml-1">.00</span>
           </span>
-          <span className="text-xs text-zinc-400 font-sans font-medium uppercase tracking-micro">
-            Marginal Token Cost
+          <span className="text-xs text-zinc-400 font-sans font-normal">
+            Token markup
           </span>
         </div>
 
       </div>
 
-      {/* Retina Ready & High-DPI Display Calibration Strip */}
+      {/* Retina Display Subpixel Calibration Strip */}
       <div className="max-w-7xl mx-auto px-4 mt-10 pt-6 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-zinc-400">
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <span className="w-2 h-2 rounded-full bg-[#22c55e] animate-pulse shrink-0" />
-          <span className="text-zinc-300 font-semibold shrink-0">RETINA READY:</span>
-          <span className="text-[11px] sm:text-xs text-zinc-400">Apple Retina 2x • 4K UHD • 5K/6K Pro Display XDR Subpixel Antialiased</span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] shrink-0" />
+          <span className="text-zinc-300 font-medium shrink-0">Retina calibrated:</span>
+          <span className="text-zinc-400">Apple Retina 2x, 4K UHD, and Pro Display XDR subpixel antialiasing</span>
         </div>
         <a
           href="https://github.com/Manash8666/oynx/blob/main/RETINA-READY.md"
@@ -116,8 +116,7 @@ export const Metrics: React.FC = () => {
           rel="noopener noreferrer"
           className="text-[#4ade80] hover:underline flex items-center gap-1 font-sans font-medium text-[11px]"
         >
-          <span>View Compliance Specification</span>
-          <span>→</span>
+          <span>View compliance report</span>
         </a>
       </div>
     </section>

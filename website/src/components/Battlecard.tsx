@@ -148,17 +148,17 @@ export const Battlecard: React.FC = () => {
   const renderCell = (val: string | boolean, isOnyx = false) => {
     if (typeof val === 'boolean') {
       return val ? (
-        <span className={`inline-flex items-center gap-1 font-bold ${isOnyx ? 'text-[#d8ff38]' : 'text-zinc-300'}`}>
+        <span className={`inline-flex items-center gap-1 font-medium ${isOnyx ? 'text-zinc-200' : 'text-zinc-400'}`}>
           <Check className="w-4 h-4 text-[#22c55e]" /> Yes
         </span>
       ) : (
-        <span className="inline-flex items-center gap-1 text-zinc-600 font-medium">
+        <span className="inline-flex items-center gap-1 text-zinc-600 font-normal">
           <X className="w-4 h-4 text-zinc-600" /> No
         </span>
       )
     }
     return (
-      <span className={isOnyx ? 'text-[#d8ff38] font-bold' : 'text-zinc-400'}>
+      <span className={isOnyx ? 'text-zinc-100 font-medium' : 'text-zinc-400 font-normal'}>
         {val}
       </span>
     )
@@ -167,14 +167,14 @@ export const Battlecard: React.FC = () => {
   return (
     <section id="comparison" className="py-24 px-4 max-w-7xl mx-auto">
       <div className="text-center max-w-3xl mx-auto mb-16">
-        <div className="text-[#d8ff38] font-sans text-xs font-medium uppercase tracking-widest mb-3">
-          The Competitive Battlecard
+        <div className="text-xs font-mono text-zinc-400 mb-2">
+          Feature comparison
         </div>
-        <h2 className="font-sans text-3xl sm:text-4xl font-semibold leading-[1.15] tracking-tight text-white mb-4">
-          Why Engineers Are Migrating to Onyx.
+        <h2 className="font-sans text-3xl sm:text-4xl font-semibold leading-[1.15] tracking-tight text-white mb-3">
+          Architecture comparison
         </h2>
         <p className="font-sans text-sm sm:text-base font-normal leading-[1.6] text-zinc-400">
-          Direct technical comparison against cloud-reliant legacy and first-generation AI IDEs.
+          Technical specifications against first-generation AI coding tools
         </p>
       </div>
 
