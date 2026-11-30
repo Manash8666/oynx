@@ -25,24 +25,24 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
   return (
     <div className="relative w-full h-full bg-zinc-950 overflow-hidden select-none">
       {/* Top Toolbar */}
-      <div className="absolute top-4 left-4 z-20 flex items-center gap-2 p-1.5 bg-zinc-900/90 border border-zinc-800 rounded-lg shadow-xl backdrop-blur-md">
+      <div className="absolute top-4 left-4 z-20 flex items-center gap-2 p-1.5 bg-zinc-900/90 border border-white/[0.08] rounded-lg shadow-xl backdrop-blur-md">
         <button
           onClick={() => setMode(mode === 'canvas' ? 'split' : 'canvas')}
-          className="px-2.5 py-1 rounded text-xs font-mono font-medium bg-indigo-600 hover:bg-indigo-500 text-white transition-colors"
+          className="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-white/[0.08] hover:bg-white/[0.12] text-white border border-white/[0.08] transition-colors"
         >
-          {mode === 'canvas' ? 'Split View' : 'Full Canvas'}
+          {mode === 'canvas' ? 'Split view' : 'Full canvas'}
         </button>
-        <div className="h-4 w-px bg-zinc-700" />
+        <div className="h-4 w-px bg-white/[0.08]" />
         <button
           onClick={() => setZoom((z) => Math.min(2.0, z + 0.1))}
-          className="px-2 py-1 rounded hover:bg-zinc-800 text-xs text-zinc-300"
+          className="px-2 py-1 rounded hover:bg-white/[0.04] text-xs text-zinc-300"
         >
           +
         </button>
-        <span className="text-[10px] text-zinc-400 font-mono">{Math.round(zoom * 100)}%</span>
+        <span className="text-[10px] text-zinc-400 font-mono tabular-nums">{Math.round(zoom * 100)}%</span>
         <button
           onClick={() => setZoom((z) => Math.max(0.4, z - 0.1))}
-          className="px-2 py-1 rounded hover:bg-zinc-800 text-xs text-zinc-300"
+          className="px-2 py-1 rounded hover:bg-white/[0.04] text-xs text-zinc-300"
         >
           -
         </button>
@@ -51,7 +51,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
             setZoom(1.0);
             setPan({ x: 0, y: 0 });
           }}
-          className="px-2 py-1 rounded hover:bg-zinc-800 text-xs text-zinc-400"
+          className="px-2 py-1 rounded hover:bg-white/[0.04] text-xs text-zinc-400"
         >
           Reset
         </button>
@@ -82,12 +82,12 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
 
             return (
               <g key={edge.id}>
-                <path d={pathD} fill="none" stroke="#6366f1" strokeWidth="2" strokeDasharray="4 2" />
+                <path d={pathD} fill="none" stroke="rgba(216, 255, 56, 0.4)" strokeWidth="1.5" strokeDasharray="4 2" />
                 {edge.label && (
                   <text
                     x={(x1 + x2) / 2}
                     y={(y1 + y2) / 2 - 5}
-                    fill="#a5b4fc"
+                    fill="#a1a1aa"
                     fontSize="10"
                     textAnchor="middle"
                     className="font-mono"

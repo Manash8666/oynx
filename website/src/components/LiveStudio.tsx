@@ -22,7 +22,7 @@ export class OnyxAuthProvider {
 }`;
 
 import React, { useState, useRef, useEffect } from 'react'
-import { Terminal, Cpu, Sparkles, Shield, Send, CheckCircle2, RotateCcw, Code2, ExternalLink, Bot, Play } from 'lucide-react'
+import { Terminal, Cpu, Sparkles, Shield, Send, CheckCircle2, RotateCcw, Code2, ExternalLink, Bot, Play, Folder, FolderOpen, FileCode, FileText } from 'lucide-react'
 
 export const LiveStudio: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'cloud-ide' | 'terminal' | 'models' | 'canvas' | 'legal'>('cloud-ide')
@@ -170,23 +170,23 @@ export const LiveStudio: React.FC = () => {
     <section id="studio" className="py-24 px-4 bg-anthracite-charcoal/80 border-t border-white/[0.08]">
       <div className="max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="text-[#d8ff38] font-sans text-xs font-medium uppercase tracking-widest mb-3">
-            Interactive Product Preview
+          <div className="text-[#d8ff38] font-mono text-xs font-medium tracking-wide mb-3">
+            Interactive product preview
           </div>
           <h2 className="font-sans text-3xl sm:text-4xl font-semibold leading-[1.15] tracking-tight text-white mb-4">
-            Live Onyx Dev Studio.
+            Live developer workbench
           </h2>
           <p className="font-sans text-sm sm:text-base font-normal leading-[1.6] text-zinc-400">
-            Test the compiler guard, model registry, kinetic creative canvas, and legal compliance gate.
+            Compiler guard, model registry, kinetic creative canvas, and legal compliance gate.
           </p>
         </div>
 
-        {/* IDE Font Schema Switcher - Option B Support */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-8 p-1.5 rounded-2xl bg-anthracite-charcoal max-w-md mx-auto border border-white/[0.08]">
-          <span className="text-[11px] font-sans font-medium text-zinc-400 px-2">IDE Font:</span>
+        {/* IDE Font Schema Switcher */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-8 p-1.5 rounded-xl bg-anthracite-charcoal max-w-md mx-auto border border-white/[0.08]">
+          <span className="text-[11px] font-sans font-medium text-zinc-400 px-2">Editor typography:</span>
           <button
             onClick={() => setFontSchema('standard')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-sans font-medium transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-sans font-medium transition-all ${
               fontSchema === 'standard'
                 ? 'btn-volt font-bold shadow-sm'
                 : 'text-zinc-400 hover:text-white'
@@ -196,21 +196,21 @@ export const LiveStudio: React.FC = () => {
           </button>
           <button
             onClick={() => setFontSchema('agency')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-sans font-medium transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-sans font-medium transition-all ${
               fontSchema === 'agency'
                 ? 'btn-volt font-bold shadow-sm'
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
-            Option B: General Sans + Fragment
+            General Sans + Fragment
           </button>
         </div>
 
         {/* Tab Buttons */}
-        <div className="bg-anthracite-charcoal p-1 sm:p-1.5 rounded-2xl max-w-2xl mx-auto mb-8 flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar border border-white/[0.08] shadow-lg">
+        <div className="bg-anthracite-charcoal p-1 sm:p-1.5 rounded-xl max-w-2xl mx-auto mb-8 flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar border border-white/[0.08]">
           <button
             onClick={() => setActiveTab('cloud-ide')}
-            className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl font-mono-code text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition-all shrink-0 ${
+            className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg font-mono-code text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition-all shrink-0 ${
               activeTab === 'cloud-ide'
                 ? 'btn-volt'
                 : 'text-zinc-400 hover:text-white'
@@ -218,11 +218,11 @@ export const LiveStudio: React.FC = () => {
           >
             <Code2 className="w-3.5 h-3.5" />
             <span>Cloud IDE</span>
-            <span className="text-[10px] bg-[#d8ff38]/20 text-[#d8ff38] px-1.5 py-0.5 rounded font-bold">LIVE</span>
+            <span className="text-[10px] bg-[#d8ff38]/20 text-[#d8ff38] px-1.5 py-0.5 rounded font-mono font-medium">Live</span>
           </button>
           <button
             onClick={() => setActiveTab('terminal')}
-            className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl font-mono-code text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition-all shrink-0 ${
+            className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg font-mono-code text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition-all shrink-0 ${
               activeTab === 'terminal'
                 ? 'btn-volt'
                 : 'text-zinc-400 hover:text-white'
@@ -233,7 +233,7 @@ export const LiveStudio: React.FC = () => {
           </button>
           <button
             onClick={() => setActiveTab('models')}
-            className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl font-mono-code text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition-all shrink-0 ${
+            className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg font-mono-code text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition-all shrink-0 ${
               activeTab === 'models'
                 ? 'btn-volt'
                 : 'text-zinc-400 hover:text-white'
@@ -244,7 +244,7 @@ export const LiveStudio: React.FC = () => {
           </button>
           <button
             onClick={() => setActiveTab('canvas')}
-            className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl font-mono-code text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition-all shrink-0 ${
+            className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg font-mono-code text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition-all shrink-0 ${
               activeTab === 'canvas'
                 ? 'btn-volt'
                 : 'text-zinc-400 hover:text-white'
@@ -255,7 +255,7 @@ export const LiveStudio: React.FC = () => {
           </button>
           <button
             onClick={() => setActiveTab('legal')}
-            className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl font-mono-code text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition-all shrink-0 ${
+            className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg font-mono-code text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition-all shrink-0 ${
               activeTab === 'legal'
                 ? 'btn-volt'
                 : 'text-zinc-400 hover:text-white'
@@ -267,7 +267,7 @@ export const LiveStudio: React.FC = () => {
         </div>
 
         {/* Tab Content Window */}
-        <div className={`max-w-4xl mx-auto bg-anthracite-charcoal rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 md:p-8 border border-white/[0.08] shadow-anthracite-card overflow-hidden w-full max-w-full ${
+        <div className={`max-w-4xl mx-auto bg-anthracite-charcoal rounded-xl p-3.5 sm:p-6 md:p-8 border border-white/[0.08] shadow-anthracite-card overflow-hidden w-full max-w-full ${
           fontSchema === 'agency' ? 'font-ide-sans' : 'font-sans'
         }`}>
           
@@ -276,23 +276,23 @@ export const LiveStudio: React.FC = () => {
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between text-xs font-mono-code text-zinc-400 pb-3 border-b border-white/[0.08] gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#d8ff38] shadow-[0_0_8px_#d8ff38]"></span>
-                  <span className="text-white font-bold">Onyx Cloud IDE</span>
-                  <span className="text-zinc-500">|</span>
-                  <span className="text-zinc-300">Manash8666/oynx @ main</span>
+                  <span className="w-2 h-2 rounded-full bg-[#d8ff38]"></span>
+                  <span className="text-white font-medium">Onyx Cloud IDE</span>
+                  <span className="text-zinc-600">|</span>
+                  <span className="text-zinc-400">Manash8666/oynx @ main</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-[#4ade80] flex items-center gap-1 text-[11px]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80] animate-pulse"></span>
+                  <span className="text-[#4ade80] flex items-center gap-1.5 text-[11px]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#4ade80]"></span>
                     Firecracker microVM: Online
                   </span>
                   <a
                     href="https://app.oynx.si/cloud-agent"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#d8ff38] hover:underline flex items-center gap-1 font-semibold text-[11px]"
+                    className="text-[#d8ff38] hover:underline flex items-center gap-1 font-medium text-[11px]"
                   >
-                    <span>Launch Full Cloud IDE</span>
+                    <span>Launch full cloud IDE</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
@@ -301,22 +301,22 @@ export const LiveStudio: React.FC = () => {
               {/* Role Architecture & Token Allocation Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 p-2.5 rounded-xl bg-[#0b0e14] border border-white/[0.08] text-xs font-mono-code mb-3">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-zinc-500 text-[10px] uppercase font-bold mr-1">Role:</span>
+                  <span className="text-zinc-500 text-[10px] font-mono mr-1">Role:</span>
                   {[
-                    { id: 'generation', label: '⚡ Code Gen' },
-                    { id: 'qa', label: '🧪 QA & Tests' },
-                    { id: 'code_review', label: '🛡️ Code Review' },
-                    { id: 'bug_fixing', label: '🩹 Bug Fixing' },
-                    { id: 'live_testing', label: '🔄 Live Testing' },
+                    { id: 'generation', label: 'Code generation' },
+                    { id: 'qa', label: 'QA & tests' },
+                    { id: 'code_review', label: 'Code review' },
+                    { id: 'bug_fixing', label: 'Bug fixing' },
+                    { id: 'live_testing', label: 'Live testing' },
                   ].map((r) => (
                     <button
                       key={r.id}
                       type="button"
                       onClick={() => setStudioRole(r.id as any)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all ${
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all ${
                         studioRole === r.id
-                          ? 'bg-[#d8ff38] text-[#07080a] shadow-sm font-bold'
-                          : 'bg-[#12151d] text-zinc-400 hover:text-white border border-white/[0.06]'
+                          ? 'bg-[#d8ff38] text-[#07080a] font-semibold'
+                          : 'bg-white/[0.04] text-zinc-400 hover:text-white border border-white/[0.06]'
                       }`}
                     >
                       {r.label}
@@ -336,16 +336,16 @@ export const LiveStudio: React.FC = () => {
                     <option value="go">Go 1.23 (Goroutines)</option>
                   </select>
 
-                  <div className="px-2.5 py-1 rounded-lg bg-[#162215] text-[#4ade80] border border-[#22c55e]/30 text-[11px] font-bold">
+                  <div className="px-2.5 py-1 rounded-lg bg-white/[0.04] text-zinc-300 border border-white/[0.08] text-[11px] font-mono tabular-nums">
                     {studioRole === 'qa'
-                      ? '24,300 Tokens (9.5% Window)'
+                      ? '24,300 tokens (9.5% window)'
                       : studioRole === 'code_review'
-                      ? '27,000 Tokens (10.5% Window)'
+                      ? '27,000 tokens (10.5% window)'
                       : studioRole === 'bug_fixing'
-                      ? '16,200 Tokens (6.3% Window)'
+                      ? '16,200 tokens (6.3% window)'
                       : studioRole === 'live_testing'
-                      ? '36,000 Tokens (14.1% Window)'
-                      : '18,000 Tokens (7.0% Window)'}
+                      ? '36,000 tokens (14.1% window)'
+                      : '18,000 tokens (7.0% window)'}
                   </div>
                 </div>
               </div>
@@ -375,58 +375,76 @@ export const LiveStudio: React.FC = () => {
               </div>
 
               {/* 3-Column Browser Workbench */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-3 h-auto md:h-[420px] rounded-2xl overflow-hidden border border-white/[0.08] bg-[#07080a]">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-3 h-auto md:h-[420px] rounded-xl overflow-hidden border border-white/[0.08] bg-[#07080a]">
                 {/* Explorer Column */}
                 <div className="hidden md:flex md:col-span-3 flex-col border-r border-white/[0.06] bg-[#0b0d12] p-3 text-xs font-mono-code overflow-y-auto">
-                  <div className="text-[10px] uppercase font-bold tracking-wider text-zinc-500 mb-2 flex justify-between">
+                  <div className="text-[10px] uppercase font-mono tracking-wider text-zinc-500 mb-2 flex justify-between">
                     <span>Files</span>
-                    <span className="text-[#d8ff38]">Onyx Core</span>
+                    <span className="text-[#d8ff38]">Onyx core</span>
                   </div>
                   <div className="space-y-1 text-zinc-400">
-                    <div className="text-zinc-300 font-semibold flex items-center gap-1.5">
-                      <span>▾</span> <span>📂 src</span>
+                    <div className="text-zinc-300 font-medium flex items-center gap-1.5">
+                      <FolderOpen className="w-3.5 h-3.5 text-zinc-400" />
+                      <span>src</span>
                     </div>
                     <div className="pl-3 space-y-1">
-                      <div className="text-zinc-400 font-medium flex items-center gap-1.5">
-                        <span>▾</span> <span>📁 auth</span>
+                      <div className="text-zinc-400 font-normal flex items-center gap-1.5">
+                        <Folder className="w-3.5 h-3.5 text-zinc-500" />
+                        <span>auth</span>
                       </div>
                       <div className="pl-3 space-y-1">
                         <div
                           onClick={() => setIdeActiveFile('src/auth/provider.ts')}
                           className={`flex items-center justify-between px-2 py-1 rounded cursor-pointer ${
-                            ideActiveFile === 'src/auth/provider.ts' ? 'bg-[#d8ff38]/10 text-white font-bold' : 'hover:bg-white/[0.03]'
+                            ideActiveFile === 'src/auth/provider.ts' ? 'bg-[#d8ff38]/10 text-white font-medium' : 'hover:bg-white/[0.03]'
                           }`}
                         >
-                          <span>📄 provider.ts</span>
-                          <span className="text-[#d8ff38] text-[9px]">MOD</span>
+                          <span className="flex items-center gap-1.5">
+                            <FileCode className="w-3 h-3 text-[#d8ff38]" />
+                            <span>provider.ts</span>
+                          </span>
+                          <span className="text-[#d8ff38] text-[9px] font-mono">mod</span>
                         </div>
                         <div
                           onClick={() => setIdeActiveFile('src/auth/jwt.ts')}
                           className={`flex items-center px-2 py-1 rounded cursor-pointer ${
-                            ideActiveFile === 'src/auth/jwt.ts' ? 'bg-[#d8ff38]/10 text-white font-bold' : 'hover:bg-white/[0.03]'
+                            ideActiveFile === 'src/auth/jwt.ts' ? 'bg-[#d8ff38]/10 text-white font-medium' : 'hover:bg-white/[0.03]'
                           }`}
                         >
-                          <span>📄 jwt.ts</span>
+                          <span className="flex items-center gap-1.5">
+                            <FileCode className="w-3 h-3 text-zinc-400" />
+                            <span>jwt.ts</span>
+                          </span>
                         </div>
                       </div>
                     </div>
-                    <div className="text-zinc-300 font-semibold flex items-center gap-1.5 pt-1">
-                      <span>▾</span> <span>📂 tests</span>
+                    <div className="text-zinc-300 font-medium flex items-center gap-1.5 pt-1">
+                      <Folder className="w-3.5 h-3.5 text-zinc-400" />
+                      <span>tests</span>
                     </div>
                     <div className="pl-3 space-y-1">
                       <div
                         onClick={() => setIdeActiveFile('tests/auth.test.ts')}
                         className={`flex items-center justify-between px-2 py-1 rounded cursor-pointer ${
-                          ideActiveFile === 'tests/auth.test.ts' ? 'bg-[#d8ff38]/10 text-white font-bold' : 'hover:bg-white/[0.03]'
+                          ideActiveFile === 'tests/auth.test.ts' ? 'bg-[#d8ff38]/10 text-white font-medium' : 'hover:bg-white/[0.03]'
                         }`}
                       >
-                        <span>🧪 auth.test.ts</span>
-                        <span className="text-[#4ade80] text-[9px]">PASS</span>
+                        <span className="flex items-center gap-1.5">
+                          <FileText className="w-3 h-3 text-[#4ade80]" />
+                          <span>auth.test.ts</span>
+                        </span>
+                        <span className="text-[#4ade80] text-[9px] font-mono">pass</span>
                       </div>
                     </div>
                     <div className="pt-2 border-t border-white/[0.05] text-[11px] space-y-1">
-                      <div className="px-2 py-0.5 text-zinc-500">📄 package.json</div>
-                      <div className="px-2 py-0.5 text-zinc-500">📄 onyx.config.ts</div>
+                      <div className="px-2 py-0.5 text-zinc-500 flex items-center gap-1.5">
+                        <FileText className="w-3 h-3 text-zinc-600" />
+                        <span>package.json</span>
+                      </div>
+                      <div className="px-2 py-0.5 text-zinc-500 flex items-center gap-1.5">
+                        <FileText className="w-3 h-3 text-zinc-600" />
+                        <span>onyx.config.ts</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -435,8 +453,8 @@ export const LiveStudio: React.FC = () => {
                 <div className={`${mobileStudioView === 'editor' ? 'flex' : 'hidden'} md:flex col-span-1 md:col-span-5 flex-col bg-[#07080a] border-r border-white/[0.06] overflow-hidden h-[340px] md:h-auto`}>
                   <div className="flex items-center justify-between bg-[#0d0f14] px-3 py-1.5 border-b border-white/[0.06] text-xs font-mono-code text-zinc-400">
                     <div className="flex items-center gap-2">
-                      <span className="text-[#d8ff38]">📄</span>
-                      <span className="text-white font-semibold">{ideActiveFile.split('/').pop()}</span>
+                      <FileCode className="w-3.5 h-3.5 text-[#d8ff38]" />
+                      <span className="text-white font-medium">{ideActiveFile.split('/').pop()}</span>
                     </div>
                     <span className="text-[10px] text-zinc-500">TypeScript 5.8 · UTF-8</span>
                   </div>
@@ -456,27 +474,27 @@ export const LiveStudio: React.FC = () => {
                   <div className="flex items-center justify-between bg-[#0e1017] px-3 py-2 border-b border-white/[0.08]">
                     <div className="flex items-center gap-1.5">
                       <Bot className="w-3.5 h-3.5 text-[#d8ff38]" />
-                      <span className="text-white font-bold text-[11px]">Onyx Agent</span>
+                      <span className="text-white font-medium text-[11px]">Onyx Agent</span>
                     </div>
-                    <span className="text-[9px] bg-[#d8ff38]/15 text-[#d8ff38] px-1.5 py-0.5 rounded font-bold">
+                    <span className="text-[9px] bg-white/[0.06] text-zinc-300 px-1.5 py-0.5 rounded font-mono">
                       Claude 3.7 Sonnet
                     </span>
                   </div>
 
                   <div className="flex-1 p-3 overflow-y-auto space-y-2.5 text-[11px]">
                     {/* User Prompt */}
-                    <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-zinc-200">
-                      <span className="text-zinc-500 text-[10px] block mb-1">USER OBJECTIVE</span>
+                    <div className="p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06] text-zinc-200">
+                      <span className="text-zinc-500 text-[10px] block mb-1 font-mono uppercase">User objective</span>
                       Audit our auth layer, implement Google, GitHub, Claude, and Org SSO with JWT rotation, and write tests.
                     </div>
 
                     {/* Agent Thinking Accordion */}
-                    <div className="rounded-xl border border-white/[0.06] bg-black/40 overflow-hidden">
+                    <div className="rounded-lg border border-white/[0.06] bg-black/40 overflow-hidden">
                       <div
                         onClick={() => setIdeThinkingOpen(!ideThinkingOpen)}
-                        className="px-2.5 py-1.5 text-[10px] text-zinc-400 font-bold flex justify-between items-center cursor-pointer hover:text-white"
+                        className="px-2.5 py-1.5 text-[10px] text-zinc-400 font-mono flex justify-between items-center cursor-pointer hover:text-white"
                       >
-                        <span>🧠 Thought for 4.2 seconds</span>
+                        <span>Thought for 4.2 seconds</span>
                         <span>{ideThinkingOpen ? '▾' : '▸'}</span>
                       </div>
                       {ideThinkingOpen && (
@@ -492,16 +510,16 @@ export const LiveStudio: React.FC = () => {
                     {/* Tool Call Pills */}
                     <div className="space-y-1.5">
                       <div className="p-2 rounded-lg bg-white/[0.02] border border-white/[0.06] flex items-center justify-between">
-                        <span className="text-zinc-300 flex items-center gap-1">
-                          <span className="text-[#d8ff38]">⚡</span> FileEdit: provider.ts
+                        <span className="text-zinc-300 flex items-center gap-1.5">
+                          <Code2 className="w-3 h-3 text-[#d8ff38]" /> FileEdit: provider.ts
                         </span>
-                        <span className="text-[#4ade80] text-[10px] font-bold">+48 -12</span>
+                        <span className="text-[#4ade80] text-[10px] font-mono">+48 -12</span>
                       </div>
                       <div className="p-2 rounded-lg bg-white/[0.02] border border-white/[0.06] flex items-center justify-between">
                         <span className="text-zinc-300 flex items-center gap-1">
                           <Play className="w-3 h-3 text-[#4ade80]" /> bun test auth.test.ts
                         </span>
-                        <span className="text-[#4ade80] text-[10px] font-bold">2 PASS</span>
+                        <span className="text-[#4ade80] text-[10px] font-mono">2 pass</span>
                       </div>
                     </div>
 
@@ -536,15 +554,15 @@ export const LiveStudio: React.FC = () => {
           {activeTab === 'terminal' && (
             <div className="space-y-4">
               <div className="flex items-center justify-between text-xs font-mono-code text-zinc-400 pb-3 border-b border-white/[0.08]">
-                <span>Terminal Sandbox Execution</span>
+                <span>Terminal sandbox execution</span>
                 <span className="text-[#22c55e] flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#22c55e] animate-pulse"></span>
-                  Local Daemon Online (127.0.0.1:11434)
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e]"></span>
+                  Local daemon online (127.0.0.1:11434)
                 </span>
               </div>
               <div
                 ref={logContainerRef}
-                className="bg-anthracite-base p-5 rounded-2xl font-mono-code text-xs text-zinc-300 space-y-2 h-64 overflow-y-auto border border-white/[0.08]"
+                className="bg-anthracite-base p-5 rounded-xl font-mono-code text-xs text-zinc-300 space-y-2 h-64 overflow-y-auto border border-white/[0.08]"
               >
                 {terminalLogs.map((log, idx) => (
                   <p key={idx} className="leading-relaxed">
@@ -561,7 +579,7 @@ export const LiveStudio: React.FC = () => {
                   </p>
                 ))}
                 {isExecuting && (
-                  <p className="text-zinc-500 animate-pulse">
+                  <p className="text-zinc-400">
                     [daemon] Synthesizing AST micro-patch &amp; checking in-process compiler...
                   </p>
                 )}
@@ -577,7 +595,7 @@ export const LiveStudio: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isExecuting}
-                  className="px-6 py-3 rounded-xl btn-volt font-mono-code text-xs font-bold whitespace-nowrap transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                  className="px-6 py-3 rounded-xl btn-volt font-mono-code text-xs font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 disabled:opacity-50"
                 >
                   <Send className="w-3.5 h-3.5 text-[#07080a]" />
                   <span>Execute</span>
@@ -590,34 +608,34 @@ export const LiveStudio: React.FC = () => {
           {activeTab === 'models' && (
             <div className="space-y-6">
               <div className="text-xs font-mono-code text-zinc-400 pb-3 border-b border-white/[0.08] flex justify-between">
-                <span>Supported Model Architecture</span>
-                <span className="text-[#d8ff38]">100% Permissive Open Weights</span>
+                <span>Supported model architecture</span>
+                <span className="text-[#d8ff38]">Permissive open weights</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono-code">
                 <div className="p-4 rounded-xl bg-anthracite-surface border border-white/[0.08]">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="text-white font-bold">qwen2.5-coder:1.5b</span>
-                    <span className="text-[#d8ff38]">Offline Local</span>
+                    <span className="text-white font-medium">qwen2.5-coder:1.5b</span>
+                    <span className="text-[#d8ff38]">Offline local</span>
                   </div>
                   <p className="text-zinc-400 text-[11px]">Primary zero-latency autocomplete. 150+ tok/s. $0 marginal cost.</p>
                 </div>
                 <div className="p-4 rounded-xl bg-anthracite-surface border border-white/[0.08]">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="text-white font-bold">DeepSeek-R1</span>
-                    <span className="text-[#22c55e]">Cloud Swarm</span>
+                    <span className="text-white font-medium">DeepSeek-R1</span>
+                    <span className="text-[#22c55e]">Cloud swarm</span>
                   </div>
                   <p className="text-zinc-400 text-[11px]">Frontier reasoning for deep multi-file architectural refactoring.</p>
                 </div>
                 <div className="p-4 rounded-xl bg-anthracite-surface border border-white/[0.08]">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="text-white font-bold">Qwen 2.5 Coder 32B</span>
+                    <span className="text-white font-medium">Qwen 2.5 Coder 32B</span>
                     <span className="text-white">Local / Cloud</span>
                   </div>
                   <p className="text-zinc-400 text-[11px]">HumanEval: 92.7% • 128k context window • Pretrained on 5.5T tokens across 92 languages.</p>
                 </div>
                 <div className="p-4 rounded-xl bg-anthracite-surface border border-white/[0.08]">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="text-white font-bold">Google Gemma 2 &amp; Nemotron</span>
+                    <span className="text-white font-medium">Google Gemma 2 &amp; Nemotron</span>
                     <span className="text-zinc-300">Permissive</span>
                   </div>
                   <p className="text-zinc-400 text-[11px]">Fast instruction following and specialized code explanations.</p>
@@ -630,10 +648,10 @@ export const LiveStudio: React.FC = () => {
           {activeTab === 'canvas' && (
             <div className="space-y-4">
               <div className="text-xs font-mono-code text-zinc-400 pb-3 border-b border-white/[0.08] flex justify-between">
-                <span>MotionSites Generative UI &amp; Creative Canvas</span>
-                <span className="text-[#d8ff38]">HTML5 Kinetic Engine</span>
+                <span>MotionSites generative UI &amp; creative canvas</span>
+                <span className="text-[#d8ff38]">HTML5 kinetic engine</span>
               </div>
-              <div className="h-64 rounded-2xl bg-anthracite-base relative overflow-hidden border border-white/[0.08] cursor-pointer">
+              <div className="h-64 rounded-xl bg-anthracite-base relative overflow-hidden border border-white/[0.08] cursor-pointer">
                 <canvas ref={canvasRef} className="w-full h-full block"></canvas>
                 <div className="absolute bottom-3 left-3 text-[11px] font-mono-code text-zinc-400 bg-anthracite-charcoal/90 px-2.5 py-1 rounded-md border border-white/[0.08]">
                   Interactive kinetic particle web (Click to disperse particles)
@@ -646,39 +664,39 @@ export const LiveStudio: React.FC = () => {
           {activeTab === 'legal' && (
             <div className="space-y-4">
               <div className="text-xs font-mono-code text-zinc-400 pb-3 border-b border-white/[0.08] flex justify-between">
-                <span>Real-Time Legal Compliance Guard</span>
-                <span className="text-[#22c55e]">Automated AST Gate (check:legal)</span>
+                <span>Real-time legal compliance guard</span>
+                <span className="text-[#22c55e]">Automated AST gate (check:legal)</span>
               </div>
               {isAuditing ? (
-                <div className="p-5 rounded-2xl bg-anthracite-surface border border-volt/30 text-xs font-mono-code text-zinc-300 space-y-1.5 animate-pulse">
-                  <p className="text-[#d8ff38] font-bold">[audit:running] Scanning Monorepo AST &amp; Licensing Boundaries...</p>
-                  <p className="text-zinc-400">[1/4] Auditing 36 package manifests for copyleft viral contagion... 0 HAZARDS</p>
-                  <p className="text-zinc-400">[2/4] Verifying 699 dependencies against permissive whitelist... 100% PERMISSIVE</p>
-                  <p className="text-zinc-400">[3/4] Inspecting 6,369 source files for CFAA compliance... CLEARED</p>
-                  <p className="text-zinc-400">[4/4] Validating Dual-Licensing boundary (AGPL-3.0 + EULA)... CERTIFIED</p>
+                <div className="p-5 rounded-xl bg-anthracite-surface border border-volt/30 text-xs font-mono-code text-zinc-300 space-y-1.5">
+                  <p className="text-[#d8ff38] font-medium">[audit:running] Scanning Monorepo AST &amp; Licensing Boundaries...</p>
+                  <p className="text-zinc-400">[1/4] Auditing 36 package manifests for copyleft viral contagion... 0 hazards</p>
+                  <p className="text-zinc-400">[2/4] Verifying 699 dependencies against permissive whitelist... 100% permissive</p>
+                  <p className="text-zinc-400">[3/4] Inspecting 6,369 source files for CFAA compliance... Cleared</p>
+                  <p className="text-zinc-400">[4/4] Validating Dual-Licensing boundary (AGPL-3.0 + EULA)... Certified</p>
                 </div>
               ) : (
-                <div className="p-5 rounded-2xl bg-anthracite-surface border border-[#22c55e]/30 text-xs font-mono-code text-zinc-300 space-y-1.5">
-                  <p className="font-bold flex items-center gap-2 text-[#22c55e]">
+                <div className="p-5 rounded-xl bg-anthracite-surface border border-[#22c55e]/30 text-xs font-mono-code text-zinc-300 space-y-1.5">
+                  <p className="font-medium flex items-center gap-2 text-[#22c55e]">
                     <CheckCircle2 className="w-4 h-4 text-[#22c55e]" />
-                    AUDIT CERTIFICATION PASSED (AGPL-3.0 &amp; ENTERPRISE EULA CERTIFIED)
+                    Audit certification passed (AGPL-3.0 &amp; Enterprise EULA certified)
                   </p>
                   <p className="text-zinc-300">- Monorepo manifests: <strong>36 packages verified</strong> (0 copyleft hazards)</p>
                   <p className="text-zinc-300">- Dependency tree: <strong>699 dependencies verified</strong> (MIT / Apache-2.0 / BSD)</p>
                   <p className="text-zinc-300">- Source codebase: <strong>6,369 files scanned</strong> (0 unauthorized web scrapers)</p>
-                  <p className="text-zinc-300">- Licensing boundary: <strong>Dual-License AGPL-3.0 Core + Closed-Source EULA</strong></p>
-                  <p className="text-[#d8ff38] font-semibold pt-1 border-t border-white/[0.06]">
-                    GUARANTEE: 100% exclusive customer copyright &amp; ownership over all generated code.
+                  <p className="text-zinc-300">- Licensing boundary: <strong>Dual-license AGPL-3.0 core + enterprise EULA</strong></p>
+                  <p className="text-[#d8ff38] font-medium pt-1 border-t border-white/[0.06]">
+                    Guarantee: Customer retains full copyright and ownership of all generated code.
                   </p>
                 </div>
               )}
               <button
                 onClick={handleRunLegalAudit}
                 disabled={isAuditing}
-                className="w-full py-3 rounded-xl btn-volt font-mono-code text-xs font-bold transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-3 rounded-xl btn-volt font-mono-code text-xs font-semibold transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 <RotateCcw className={`w-3.5 h-3.5 text-[#07080a] ${isAuditing ? 'animate-spin' : ''}`} />
-                <span>Re-run Real-Time Monorepo Compliance Audit</span>
+                <span>Re-run compliance audit</span>
               </button>
             </div>
           )}

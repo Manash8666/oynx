@@ -42,12 +42,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ registry, isOpen
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bg-zinc-900 border border-zinc-800 rounded-xl shadow-2xl overflow-hidden flex flex-col"
+        className="w-full max-w-2xl bg-zinc-950 border border-white/[0.08] rounded-xl shadow-2xl overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-3 border-b border-zinc-800 flex items-center gap-2">
-          <span className="text-xs px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 font-mono">
-            {mode.toUpperCase()}
+        <div className="p-3 border-b border-white/[0.08] flex items-center gap-2">
+          <span className="text-[11px] px-2 py-0.5 rounded-md bg-white/[0.04] text-zinc-400 font-mono border border-white/[0.06]">
+            {mode}
           </span>
           <input
             autoFocus
@@ -73,23 +73,23 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ registry, isOpen
           />
         </div>
 
-        <div className="max-h-96 overflow-y-auto p-1 divide-y divide-zinc-800/40">
+        <div className="max-h-96 overflow-y-auto p-1 divide-y divide-white/[0.04]">
           {commands.map((cmd, idx) => (
             <div
               key={cmd.id}
               onClick={() => handleSelect(cmd)}
               className={`flex items-center justify-between px-3 py-2 text-xs rounded-lg cursor-pointer transition-colors ${
-                idx === selectedIndex ? 'bg-indigo-600/30 text-indigo-300' : 'text-zinc-300 hover:bg-zinc-800/50'
+                idx === selectedIndex ? 'bg-white/[0.08] text-white font-medium' : 'text-zinc-300 hover:bg-white/[0.03]'
               }`}
             >
               <div className="flex flex-col">
-                <span className="font-medium">{cmd.title}</span>
+                <span>{cmd.title}</span>
                 {cmd.category && <span className="text-[10px] text-zinc-500">{cmd.category}</span>}
               </div>
               {cmd.keybinding && (
-                <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 border border-zinc-700/50">
+                <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/[0.04] text-zinc-400 border border-white/[0.08]">
                   {cmd.keybinding}
-                </span>
+                </kbd>
               )}
             </div>
           ))}

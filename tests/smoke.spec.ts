@@ -186,7 +186,7 @@ test.describe('End-to-End Client-to-Backend State Mutation', () => {
     }
 
     // 4. Verify 5-Minute Live Executive Demo Walkthrough (authoritative live demo, zero first-person script quotes)
-    await expect(page.locator('text=The 5-Minute Live Executive Walkthrough.')).toBeVisible();
+    await expect(page.getByRole('heading', { name: /executive walkthrough/i })).toBeVisible();
     await expect(page.locator('text=STAGE 01 · 60s')).toBeVisible();
     await expect(page.locator('text=STAGE 05 · 60s')).toBeVisible();
     await expect(page.locator('text=Eliminating the 300% SaaS Token Tax')).toBeVisible();

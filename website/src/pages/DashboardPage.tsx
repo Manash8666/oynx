@@ -10,7 +10,7 @@ export const DashboardPage: React.FC = () => {
         <div className="flex items-center gap-6">
           <a href="/" className="flex items-center gap-2.5">
             <OnyxLogo className="w-7 h-7 text-[#d8ff38]" />
-            <span className="font-bold text-lg tracking-tight font-mono">ONYX CLOUD</span>
+            <span className="font-semibold text-lg tracking-tight font-mono">Onyx Cloud</span>
           </a>
           <div className="hidden md:flex items-center gap-4 text-xs font-mono text-zinc-400">
             <a href="/dashboard" className="text-white hover:text-[#d8ff38] transition-colors">Overview</a>
@@ -20,15 +20,15 @@ export const DashboardPage: React.FC = () => {
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#122418] border border-[#22c55e]/30 text-[#22c55e] text-xs font-mono">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] animate-pulse" />
-            <span>Firecracker uVM Active</span>
+          <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-zinc-300 text-xs font-mono">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e]" />
+            <span>Firecracker microVM online</span>
           </div>
           <a
             href="https://app.oynx.si/cloud-agent"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#d8ff38] text-[#07080a] text-xs font-bold font-mono hover:bg-[#cbf52b] transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#d8ff38] text-[#07080a] text-xs font-semibold font-mono hover:bg-[#cbf52b] transition-all"
           >
-            <span>Launch Workbench</span>
+            <span>Launch workbench</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -37,26 +37,26 @@ export const DashboardPage: React.FC = () => {
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Welcome Banner */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#0b0e14] border border-white/[0.08] relative overflow-hidden">
+        <div className="p-6 sm:p-8 rounded-xl bg-[#0b0e14] border border-white/[0.08] relative overflow-hidden">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#162e24] text-[#22c55e] text-xs font-mono mb-3">
-                <Activity className="w-3.5 h-3.5" />
-                <span>WORKSPACE ID: ONYX-PROD-01</span>
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-zinc-300 text-xs font-mono mb-3">
+                <Activity className="w-3.5 h-3.5 text-[#d8ff38]" />
+                <span>Workspace: onyx-prod-01</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                Enterprise Cloud Engineering Dashboard
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+                Enterprise cloud engineering dashboard
               </h1>
-              <p className="text-xs sm:text-sm text-zinc-400 mt-1 max-w-2xl">
+              <p className="text-xs sm:text-sm text-zinc-400 mt-1 max-w-2xl leading-relaxed">
                 Real-time telemetries across Agent Lucifer quad-cortex execution, in-process Tree-Sitter AST compiler checks, and ephemeral Firecracker microVM execution.
               </p>
             </div>
             <div className="flex items-center gap-2 font-mono text-xs">
               <span className="px-3 py-1.5 rounded-lg bg-[#12151d] border border-white/[0.08] text-zinc-300">
-                0% Token Tax
+                0% token markup
               </span>
               <span className="px-3 py-1.5 rounded-lg bg-[#12151d] border border-white/[0.08] text-[#d8ff38]">
-                BYOAI: Local + Hosted
+                Local + cloud inference
               </span>
             </div>
           </div>
@@ -66,34 +66,34 @@ export const DashboardPage: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="p-5 rounded-xl bg-[#0b0e14] border border-white/[0.08]">
             <div className="flex items-center justify-between text-zinc-400 mb-2 text-xs font-mono">
-              <span>ACTIVE COGNITIVE CORTEX</span>
-              <Cpu className="w-4 h-4 text-[#d8ff38]" />
+              <span>Active model cortex</span>
+              <Cpu className="w-4 h-4 text-zinc-400" />
             </div>
             <div className="text-2xl font-bold text-white font-mono">Quad-Cortex</div>
-            <div className="text-[11px] text-[#22c55e] mt-1 font-mono">DeepSeek + Qwen + Nemotron</div>
+            <div className="text-[11px] text-zinc-400 mt-1 font-mono">DeepSeek + Qwen + Nemotron</div>
           </div>
           <div className="p-5 rounded-xl bg-[#0b0e14] border border-white/[0.08]">
             <div className="flex items-center justify-between text-zinc-400 mb-2 text-xs font-mono">
-              <span>AST COMPILER PASS RATE</span>
-              <Shield className="w-4 h-4 text-[#22c55e]" />
+              <span>Compiler pass rate</span>
+              <Shield className="w-4 h-4 text-zinc-400" />
             </div>
-            <div className="text-2xl font-bold text-white font-mono">100.0%</div>
-            <div className="text-[11px] text-zinc-400 mt-1 font-mono">0 Syntax Errors / 37 LSPs</div>
+            <div className="text-2xl font-bold text-white font-mono tabular-nums">100.0%</div>
+            <div className="text-[11px] text-zinc-400 mt-1 font-mono">0 syntax errors / 37 LSPs</div>
           </div>
           <div className="p-5 rounded-xl bg-[#0b0e14] border border-white/[0.08]">
             <div className="flex items-center justify-between text-zinc-400 mb-2 text-xs font-mono">
-              <span>CONTEXT COMPRESSION</span>
-              <Layers className="w-4 h-4 text-[#38bdf8]" />
+              <span>Context compression</span>
+              <Layers className="w-4 h-4 text-zinc-400" />
             </div>
-            <div className="text-2xl font-bold text-white font-mono">-85.0%</div>
-            <div className="text-[11px] text-[#38bdf8] mt-1 font-mono">Repomix + Multimodal AST</div>
+            <div className="text-2xl font-bold text-white font-mono tabular-nums">-85.0%</div>
+            <div className="text-[11px] text-zinc-400 mt-1 font-mono">Repomix + multimodal AST</div>
           </div>
           <div className="p-5 rounded-xl bg-[#0b0e14] border border-white/[0.08]">
             <div className="flex items-center justify-between text-zinc-400 mb-2 text-xs font-mono">
-              <span>CONNECTED TOOLS (MCP)</span>
-              <HardDrive className="w-4 h-4 text-[#a855f7]" />
+              <span>Connected MCP tools</span>
+              <HardDrive className="w-4 h-4 text-zinc-400" />
             </div>
-            <div className="text-2xl font-bold text-white font-mono">250+</div>
+            <div className="text-2xl font-bold text-white font-mono tabular-nums">250+</div>
             <div className="text-[11px] text-zinc-400 mt-1 font-mono">Nango &amp; Activepieces</div>
           </div>
         </div>

@@ -497,11 +497,11 @@ CREATE INDEX idx_audit_org_time ON audit_execution_logs (organization_id, event_
 }
 
 const ROLE_MULTIPLIERS: Record<RoleId, { multiplier: number; title: string; desc: string }> = {
-  generation: { multiplier: 1.0, title: '⚡ Production Code Gen', desc: 'Synthesizes clean, typed source code with immediate Tree-Sitter AST validation.' },
-  qa: { multiplier: 1.35, title: '🧪 QA & Test Suite Synthesis', desc: 'Synthesizes nominal paths, boundary fuzzing, mock factories, parameterized test cases, and race safety suites.' },
-  code_review: { multiplier: 1.5, title: '🛡️ Code Review & OWASP SAST', desc: 'Audits active code for OWASP Top 10, CWE-22, CWE-78, CWE-89, Cyclomatic Complexity Index, and generates hardening diffs.' },
-  bug_fixing: { multiplier: 0.9, title: '🩹 Surgical Bug Fixing', desc: 'Isolates defect root cause, synthesizes minimal surgical unified diffs, and preserves AST invariants without regression.' },
-  live_testing: { multiplier: 2.0, title: '🔄 Live Testing & Self-Healing', desc: 'Executes terminal test runners, captures stdout/stderr stack traces, and triggers iterative self-healing green loops.' }
+  generation: { multiplier: 1.0, title: 'Production code generation', desc: 'Synthesizes clean, typed source code with immediate Tree-Sitter AST validation.' },
+  qa: { multiplier: 1.35, title: 'QA & test synthesis', desc: 'Synthesizes nominal paths, boundary fuzzing, mock factories, parameterized test cases, and race safety suites.' },
+  code_review: { multiplier: 1.5, title: 'Code review & security analysis', desc: 'Audits active code for OWASP Top 10, CWE-22, CWE-78, CWE-89, Cyclomatic Complexity Index, and generates hardening diffs.' },
+  bug_fixing: { multiplier: 0.9, title: 'Targeted bug fixing', desc: 'Isolates defect root cause, synthesizes minimal surgical unified diffs, and preserves AST invariants without regression.' },
+  live_testing: { multiplier: 2.0, title: 'Live testing & self-healing', desc: 'Executes terminal test runners, captures stdout/stderr stack traces, and triggers iterative self-healing green loops.' }
 }
 
 export const WhatIsOnyx: React.FC = () => {
@@ -668,7 +668,7 @@ export const WhatIsOnyx: React.FC = () => {
             <span>LIVE INTERACTIVE DEMO STAGE</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
-            Test the Software Right Here.
+            Interactive verification suite
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
             Every module below is linked directly to the running Onyx engine. Test language differentiation, specialized role budgets, multimodal generation studios, and the Colibri MoE compiler.
@@ -776,7 +776,7 @@ export const WhatIsOnyx: React.FC = () => {
                       ideDemoView === 'hub' ? 'bg-[#d8ff38] text-[#07080a]' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
-                    ✦ Hub Landing View
+                    Hub landing view
                   </button>
                   <button
                     onClick={() => setIdeDemoView('workspace')}
@@ -784,7 +784,7 @@ export const WhatIsOnyx: React.FC = () => {
                       ideDemoView === 'workspace' ? 'bg-[#d8ff38] text-[#07080a]' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
-                    💻 Code Workspace
+                    Code workspace
                   </button>
                 </div>
               </div>
@@ -812,21 +812,21 @@ export const WhatIsOnyx: React.FC = () => {
 
                 <div className="lg:col-span-4 space-y-4">
                   <div className="p-4 rounded-xl bg-[#0e121a] border border-white/[0.08]">
-                    <div className="text-xs font-mono text-[#d8ff38] font-bold mb-1">✦ STATE 1: CLAUDE-INSPIRED HUB</div>
+                    <div className="text-xs font-mono text-[#d8ff38] font-bold mb-1">State 1: Agent orchestration hub</div>
                     <p className="text-xs text-zinc-300 leading-relaxed">
                       Clean Obsidian landing view with conversational AI prompt container, active project selector, 12 segregated models, and instant quick cards for test suites and AST audits.
                     </p>
                   </div>
 
                   <div className="p-4 rounded-xl bg-[#0e121a] border border-white/[0.08]">
-                    <div className="text-xs font-mono text-[#38bdf8] font-bold mb-1">💻 STATE 2: AUTONOMOUS WORKSPACE</div>
+                    <div className="text-xs font-mono text-[#38bdf8] font-bold mb-1">State 2: Autonomous code workspace</div>
                     <p className="text-xs text-zinc-300 leading-relaxed">
                       Three-column workable IDE with working File Explorer (create, rename, delete files), multi-tab Monaco diff editor, and PTY terminal runner with live WebSocket logs.
                     </p>
                   </div>
 
                   <div className="p-4 rounded-xl bg-[#0e121a] border border-white/[0.08]">
-                    <div className="text-xs font-mono text-[#22c55e] font-bold mb-1">🛡️ DETERMINISTIC AST LENS</div>
+                    <div className="text-xs font-mono text-[#22c55e] font-bold mb-1">State 3: AST verification view</div>
                     <p className="text-xs text-zinc-300 leading-relaxed">
                       Monaco diff viewer displays additions (+), deletions (-), and syntax diagnostics in real time with 1-click "Accept Patch to Editor" safety.
                     </p>
@@ -949,7 +949,7 @@ export const WhatIsOnyx: React.FC = () => {
                 <span className="text-[11px] font-mono text-zinc-500 mr-2">Enforced Compiler Guards:</span>
                 {currentStackSpec.guards.map((guard, i) => (
                   <span key={i} className="px-2.5 py-1 rounded bg-[#131924] text-[11px] font-mono text-[#38bdf8] border border-[#38bdf8]/30">
-                    🛡️ {guard}
+                    {guard}
                   </span>
                 ))}
               </div>
@@ -1061,7 +1061,7 @@ export const WhatIsOnyx: React.FC = () => {
 
                 <div className="lg:col-span-4 space-y-3 font-mono text-xs">
                   <div className="p-4 rounded-xl bg-[#080b10] border border-white/[0.08]">
-                    <div className="text-[#d8ff38] font-bold mb-2">✦ SPECIALIZED ROLE VERIFICATION</div>
+                    <div className="text-[#d8ff38] font-bold mb-2">Specialized role verification</div>
                     {selectedRole === 'qa' && (
                       <ul className="space-y-1.5 text-zinc-300 text-[11px]">
                         <li>• Synthesizes Vitest / PyTest / Cargo test harnesses</li>
@@ -1141,7 +1141,7 @@ export const WhatIsOnyx: React.FC = () => {
                       multimodalSubTab === 'sonic' ? 'bg-[#f43f5e] text-white font-bold' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
-                    🎵 Sonic DAW
+                    Sonic DAW
                   </button>
                   <button
                     onClick={() => setMultimodalSubTab('video')}
@@ -1149,7 +1149,7 @@ export const WhatIsOnyx: React.FC = () => {
                       multimodalSubTab === 'video' ? 'bg-[#f43f5e] text-white font-bold' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
-                    🎬 Video Pipeline
+                    Video pipeline
                   </button>
                   <button
                     onClick={() => setMultimodalSubTab('image')}
@@ -1157,7 +1157,7 @@ export const WhatIsOnyx: React.FC = () => {
                       multimodalSubTab === 'image' ? 'bg-[#f43f5e] text-white font-bold' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
-                    🖼️ Image Studio
+                    Image studio
                   </button>
                   <button
                     onClick={() => setMultimodalSubTab('pdf')}
@@ -1165,7 +1165,7 @@ export const WhatIsOnyx: React.FC = () => {
                       multimodalSubTab === 'pdf' ? 'bg-[#f43f5e] text-white font-bold' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
-                    📄 Docling PDF
+                    Docling PDF
                   </button>
                   <button
                     onClick={() => setMultimodalSubTab('share')}
@@ -1173,7 +1173,7 @@ export const WhatIsOnyx: React.FC = () => {
                       multimodalSubTab === 'share' ? 'bg-[#d8ff38] text-[#07080a] font-bold' : 'text-zinc-400 hover:text-white'
                     }`}
                   >
-                    🔗 Share Modal
+                    Asset sharing
                   </button>
                 </div>
               </div>
@@ -1201,7 +1201,7 @@ export const WhatIsOnyx: React.FC = () => {
                 <div className="lg:col-span-4 space-y-4">
                   {multimodalSubTab === 'sonic' && (
                     <div className="p-4 rounded-xl bg-[#140b10] border border-[#f43f5e]/30">
-                      <div className="text-xs font-mono text-[#f43f5e] font-bold mb-2">🎵 SONIC DAW (16-STEP SEQUENCER)</div>
+                      <div className="text-xs font-mono text-[#f43f5e] font-bold mb-2">Sonic DAW (16-step sequencer)</div>
                       <p className="text-xs text-zinc-300 leading-relaxed mb-3">
                         Interactive Web Audio synthesizer with 4 distinct stems (Kick, Snare, HiHat, Synth). Features live BPM controls, tempo sync, and 1-click export to audio code or downloadable watermarked <code className="text-white">.WAV</code> / <code className="text-white">.MP3</code> / <code className="text-white">.FLAC</code>.
                       </p>
@@ -1213,7 +1213,7 @@ export const WhatIsOnyx: React.FC = () => {
 
                   {multimodalSubTab === 'video' && (
                     <div className="p-4 rounded-xl bg-[#140b10] border border-[#f43f5e]/30">
-                      <div className="text-xs font-mono text-[#f43f5e] font-bold mb-2">🎬 VIDEO-TO-PLAYWRIGHT PIPELINE</div>
+                      <div className="text-xs font-mono text-[#f43f5e] font-bold mb-2">Video-to-Playwright pipeline</div>
                       <p className="text-xs text-zinc-300 leading-relaxed mb-3">
                         Ingests screen recordings, decomposes scene changes into keyframe delta OCR actions, and synthesizes permanent executable Playwright E2E tests (<code className="text-white">spec.ts</code>) with zero hallucination.
                       </p>
@@ -1225,7 +1225,7 @@ export const WhatIsOnyx: React.FC = () => {
 
                   {multimodalSubTab === 'image' && (
                     <div className="p-4 rounded-xl bg-[#140b10] border border-[#f43f5e]/30">
-                      <div className="text-xs font-mono text-[#f43f5e] font-bold mb-2">🖼️ GENERATIVE UI &amp; IMAGE STUDIO</div>
+                      <div className="text-xs font-mono text-[#f43f5e] font-bold mb-2">Generative UI &amp; image studio</div>
                       <p className="text-xs text-zinc-300 leading-relaxed mb-3">
                         Synthesizes accessible Obsidian &amp; Electric Volt card components, programmatic vector diagrams, and responsive layout geometry with live in-browser preview and retina PNG exports.
                       </p>
@@ -1237,7 +1237,7 @@ export const WhatIsOnyx: React.FC = () => {
 
                   {multimodalSubTab === 'pdf' && (
                     <div className="p-4 rounded-xl bg-[#140b10] border border-[#f43f5e]/30">
-                      <div className="text-xs font-mono text-[#f43f5e] font-bold mb-2">📄 DOCLING PDF TO AST SPEC</div>
+                      <div className="text-xs font-mono text-[#f43f5e] font-bold mb-2">Docling PDF to AST specification</div>
                       <p className="text-xs text-zinc-300 leading-relaxed mb-3">
                         Distills 50-page enterprise PRDs and complex specification tables into compact AST tokens with <strong className="text-[#d8ff38]">85.0% token compression</strong>, turning requirements directly into runnable Gherkin Vitest specs.
                       </p>
@@ -1249,7 +1249,7 @@ export const WhatIsOnyx: React.FC = () => {
 
                   {multimodalSubTab === 'share' && (
                     <div className="p-4 rounded-xl bg-[#161a24] border border-[#d8ff38]/30">
-                      <div className="text-xs font-mono text-[#d8ff38] font-bold mb-2">🔗 COPYRIGHT WATERMARK &amp; SHARING</div>
+                      <div className="text-xs font-mono text-[#d8ff38] font-bold mb-2">Asset copyright watermark &amp; sharing</div>
                       <p className="text-xs text-zinc-300 leading-relaxed mb-3">
                         Every asset generated through Onyx is stamped with a verified cryptographically signed watermark ("ONYX AI · COPYRIGHTED ASSET") and can be broadcast to X, LinkedIn, or downloaded directly.
                       </p>
@@ -1420,7 +1420,7 @@ export const WhatIsOnyx: React.FC = () => {
             <span>STANDALONE DESKTOP IDE STUDIO</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
-            Luxury Obsidian &amp; Electric Volt IDE.
+            Graphite and Volt IDE interface
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
             Engineered as a standalone desktop studio with razor-sharp High-DPI declaration, Spotlight Command Palette (<code className="text-[#d8ff38]">Ctrl+Shift+P</code>), and Monaco Diff Lens.
@@ -1461,7 +1461,7 @@ export const WhatIsOnyx: React.FC = () => {
             <span>STRATEGIC COMPETITIVE MOAT</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
-            How Onyx Outperforms Closed AI Tools.
+            Comparison with closed AI assistants
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
             Direct comparison between Onyx and first-generation AI coding tools (Cursor, Windsurf, Claude Code, GitHub Copilot).
@@ -1482,59 +1482,59 @@ export const WhatIsOnyx: React.FC = () => {
             <tbody className="divide-y divide-white/[0.04] text-zinc-300 font-sans">
               <tr>
                 <td className="p-4 sm:p-5 font-semibold text-white">Full Source Code &amp; IP Ownership</td>
-                <td className="p-4 sm:p-5 text-center text-red-400">❌ Closed SaaS</td>
-                <td className="p-4 sm:p-5 text-center text-red-400">❌ Closed SaaS</td>
-                <td className="p-4 sm:p-5 text-center text-red-400">❌ Closed SaaS</td>
-                <td className="p-4 sm:p-5 text-center bg-[#0e140b] text-[#22c55e] font-bold">✅ 100% Owned</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">Closed SaaS</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">Closed SaaS</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">Closed SaaS</td>
+                <td className="p-4 sm:p-5 text-center bg-[#0e140b] text-[#22c55e] font-bold">100% Owned</td>
               </tr>
               <tr>
                 <td className="p-4 sm:p-5 font-semibold text-white">Token Cost Model</td>
                 <td className="p-4 sm:p-5 text-center text-red-400">300%+ Markup</td>
                 <td className="p-4 sm:p-5 text-center text-red-400">300%+ Markup</td>
                 <td className="p-4 sm:p-5 text-center text-yellow-400">Anthropic Only</td>
-                <td className="p-4 sm:p-5 text-center bg-[#0e140b] text-[#d8ff38] font-bold">✅ Wholesale BYOAI ($0 Markup)</td>
+                <td className="p-4 sm:p-5 text-center bg-[#0e140b] text-[#d8ff38] font-bold">Wholesale BYOAI ($0 markup)</td>
               </tr>
               <tr>
                 <td className="p-4 sm:p-5 font-semibold text-white">Dedicated Token Architecture (QA, Review, Fix, Live)</td>
-                <td className="p-4 sm:p-5 text-center text-red-400">❌ Single Generic Limit</td>
-                <td className="p-4 sm:p-5 text-center text-red-400">❌ Single Generic Limit</td>
-                <td className="p-4 sm:p-5 text-center text-red-400">❌ Generic CLI Limit</td>
-                <td className="p-4 sm:p-5 text-center bg-[#0e140b] text-[#22c55e] font-bold">✅ 5 Role Allocations (Capped 256k)</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">Single generic limit</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">Single generic limit</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">Generic CLI limit</td>
+                <td className="p-4 sm:p-5 text-center bg-[#0e140b] text-[#22c55e] font-bold">5 Role Allocations (Capped 256k)</td>
               </tr>
               <tr>
                 <td className="p-4 sm:p-5 font-semibold text-white">Language &amp; Complexity Calibration (L1–L4)</td>
-                <td className="p-4 sm:p-5 text-center text-red-400">❌ Static Prompt</td>
-                <td className="p-4 sm:p-5 text-center text-red-400">❌ Static Prompt</td>
-                <td className="p-4 sm:p-5 text-center text-red-400">❌ Static Prompt</td>
-                <td className="p-4 sm:p-5 text-center bg-[#0e140b] text-[#22c55e] font-bold">✅ TS, Py, Rust, Go, C++, SQL</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">Static prompt</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">Static prompt</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">Static prompt</td>
+                <td className="p-4 sm:p-5 text-center bg-[#0e140b] text-[#22c55e] font-bold">TS, Py, Rust, Go, C++, SQL</td>
               </tr>
               <tr>
                 <td className="p-4 sm:p-5 font-semibold text-white">In-Process AST Verification &amp; Sentry</td>
                 <td className="p-4 sm:p-5 text-center text-zinc-500">Post-facto Linter</td>
                 <td className="p-4 sm:p-5 text-center text-zinc-500">Post-facto Linter</td>
                 <td className="p-4 sm:p-5 text-center text-zinc-500">Terminal Output</td>
-                <td className="p-4 sm:p-5 text-center bg-[#0e140b] text-[#22c55e] font-bold">✅ 37 Tree-Sitter WASMs Embedded</td>
+                <td className="p-4 sm:p-5 text-center bg-[#0e140b] text-[#22c55e] font-bold">37 Tree-Sitter WASMs Embedded</td>
               </tr>
               <tr>
                 <td className="p-4 sm:p-5 font-semibold text-white">4x Multimodal Generative Studio (DAW, Video, PDF AST)</td>
-                <td className="p-4 sm:p-5 text-center text-red-400">❌ Code only</td>
-                <td className="p-4 sm:p-5 text-center text-red-400">❌ Code only</td>
-                <td className="p-4 sm:p-5 text-center text-red-400">❌ CLI text only</td>
-                <td className="p-4 sm:p-5 text-center bg-[#0e140b] text-[#d8ff38] font-bold">✅ Sonic DAW, Video, Docling, UI</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">Code only</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">Code only</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">CLI text only</td>
+                <td className="p-4 sm:p-5 text-center bg-[#0e140b] text-[#d8ff38] font-bold">Sonic DAW, Video, Docling, UI</td>
               </tr>
               <tr>
                 <td className="p-4 sm:p-5 font-semibold text-white">Watermarked Asset Downloads (.WAV, .WEBM, .PNG, .PDF)</td>
-                <td className="p-4 sm:p-5 text-center text-red-400">❌ None</td>
-                <td className="p-4 sm:p-5 text-center text-red-400">❌ None</td>
-                <td className="p-4 sm:p-5 text-center text-red-400">❌ None</td>
-                <td className="p-4 sm:p-5 text-center bg-[#0e140b] text-[#22c55e] font-bold">✅ Cryptographic AI Copyright Stamped</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">None</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">None</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">None</td>
+                <td className="p-4 sm:p-5 text-center bg-[#0e140b] text-[#22c55e] font-bold">Cryptographic AI Copyright Stamped</td>
               </tr>
               <tr>
                 <td className="p-4 sm:p-5 font-semibold text-white">Air-Gapped Private VPC Deployment</td>
-                <td className="p-4 sm:p-5 text-center text-red-400">❌ Multitenant SaaS</td>
-                <td className="p-4 sm:p-5 text-center text-red-400">❌ Multitenant SaaS</td>
-                <td className="p-4 sm:p-5 text-center text-red-400">❌ Cloud Proxy</td>
-                <td className="p-4 sm:p-5 text-center bg-[#0e140b] text-[#22c55e] font-bold">✅ 100% Air-Gapped / Zero Egress</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">Multitenant SaaS</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">Multitenant SaaS</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">Cloud proxy</td>
+                <td className="p-4 sm:p-5 text-center bg-[#0e140b] text-[#22c55e] font-bold">100% Air-Gapped / Zero Egress</td>
               </tr>
             </tbody>
           </table>
@@ -1609,7 +1609,7 @@ export const WhatIsOnyx: React.FC = () => {
             <span>EXECUTIVE LIVE DEMONSTRATION · 5-STAGE TECHNICAL WALKTHROUGH</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
-            The 5-Minute Live Executive Walkthrough.
+            Five-minute executive walkthrough
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
             An end-to-end guided technical tour demonstrating how Onyx operates in production—eliminating SaaS token markups, dispatching isolated cloud microVMs, enforcing in-memory AST compiler defenses, and orchestrating multimodal generative engines.
@@ -1654,7 +1654,7 @@ export const WhatIsOnyx: React.FC = () => {
                 }}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#162014] text-[#4ade80] border border-[#22c55e]/30 text-xs font-mono font-semibold hover:bg-[#1f2f1c] transition-colors cursor-pointer"
               >
-                <span>✦ Calculate Enterprise ROI &amp; Savings</span>
+                <span>Calculate enterprise ROI &amp; savings</span>
                 <ArrowRight className="w-3 h-3" />
               </button>
             </div>
@@ -1696,7 +1696,7 @@ export const WhatIsOnyx: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#d8ff38] text-[#07080a] text-xs font-mono font-bold hover:bg-[#b8e028] transition-colors cursor-pointer"
               >
-                <span>🚀 Launch Cloud Agent (app.oynx.si)</span>
+                <span>Launch cloud agent (app.oynx.si)</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
               <button
@@ -1848,7 +1848,7 @@ export const WhatIsOnyx: React.FC = () => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#d8ff38] text-[#07080a] text-xs font-mono font-bold hover:bg-[#b8e028] transition-colors cursor-pointer"
               >
-                <span>🚀 Launch Cloud IDE (Agent Lucifer)</span>
+                <span>Launch cloud IDE (Agent Lucifer)</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
               <a
@@ -1912,7 +1912,7 @@ export const WhatIsOnyx: React.FC = () => {
       <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-8 text-center">
         <div className="p-10 sm:p-14 rounded-3xl bg-gradient-to-b from-[#10141d] to-[#07080a] border border-[#d8ff38]/30 shadow-[0_0_50px_rgba(216,255,56,0.12)]">
           <h3 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
-            Start Your Enterprise Deployment Today.
+            Enterprise deployment options
           </h3>
           <p className="text-zinc-400 text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
             Test the live cloud microVM agent, run the standalone desktop studio, or deploy your private air-gapped cluster.
