@@ -215,4 +215,30 @@ export function populateMasterKeybindings(registry: CommandRegistry): void {
     when: 'always',
     handler: () => true,
   });
+
+  // 4. Unslop Craft Engine Shortcuts (Synthesized from 4 Repositories)
+  registry.registerCommand({
+    id: 'unslop.auditActiveFile',
+    title: 'Unslop: Audit Active File for UI & Prose Slop',
+    category: 'Unslop',
+    keybinding: 'Ctrl+Shift+U',
+    when: 'always',
+    handler: () => true,
+  });
+  registry.registerCommand({
+    id: 'unslop.refactorCode',
+    title: 'Unslop: Auto-Refactor Code to Quiet Craft (9-Pass)',
+    category: 'Unslop',
+    keybinding: 'Ctrl+Alt+U',
+    when: 'editorTextFocus && !editorReadonly',
+    handler: () => true,
+  });
+  registry.registerCommand({
+    id: 'unslop.refactorProse',
+    title: 'Unslop: Clean Technical Copywriting (19-Blacklist)',
+    category: 'Unslop',
+    keybinding: 'Ctrl+Alt+Shift+U',
+    when: 'editorTextFocus && !editorReadonly',
+    handler: () => true,
+  });
 }

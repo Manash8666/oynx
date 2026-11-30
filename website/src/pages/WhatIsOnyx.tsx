@@ -1536,6 +1536,13 @@ export const WhatIsOnyx: React.FC = () => {
                 <td className="p-4 sm:p-5 text-center text-red-400">Cloud proxy</td>
                 <td className="p-4 sm:p-5 text-center bg-[#0e140b] text-[#22c55e] font-bold">100% Air-Gapped / Zero Egress</td>
               </tr>
+              <tr>
+                <td className="p-4 sm:p-5 font-semibold text-white">Unslop UI &amp; Prose Craft Engine</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">None (AI Slop)</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">None (AI Slop)</td>
+                <td className="p-4 sm:p-5 text-center text-red-400">None</td>
+                <td className="p-4 sm:p-5 text-center bg-[#0e140b] text-[#d8ff38] font-bold">4-Repo 9-Pass &amp; 19-Blacklist Engine</td>
+              </tr>
             </tbody>
           </table>
         </div>

@@ -23,9 +23,10 @@ export class OnyxAuthProvider {
 
 import React, { useState, useRef, useEffect } from 'react'
 import { Terminal, Cpu, Sparkles, Shield, Send, CheckCircle2, RotateCcw, Code2, ExternalLink, Bot, Play, Folder, FolderOpen, FileCode, FileText } from 'lucide-react'
+import { UnslopTool } from './UnslopTool'
 
 export const LiveStudio: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'cloud-ide' | 'terminal' | 'models' | 'canvas' | 'legal'>('cloud-ide')
+  const [activeTab, setActiveTab] = useState<'cloud-ide' | 'terminal' | 'unslop' | 'models' | 'canvas' | 'legal'>('cloud-ide')
   const [mobileStudioView, setMobileStudioView] = useState<'editor' | 'agent'>('editor')
   const [studioRole, setStudioRole] = useState<'generation' | 'qa' | 'code_review' | 'bug_fixing' | 'live_testing'>('qa')
   const [studioLang, setStudioLang] = useState<'typescript' | 'python' | 'rust' | 'go'>('typescript')
@@ -230,6 +231,18 @@ export const LiveStudio: React.FC = () => {
           >
             <Terminal className="w-3.5 h-3.5" />
             <span>Terminal</span>
+          </button>
+          <button
+            onClick={() => setActiveTab('unslop')}
+            className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg font-mono-code text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition-all shrink-0 ${
+              activeTab === 'unslop'
+                ? 'btn-volt'
+                : 'text-zinc-400 hover:text-white'
+            }`}
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Unslop Tool</span>
+            <span className="text-[10px] bg-[#d8ff38]/20 text-[#d8ff38] px-1.5 py-0.5 rounded font-mono font-medium">New</span>
           </button>
           <button
             onClick={() => setActiveTab('models')}
@@ -602,6 +615,11 @@ export const LiveStudio: React.FC = () => {
                 </button>
               </form>
             </div>
+          )}
+
+          {/* Tab: Unslop Craft & Linter Tool */}
+          {activeTab === 'unslop' && (
+            <UnslopTool />
           )}
 
           {/* Tab 2: Models */}

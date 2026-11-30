@@ -1,10 +1,13 @@
 import { BrowserRunner } from '../browser/runner.js';
 import { PtySupervisor } from '../terminal/pty-supervisor.js';
+import { auditSlop, refactorSlop } from '../unslop/index.js';
 import type {
   AccessibilitySnapshotNode,
   BrowserInteractionAction,
   ExecutionTelemetry,
 } from '../browser/types.js';
+import type { UnslopAuditReport, UnslopRefactorResult } from '../unslop/types.js';
+import * as fs from 'fs';
 
 let sharedRunner: BrowserRunner | null = null;
 
@@ -145,7 +148,45 @@ export const terminalToolDefinitions = [
   },
 ];
 
-export const allAgentToolDefinitions = [...browserToolDefinitions, ...terminalToolDefinitions];
+export const unslopToolDefinitions = [
+  {
+    name: 'unslop_audit',
+    description:
+      'Audits code or prose against Damir 9-Pass, Erkam Unslop-Anything, Savvin 19-Blacklist, and Aviv Gerz standards, returning Craft Score (0-100) and violations.',
+    parameters: {
+      type: 'object',
+      properties: {
+        target: { type: 'string', description: 'File path on disk or raw code/prose string to audit' },
+        mode: { type: 'string', enum: ['ui', 'prose', 'all'], description: 'Audit focus mode' },
+      },
+      required: ['target'],
+    },
+    execute: async (args: { target: string; mode?: 'ui' | 'prose' | 'all' }): Promise<UnslopAuditReport> =>
+      unslop_audit(args.target, args.mode),
+  },
+  {
+    name: 'unslop_refactor',
+    description:
+      'Deterministically refactors UI code or technical copy to remove emojis, neon glows, buzzwords, and all-caps shouting into quiet craft.',
+    parameters: {
+      type: 'object',
+      properties: {
+        target: { type: 'string', description: 'File path on disk or raw code/prose string to refactor' },
+        mode: { type: 'string', enum: ['ui', 'prose', 'all'], description: 'Refactor focus mode' },
+        writeToDisk: { type: 'boolean', description: 'Whether to write changes directly back to disk if target is a file' },
+      },
+      required: ['target'],
+    },
+    execute: async (args: { target: string; mode?: 'ui' | 'prose' | 'all'; writeToDisk?: boolean }): Promise<UnslopRefactorResult> =>
+      unslop_refactor(args.target, args.mode, args.writeToDisk),
+  },
+];
+
+export const allAgentToolDefinitions = [
+  ...browserToolDefinitions,
+  ...terminalToolDefinitions,
+  ...unslopToolDefinitions,
+];
 
 let sharedPty: PtySupervisor | null = null;
 
@@ -159,4 +200,43 @@ export function getPtySupervisor(): PtySupervisor {
 export async function terminal_run(command: string, autoRespond = true) {
   const pty = getPtySupervisor();
   return await pty.execute(command, [], { autoRespond });
+}
+
+/**
+ * Tool: unslop_audit
+ * Audits target file or raw string for design & prose slop.
+ */
+export async function unslop_audit(
+  target: string,
+  mode?: 'ui' | 'prose' | 'all'
+): Promise<UnslopAuditReport> {
+  let content = target;
+  if (fs.existsSync(target)) {
+    content = fs.readFileSync(target, 'utf-8');
+  }
+  return auditSlop(content);
+}
+
+/**
+ * Tool: unslop_refactor
+ * Refactors target file or raw string to quiet craftsmanship.
+ */
+export async function unslop_refactor(
+  target: string,
+  mode: 'ui' | 'prose' | 'all' = 'all',
+  writeToDisk = false
+): Promise<UnslopRefactorResult> {
+  let content = target;
+  const isFile = fs.existsSync(target);
+  if (isFile) {
+    content = fs.readFileSync(target, 'utf-8');
+  }
+
+  const result = refactorSlop(content, { mode });
+
+  if (isFile && writeToDisk) {
+    fs.writeFileSync(target, result.refactored, 'utf-8');
+  }
+
+  return result;
 }

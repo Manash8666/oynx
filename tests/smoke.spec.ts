@@ -191,4 +191,25 @@ test.describe('End-to-End Client-to-Backend State Mutation', () => {
     await expect(page.locator('text=STAGE 05 · 60s')).toBeVisible();
     await expect(page.locator('text=Eliminating the 300% SaaS Token Tax')).toBeVisible();
   });
+
+  test('Live Studio Unslop Craft Tool audits and auto-refactors UI and prose slop', async ({ page }) => {
+    await page.goto('/');
+
+    // 1. Navigate to Live Studio workbench
+    const unslopTab = page.locator('button:has-text("Unslop Tool")').first();
+    await expect(unslopTab).toBeVisible();
+    await unslopTab.click();
+
+    // 2. Verify Unslop Tool header and Craft Score meter
+    await expect(page.locator('text=Unslop Craft & Linter Tool')).toBeVisible();
+    await expect(page.locator('text=Craft Score')).toBeVisible();
+
+    // 3. Click "Auto-Unslop Code"
+    const unslopButton = page.locator('button:has-text("Auto-Unslop Code")').first();
+    await expect(unslopButton).toBeVisible();
+    await unslopButton.click();
+
+    // 4. Verify clean output diff view appears with score improvement
+    await expect(page.locator('text=Refactored via 9-Pass Craft Engine')).toBeVisible();
+  });
 });
