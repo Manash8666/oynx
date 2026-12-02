@@ -421,6 +421,16 @@
         "category": "Onyx"
       },
       {
+        "command": "kilo-code.new.unslopAudit",
+        "title": "Unslop: Audit Active File for UI & Prose Slop",
+        "category": "Onyx"
+      },
+      {
+        "command": "kilo-code.new.unslopRefactor",
+        "title": "Unslop: Auto-Refactor Active File to Quiet Craft (9-Pass)",
+        "category": "Onyx"
+      },
+      {
         "command": "kilo-code.new.fixCode",
         "title": "Fix Code",
         "category": "Onyx"

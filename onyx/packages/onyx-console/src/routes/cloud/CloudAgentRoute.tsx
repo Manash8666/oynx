@@ -1,5 +1,6 @@
 import { createSignal, createEffect, createMemo, For, Show, onMount } from "solid-js"
 import "../../styles/cloud-agent-ide.css"
+import { UnslopTool } from "../../components/UnslopTool"
 
 export interface VirtualFile {
   path: string
@@ -1694,7 +1695,7 @@ startxref
   const [modalInput, setModalInput] = createSignal<string>("")
 
   // Terminal & Multimodal Studio Runner State
-  const [terminalTab, setTerminalTab] = createSignal<"terminal" | "tests" | "sonic" | "video" | "image" | "pdf" | "preview">("terminal")
+  const [terminalTab, setTerminalTab] = createSignal<"terminal" | "tests" | "unslop" | "sonic" | "video" | "image" | "pdf" | "preview">("terminal")
   const [terminalLogs, setTerminalLogs] = createSignal<string[]>([
     "Onyx Cloud Runner v1.0.0 [US-East Firecracker MicroVM]",
     "Workspace mounted: /workspace/client-testing-sandbox",
@@ -3043,11 +3044,25 @@ describe('PRD Section 4: Authentication & Security Boundary', () => {
                   onClick={synthesizePrdDocling}
                 >
                   <div class="claude-quick-card-title">
-                    <span>📄</span>
                     <span>Docling PDF to Test Spec</span>
                   </div>
                   <div class="claude-quick-card-desc">
                     Distill PRD tables with 85.0% token compression into runnable Gherkin Vitest specs.
+                  </div>
+                </div>
+
+                <div
+                  class="claude-quick-card"
+                  onClick={() => {
+                    setTerminalTab("unslop")
+                    setActiveView("ide")
+                  }}
+                >
+                  <div class="claude-quick-card-title">
+                    <span>Unslop UI &amp; Prose Craft</span>
+                  </div>
+                  <div class="claude-quick-card-desc">
+                    4-repository craft auditor &amp; auto-refactorer (9-Pass UI &amp; 19-Category Prose Blacklist).
                   </div>
                 </div>
               </div>
@@ -3759,6 +3774,13 @@ describe('PRD Section 4: Authentication & Security Boundary', () => {
                   </button>
                   <button
                     type="button"
+                    class={`ide-bottom-tab-btn ${terminalTab() === 'unslop' ? 'active' : ''}`}
+                    onClick={() => setTerminalTab('unslop')}
+                  >
+                    Unslop Craft
+                  </button>
+                  <button
+                    type="button"
                     class={`ide-bottom-tab-btn ${terminalTab() === 'preview' ? 'active' : ''}`}
                     onClick={() => setTerminalTab('preview')}
                   >
@@ -3798,6 +3820,22 @@ describe('PRD Section 4: Authentication & Security Boundary', () => {
                   <div style={{ color: "#4ade80" }}>✓ Test 3: Zero Data Egress Air-Gap Verification (PASS)</div>
                   <div style={{ color: "#4ade80" }}>✓ Test 4: Reversible Git Snapshot Checkpoint (PASS)</div>
                   <div style={{ "margin-top": "6px", color: "#a1a1aa" }}>All 4 tests passed in 22ms.</div>
+                </div>
+              </Show>
+
+              {/* Unslop Craft & Linter Tool Panel */}
+              <Show when={terminalTab() === 'unslop'}>
+                <div style={{ height: "270px", overflow: "auto" }}>
+                  <UnslopTool
+                    compact={true}
+                    activeFileName={() => activeFilePath()}
+                    activeFileCode={() => editorContent()}
+                    onApplyToEditor={(cleanCode) => {
+                      setEditorContent(cleanCode)
+                      setFiles(prev => prev.map(f => f.path === activeFilePath() ? { ...f, content: cleanCode, modified: true } : f))
+                      showToast(`Applied 9-Pass Unslop craft to ${activeFilePath()}`)
+                    }}
+                  />
                 </div>
               </Show>
 

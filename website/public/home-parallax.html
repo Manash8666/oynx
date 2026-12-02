@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Onyx Code — Full-Screen Kinetic Parallax Showcase | onyx.dev</title>
+  <meta name="description" content="Onyx: The Autonomous, Legally Fortified AI IDE You Actually Own. Powered by Local Ollama and Cloud Frontier Swarms." />
+  <meta name="author" content="Manash Dash" />
+
+  <!-- Fonts -->
+  <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap" type="text/css" media="all" />
+
+  <!-- Onovo Core Vendor Styles -->
+  <link rel="stylesheet" href="assets/css/vendors/bootstrap.css" type="text/css" media="all" />
+  <link rel="stylesheet" href="assets/css/vendors/splitting.css" type="text/css" media="all" />
+  <link rel="stylesheet" href="assets/css/vendors/swiper.css" type="text/css" media="all" />
+  <link rel="stylesheet" href="assets/css/vendors/animate.css" type="text/css" media="all" />
+  <link rel="stylesheet" href="assets/css/vendors/jquery.pagepiling.css" type="text/css" media="all" />
+  <link rel="stylesheet" href="assets/css/style.css" type="text/css" media="all" />
+
+  <style>
+    /* Onyx Clean Craft Dark Parallax Styling */
+    body, html {
+      background-color: #07080a !important;
+      color: #f3f4f6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .title, .onovo-title-1 {
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+    .onovo-subtitle-1 {
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 13px;
+      color: #8b90a0;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+    .onovo-hero-parallax-section .image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 8, 10, 0.85) 0%, rgba(11, 13, 17, 0.75) 50%, rgba(7, 8, 10, 0.95) 100%);
+    }
+    .onyx-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(216, 255, 56, 0.08);
+      border: 1px solid rgba(216, 255, 56, 0.25);
+      color: #d8ff38;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .onovo-hero-parallax-section .title {
+      font-size: 56px;
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 768px) {
+      .onovo-hero-parallax-section .title {
+        font-size: 34px;
+      }
+    }
+    .onyx-slide-desc {
+      max-width: 620px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #9ca3af;
+      margin-bottom: 32px;
+    }
+    .onyx-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      background: #d8ff38;
+      color: #07080a !important;
+      font-weight: 600;
+      font-size: 13px;
+      transition: background-color 0.15s ease;
+      text-decoration: none;
+    }
+    .onyx-btn-primary:hover {
+      background: #e4ff6b;
+      color: #07080a !important;
+    }
+    .onyx-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff !important;
+      font-weight: 500;
+      font-size: 13px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+      margin-left: 12px;
+    }
+    .onyx-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff !important;
+    }
+    .onovo-header {
+      background: rgba(7, 8, 10, 0.9) !important;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .onyx-brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .onyx-logo-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: #11141c;
+      border: 1px solid rgba(216, 255, 56, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #d8ff38;
+      font-weight: 700;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+    }
+    .onyx-brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -0.02em;
+    }
+    .onyx-brand-name span {
+      color: #8b90a0;
+      font-weight: 500;
+    }
+    .onyx-top-nav-links a {
+      color: #8b90a0;
+      font-size: 13px;
+      font-weight: 400;
+      text-decoration: none;
+      margin: 0 16px;
+      transition: color 0.15s;
+    }
+    .onyx-top-nav-links a:hover {
+      color: #ffffff;
+    }
+    #pp-nav span {
+      border-color: #8b90a0 !important;
+    }
+    #pp-nav li .active span, .pp-nav-active {
+      background: #d8ff38 !important;
+      border-color: #d8ff38 !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="onovo-page parallax--dark">
+
+    <!-- Header Navigation -->
+    <header class="onovo-header header--white">
+      <div class="header--builder">
+        <div class="container-fluid px-lg-5">
+          <div class="row align-items-center">
+            <div class="col-6 col-md-3">
+              <a href="index.html" class="onyx-brand-logo">
+                <div class="onyx-logo-icon">O</div>
+                <div class="onyx-brand-name">Onyx<span>.code</span></div>
+              </a>
+            </div>
+            <div class="col-md-6 d-none d-md-block text-center onyx-top-nav-links">
+              <a href="index.html">Overview</a>
+              <a href="/cloud-agent">Cloud Agent</a>
+              <a href="/download/onyx-windows-x64.exe">Desktop App (.exe)</a>
+              <a href="index.html#comparison">Comparison</a>
+              <a href="index.html#pricing">Pricing &amp; EULA</a>
+            </div>
+            <div class="col-6 col-md-3 text-end">
+              <a href="/cloud-agent" class="onyx-btn-primary" style="padding: 9px 20px; font-size: 13px;">
+                <span>Launch Cloud Agent</span>
+                <i class="arrow"><span></span></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Wrapper -->
+    <div class="wrapper">
+
+      <!-- Onovo Hero Parallax -->
+      <section class="onovo-section">
+        <div class="onovo-hero-parallax js-hero-parallax" data-loop="true">
+
+          <!-- SLIDE 1: Hierarchical Inference & Local Execution -->
+          <div class="onovo-hero-parallax-section">
+            <div class="image" data-dimg="assets/images/hero-p-1.jpg" data-mimg="assets/images/hero-p-1.jpg" style="background-image: url(assets/images/hero-p-1.jpg);"></div>
+            <div class="container">
+              <div class="onyx-pill-badge">
+                <span>Sub-2ms local inference • Zero token markup</span>
+              </div>
+              <div class="onovo-subtitle-1 onovo-text-white">
+                <span data-splitting>Architecture // Hierarchical execution</span>
+              </div>
+              <div class="title onovo-text-white">
+                <span data-splitting>Compiled CPU routing <br>and local GPU inference</span>
+              </div>
+              <p class="onyx-slide-desc">
+                Sub-2ms System One micro-decisions execute in compiled C on CPU. Routine edits dispatch to local GPU models at 153 tok/s, reserving cloud frontier models exclusively for multi-file architectural planning.
+              </p>
+              <div class="onovo-bts">
+                <a class="onyx-btn-primary" href="/download/onyx-windows-x64.exe">
+                  <span>Download for Windows</span>
+                  <i class="arrow"><span></span></i>
+                </a>
+                <a class="onyx-btn-ghost" href="/cloud-agent">
+                  <span>Launch cloud agent</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- SLIDE 2: Tree-Sitter Repo Map & Monaco Inline Diff Lens -->
+          <div class="onovo-hero-parallax-section">
+            <div class="image" data-dimg="assets/images/hero-p-3.jpg" data-mimg="assets/images/hero-p-3.jpg" style="background-image: url(assets/images/hero-p-3.jpg);"></div>
+            <div class="container">
+              <div class="onyx-pill-badge">
+                <span>AST codebase indexing • Virtual hunk decorations</span>
+              </div>
+              <div class="onovo-subtitle-1 onovo-text-white">
+                <span data-splitting>Code intelligence // Tree-Sitter AST</span>
+              </div>
+              <div class="title onovo-text-white">
+                <span data-splitting>In-process syntax parser <br>and surgical diff lens</span>
+              </div>
+              <p class="onyx-slide-desc">
+                Bipartite graph indexing maps symbols, types, and call hierarchies across 37 languages into token-bounded context. Review agent proposals with inline virtual decorations and one-click hunk acceptance.
+              </p>
+              <div class="onovo-bts">
+                <a class="onyx-btn-primary" href="/cloud-agent">
+                  <span>Open workspace with repo map</span>
+                  <i class="arrow"><span></span></i>
+                </a>
+                <a class="onyx-btn-ghost" href="index.html#comparison">
+                  <span>View feature comparison</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- SLIDE 3: Omni-MCP Universal Tool Gateway & Live PTY Terminal -->
+          <div class="onovo-hero-parallax-section">
+            <div class="image" data-dimg="assets/images/hero-27.jpg" data-mimg="assets/images/hero-27.jpg" style="background-image: url(assets/images/hero-27.jpg);"></div>
+            <div class="container">
+              <div class="onyx-pill-badge">
+                <span>Model Context Protocol • PTY process supervisor</span>
+              </div>
+              <div class="onovo-subtitle-1 onovo-text-white">
+                <span data-splitting>Execution // Process supervision</span>
+              </div>
+              <div class="title onovo-text-white">
+                <span data-splitting>MCP tool discovery <br>and terminal supervisor</span>
+              </div>
+              <p class="onyx-slide-desc">
+                Integrated WebSocket pseudo-terminal with interactive prompt traps for PowerShell and Bash. Shadow git worktrees isolate background agent runs so your active workspace remains uninterrupted.
+              </p>
+              <div class="onovo-bts">
+                <a class="onyx-btn-primary" href="/cloud-agent">
+                  <span>Launch terminal session</span>
+                  <i class="arrow"><span></span></i>
+                </a>
+                <a class="onyx-btn-ghost" href="https://github.com/Manash8666/oynx" target="_blank">
+                  <span>View source on GitHub</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- SLIDE 4: Dual-Licensing & Enterprise Code Ownership -->
+          <div class="onovo-hero-parallax-section">
+            <div class="image" data-dimg="assets/images/hero-p-2-1.jpg" data-mimg="assets/images/hero-p-2-1.jpg" style="background-image: url(assets/images/hero-p-2-1.jpg);"></div>
+            <div class="container">
+              <div class="onyx-pill-badge">
+                <span>Open source AGPL-3.0 • Commercial enterprise EULA</span>
+              </div>
+              <div class="onovo-subtitle-1 onovo-text-white">
+                <span data-splitting>Licensing // Code sovereignty</span>
+              </div>
+              <div class="title onovo-text-white">
+                <span data-splitting>Open core engineering <br>with complete IP ownership</span>
+              </div>
+              <p class="onyx-slide-desc">
+                Free for software teams under GNU AGPL-3.0, with commercial exemptions governed by enterprise EULA. You retain exclusive copyright over all generated assets with zero third-party telemetry.
+              </p>
+              <div class="onovo-bts">
+                <a class="onyx-btn-primary" href="index.html#pricing">
+                  <span>View enterprise pricing</span>
+                  <i class="arrow"><span></span></i>
+                </a>
+                <a class="onyx-btn-ghost" href="index.html">
+                  <span>Documentation</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation Controls -->
+          <div class="onovo-navs js-hero-parallax-navs">
+            <div class="onovo-prev js-hero-parallax-prev nav--white onovo-hover-2">
+              <i></i>
+            </div>
+            <div class="onovo-next js-hero-parallax-next nav--white onovo-hover-2">
+              <i></i>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/bootstrap.js"></script>
+  <script src="assets/js/splitting.js"></script>
+  <script src="assets/js/scroll-out.js"></script>
+  <script src="assets/js/jquery.pagepiling.js"></script>
+  <script src="assets/js/jquery.easy_number_animate.js"></script>
+  <script src="assets/js/swiper.js"></script>
+  <script src="assets/js/common.js"></script>
+
+  <script>
+    // Initialize Splitting on load
+    document.addEventListener("DOMContentLoaded", function() {
+      if (typeof Splitting !== "undefined") {
+        Splitting();
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -69,15 +69,15 @@ export const BYOAISection: React.FC = () => {
     <section id="byoai" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-16">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-anthracite-surface border border-white/[0.08] text-[#d8ff38] font-sans text-xs font-medium tracking-micro mb-4">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-anthracite-surface border border-white/[0.08] text-[#d8ff38] font-mono text-xs font-medium mb-4">
           <Key className="w-3.5 h-3.5" />
-          <span>BYOAI: BRING YOUR OWN AI</span>
+          <span>BYOAI: Bring your own AI</span>
         </div>
         <h2 className="font-sans text-3xl sm:text-4xl font-semibold leading-[1.15] tracking-tight text-white mb-4 text-balance">
-          Total Model Sovereignty. Zero Vendor Lock-in.
+          Total model sovereignty, zero vendor lock-in
         </h2>
         <p className="font-sans text-lg font-normal leading-[1.5] tracking-lead text-zinc-400 text-balance">
-          When Cursor drops model support or hikes prices, you get locked out. In Onyx, you have true <strong className="text-white font-medium">BYOAI</strong>: run free local open weights, plug in direct API keys, or route to private corporate gateways.
+          When Cursor drops model support or raises prices, teams lose access. Onyx provides direct <strong className="text-white font-medium">BYOAI</strong>: run local open weights, connect direct API keys, or route to private corporate gateways.
         </p>
       </div>
 
@@ -95,18 +95,18 @@ export const BYOAISection: React.FC = () => {
                 setSelectedProvider(m.defaultProvider)
                 setTestStatus('idle')
               }}
-              className={`p-7 rounded-2xl cursor-pointer transition-all border ${
+              className={`p-7 rounded-xl cursor-pointer transition-all border ${
                 isSelected
-                  ? 'bg-anthracite-surface border-volt/50 shadow-volt-glow'
+                  ? 'bg-anthracite-surface border-[#d8ff38]/50'
                   : 'anthracite-card border-white/[0.08] hover:border-white/[0.2]'
               }`}
             >
               <div className="flex items-center justify-between mb-4">
-                <div className={`p-2.5 rounded-xl ${isSelected ? 'bg-volt text-[#07080a]' : 'bg-anthracite-elevated text-[#d8ff38]'}`}>
+                <div className={`p-2.5 rounded-lg ${isSelected ? 'bg-[#d8ff38] text-[#07080a]' : 'bg-anthracite-elevated text-[#d8ff38]'}`}>
                   <Icon className="w-5 h-5" />
                 </div>
-                <span className={`text-[10px] font-mono-code px-2.5 py-0.5 rounded-full border ${
-                  isSelected ? 'bg-volt/10 text-[#d8ff38] border-volt/30' : 'bg-anthracite-elevated text-zinc-400 border-white/[0.06]'
+                <span className={`text-[10px] font-mono-code px-2.5 py-0.5 rounded-md border ${
+                  isSelected ? 'bg-[#d8ff38]/10 text-[#d8ff38] border-[#d8ff38]/30' : 'bg-anthracite-elevated text-zinc-400 border-white/[0.06]'
                 }`}>
                   {m.badge}
                 </span>
@@ -117,7 +117,7 @@ export const BYOAISection: React.FC = () => {
               <div className="space-y-2 pt-4 border-t border-white/[0.06] text-xs font-mono-code text-zinc-400">
                 {m.specs.map((sp, sIdx) => (
                   <div key={sIdx} className="flex items-center gap-2">
-                    <span className="text-[#22c55e]">✓</span>
+                    <Check className="w-3.5 h-3.5 text-[#22c55e] shrink-0" />
                     <span>{sp}</span>
                   </div>
                 ))}
@@ -128,12 +128,12 @@ export const BYOAISection: React.FC = () => {
       </div>
 
       {/* Interactive BYOAI Endpoint Tester Console */}
-      <div className="bg-anthracite-charcoal rounded-3xl p-6 sm:p-10 border border-white/[0.08] shadow-2xl text-left">
+      <div className="bg-anthracite-charcoal rounded-2xl p-6 sm:p-10 border border-white/[0.08] shadow-2xl text-left">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-6 border-b border-white/[0.08]">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono-code text-[#d8ff38] uppercase tracking-wider mb-1">
-              <span className="w-2 h-2 rounded-full bg-[#22c55e] animate-pulse"></span>
-              Live BYOAI Configurator
+            <div className="flex items-center gap-2 text-xs font-mono-code text-[#d8ff38] mb-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e]"></span>
+              Live BYOAI configurator
             </div>
             <h4 className="font-sans font-semibold text-xl tracking-snug text-white">
               Configure {current.title} in Onyx IDE

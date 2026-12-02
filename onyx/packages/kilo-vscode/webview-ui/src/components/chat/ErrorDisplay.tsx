@@ -83,7 +83,7 @@ export const ErrorDisplay: Component<ErrorDisplayProps> = (props) => {
       <Match when={isUnauthorizedPaidModelError(parsed())}>
         <div data-component="auth-prompt">
           <div data-slot="auth-prompt-header">
-            <span data-slot="auth-prompt-icon">✨</span>
+            <Icon name="warning" size="small" />
             <span data-slot="auth-prompt-title">{t("error.paidModel.title")}</span>
           </div>
           <p data-slot="auth-prompt-description">{t("error.paidModel.description")}</p>
@@ -95,7 +95,7 @@ export const ErrorDisplay: Component<ErrorDisplayProps> = (props) => {
       <Match when={isUnauthorizedPromotionLimitError(parsed())}>
         <div data-component="auth-prompt">
           <div data-slot="auth-prompt-header">
-            <span data-slot="auth-prompt-icon">🕙</span>
+            <Icon name="warning" size="small" />
             <span data-slot="auth-prompt-title">{t("error.promotionLimit.title")}</span>
           </div>
           <p data-slot="auth-prompt-description">{t("error.promotionLimit.description")}</p>

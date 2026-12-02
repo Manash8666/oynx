@@ -129,4 +129,25 @@ test.describe('Onyx Desktop IDE UI · Luxury Obsidian & Electric Volt Experience
     await expect(page.locator('.onyx-copilot-stream')).toContainText('Agent Lucifer Thought Stream')
     await expect(page.locator('.onyx-copilot-stream')).toContainText('Apply Surgical Patch to Editor')
   })
+
+  test('Desktop IDE includes Unslop Craft Tool tab and Command Palette Unslop integration', async ({ page }) => {
+    await page.goto(`${CONSOLE_BASE_URL}/desktop-ide`, { waitUntil: 'networkidle' })
+
+    const unslopTab = page.locator('.onyx-bottom-tab:has-text("Unslop Craft")')
+    await expect(unslopTab).toBeVisible()
+    await unslopTab.click()
+
+    const unslopPanel = page.locator('.unslop-tool-panel')
+    await expect(unslopPanel).toBeVisible()
+    await expect(unslopPanel).toContainText('Unslop Craft & Linter Tool')
+    await expect(unslopPanel).toContainText('Craft Score:')
+
+    await unslopPanel.locator('button:has-text("Auto-Unslop Code")').click()
+    await expect(unslopPanel).toContainText('Refactored via 9-Pass Craft Engine')
+
+    // Verify Command Palette includes Unslop commands
+    await page.locator('.onyx-titlebar-center').click()
+    await page.fill('.onyx-palette-input', 'Unslop')
+    await expect(page.locator('.onyx-palette-item').first()).toContainText('Audit Active File')
+  })
 })

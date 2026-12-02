@@ -1,5 +1,7 @@
 import { Component, createSignal, createEffect, onMount, onCleanup, For, Show } from "solid-js"
 import "../../styles/desktop-ide.css"
+import { UnslopTool } from "../../components/UnslopTool"
+import { refactorSlop } from "../../lib/unslop"
 
 interface ProjectFile {
   path: string
@@ -39,8 +41,8 @@ export default function OnyxStudioWorkspace() {
   return (
     <main className="onyx-workspace-root bg-[#07080a] text-white">
       <header className="flex items-center justify-between border-b border-white/10 px-6 py-4">
-        <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-          <span className="text-[#d8ff38]">⚡</span> Onyx Autonomous AI IDE
+        <h1 className="text-xl font-semibold tracking-tight text-white flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-[#d8ff38]" /> Onyx Autonomous AI IDE
         </h1>
         <AstGuardBadge health={astIntegrity} />
       </header>
@@ -119,9 +121,9 @@ export const DesktopIdeRoute: Component = () => {
 
   // Layout Panels Visibility
   const [leftSidebarVisible, setLeftSidebarVisible] = createSignal(true)
-  const [activeActivityTab, setActiveActivityTab] = createSignal<"explorer" | "search" | "git" | "debug" | "extensions" | "ast">("explorer")
+  const [activeActivityTab, setActiveActivityTab] = createSignal<"explorer" | "search" | "git" | "debug" | "extensions" | "ast" | "unslop">("explorer")
   const [bottomPanelVisible, setBottomPanelVisible] = createSignal(true)
-  const [bottomTab, setBottomTab] = createSignal<"terminal" | "problems" | "output" | "debug" | "ports">("terminal")
+  const [bottomTab, setBottomTab] = createSignal<"terminal" | "problems" | "output" | "debug" | "ports" | "unslop">("terminal")
   const [copilotVisible, setCopilotVisible] = createSignal(true)
 
   // Interactive Command Palette Modal
@@ -328,6 +330,19 @@ export const DesktopIdeRoute: Component = () => {
       setBottomTab("terminal")
       setBottomPanelVisible(true)
       setTerminalLogs(prev => [...prev, "$ bun test", "✓ 40 tests passed across 5 test suites (100% Green)"])
+    }},
+    { id: "cmd-unslop-audit", title: "Unslop: Audit Active File for UI & Prose Slop", category: "Unslop", shortcut: "Ctrl+Shift+U", action: () => {
+      setBottomTab("unslop")
+      setBottomPanelVisible(true)
+      setTerminalLogs(prev => [...prev, `[unslop] Audited ${activeFilePath()} against 4-repo 9-Pass & 19-Blacklist rules`])
+    }},
+    { id: "cmd-unslop-fix", title: "Unslop: Auto-Refactor Active File to Quiet Craft (9-Pass)", category: "Unslop", shortcut: "Ctrl+Alt+U", action: () => {
+      const res = refactorSlop(editorContent(), "all")
+      setEditorContent(res.refactored)
+      setFiles(prev => prev.map(f => f.path === activeFilePath() ? { ...f, content: res.refactored, modified: true } : f))
+      setBottomTab("unslop")
+      setBottomPanelVisible(true)
+      setTerminalLogs(prev => [...prev, `[unslop:refactor] Applied ${res.diffsApplied} craft passes to ${activeFilePath()} (${res.initialScore} -> ${res.finalScore}/100)`])
     }}
   ]
 
@@ -406,6 +421,20 @@ export const DesktopIdeRoute: Component = () => {
         return
       }
 
+      // Ctrl+Shift+U: Unslop Audit
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'u') {
+        e.preventDefault()
+        commandList.find(c => c.id === 'cmd-unslop-audit')?.action()
+        return
+      }
+
+      // Ctrl+Alt+U: Auto-Refactor Unslop
+      if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'u') {
+        e.preventDefault()
+        commandList.find(c => c.id === 'cmd-unslop-fix')?.action()
+        return
+      }
+
       // Ctrl+S: Save
       if (e.ctrlKey && e.key.toLowerCase() === 's' && !e.shiftKey) {
         e.preventDefault()
@@ -454,7 +483,10 @@ export const DesktopIdeRoute: Component = () => {
 
         {/* Center Search / Command Palette Pill */}
         <div class="onyx-titlebar-center" onClick={() => setPaletteOpen(true)} title="Show All Commands (Ctrl+Shift+P)">
-          <span>🔍</span>
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
           <span>Vibe Code Platform — Onyx Autonomous Studio</span>
           <span style={{ "font-size": "10px", background: "rgba(255,255,255,0.08)", padding: "1px 6px", "border-radius": "3px" }}>Ctrl+Shift+P</span>
         </div>
@@ -509,7 +541,10 @@ export const DesktopIdeRoute: Component = () => {
               }}
               title="Explorer (Ctrl+Shift+E)"
             >
-              📄
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+                <polyline points="13 2 13 9 20 9" />
+              </svg>
             </button>
             <button
               type="button"
@@ -520,7 +555,10 @@ export const DesktopIdeRoute: Component = () => {
               }}
               title="Search Across Files (Ctrl+Shift+F)"
             >
-              🔍
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
             </button>
             <button
               type="button"
@@ -531,7 +569,12 @@ export const DesktopIdeRoute: Component = () => {
               }}
               title="Source Control (Ctrl+Shift+G)"
             >
-              🔀
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <line x1="6" y1="3" x2="6" y2="15" />
+                <circle cx="18" cy="6" r="3" />
+                <circle cx="6" cy="18" r="3" />
+                <path d="M18 9a9 9 0 0 1-9 9" />
+              </svg>
               <span class="onyx-badge-dot"></span>
             </button>
             <button
@@ -543,7 +586,9 @@ export const DesktopIdeRoute: Component = () => {
               }}
               title="Run & Debug (Ctrl+Shift+D)"
             >
-              ▶
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
             </button>
             <button
               type="button"
@@ -554,7 +599,12 @@ export const DesktopIdeRoute: Component = () => {
               }}
               title="Extensions & MCP Servers (Ctrl+Shift+X)"
             >
-              🧩
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+              </svg>
             </button>
             <button
               type="button"
@@ -565,7 +615,24 @@ export const DesktopIdeRoute: Component = () => {
               }}
               title="Tree-Sitter AST & SAST Sentry (Ctrl+Shift+A)"
             >
-              🛡️
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class={`onyx-activity-btn ${activeActivityTab() === 'unslop' && leftSidebarVisible() ? 'active' : ''}`}
+              onClick={() => {
+                setActiveActivityTab('unslop')
+                setLeftSidebarVisible(true)
+                setBottomTab('unslop')
+                setBottomPanelVisible(true)
+              }}
+              title="Unslop Craft & Linter Tool (Ctrl+Shift+U)"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#d8ff38" stroke-width="1.8">
+                <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z" />
+              </svg>
             </button>
           </div>
 
@@ -576,7 +643,10 @@ export const DesktopIdeRoute: Component = () => {
               onClick={() => setPaletteOpen(true)}
               title="Open Settings & Keybindings (Ctrl+,)"
             >
-              ⚙️
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
             </button>
           </div>
         </aside>
@@ -620,7 +690,9 @@ export const DesktopIdeRoute: Component = () => {
                     onClick={() => handleOpenFile(f.path)}
                   >
                     <div class="onyx-tree-item-name">
-                      <span>{f.path.endsWith('.tsx') || f.path.endsWith('.ts') ? '📄' : f.path.endsWith('.json') ? '⚙️' : '📝'}</span>
+                      <span style={{ "font-size": "10px", color: "#94a3b8", "font-family": "monospace" }}>
+                        {f.path.endsWith('.tsx') || f.path.endsWith('.ts') ? 'TS' : f.path.endsWith('.json') ? '{}' : 'MD'}
+                      </span>
                       <span>{f.path}</span>
                     </div>
                     <Show when={f.modified}>
@@ -650,11 +722,11 @@ export const DesktopIdeRoute: Component = () => {
 
               <div class="onyx-welcome-container">
                 <div class="onyx-welcome-badge">
-                  <span>⚡</span>
+                  <span style={{ width: "6px", height: "6px", "border-radius": "50%", background: "#d8ff38" }}></span>
                   <span>ONYX AUTONOMOUS AI IDE · RETINA HIGH-DPI READY</span>
                 </div>
 
-                {/* Primary Action Buttons (Matching Antigravity Screenshot 1) */}
+                {/* Primary Action Buttons */}
                 <div class="onyx-welcome-actions">
                   <button
                     type="button"
@@ -663,7 +735,6 @@ export const DesktopIdeRoute: Component = () => {
                       if (files().length > 0) handleOpenFile(files()[0].path)
                     }}
                   >
-                    <span>📁</span>
                     <span>Open Folder</span>
                   </button>
 
@@ -673,13 +744,23 @@ export const DesktopIdeRoute: Component = () => {
                     onClick={() => {
                       const repo = prompt("Enter Git repository URL to clone:")
                       if (repo) {
-                        setTerminalLogs(prev => [...prev, `[git:clone] Cloning ${repo} into virtual microVM...`, "✓ Clone complete in 1.2s"])
+                        setTerminalLogs(prev => [...prev, `[git:clone] Cloning ${repo} into virtual microVM...`, "Clone complete in 1.2s"])
                         setActiveCanvas("editor")
                       }
                     }}
                   >
-                    <span>📋</span>
                     <span>Clone Repository</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="onyx-btn-clone-repo"
+                    onClick={() => {
+                      setBottomTab("unslop")
+                      setBottomPanelVisible(true)
+                    }}
+                  >
+                    <span>Unslop Craft Tool</span>
                   </button>
                 </div>
 
@@ -705,7 +786,6 @@ export const DesktopIdeRoute: Component = () => {
                 <div class="onyx-welcome-shortcuts-section">
                   <div class="onyx-shortcuts-header">
                     <span class="onyx-shortcuts-title">
-                      <span>⌨️</span>
                       <span>Global Standard &amp; Onyx Shortcuts</span>
                     </span>
                     <span style={{ "font-size": "10px", color: "#64748b", "font-family": "monospace" }}>Press keys anytime</span>
@@ -853,11 +933,18 @@ export const DesktopIdeRoute: Component = () => {
                   >
                     <span>Ports</span>
                   </button>
+                  <button
+                    type="button"
+                    class={`onyx-bottom-tab ${bottomTab() === 'unslop' ? 'active' : ''}`}
+                    onClick={() => setBottomTab('unslop')}
+                  >
+                    <span>Unslop Craft</span>
+                  </button>
                 </div>
 
                 <div class="onyx-bottom-actions">
                   <span style={{ "font-size": "11px", color: "#64748b", "font-family": "monospace", "margin-right": "8px" }}>pwsh · US-East Cluster</span>
-                  <button type="button" class="onyx-icon-btn-sm" onClick={() => setTerminalLogs([])} title="Clear Terminal">🗑️</button>
+                  <button type="button" class="onyx-icon-btn-sm" onClick={() => setTerminalLogs([])} title="Clear Terminal">Clear</button>
                   <button type="button" class="onyx-icon-btn-sm" onClick={() => setBottomPanelVisible(false)} title="Close Panel">✕</button>
                 </div>
               </div>
@@ -909,6 +996,19 @@ export const DesktopIdeRoute: Component = () => {
                     <div><span style={{ color: "#d8ff38" }}>3018</span> (Console App - Preview)</div>
                   </div>
                 </Show>
+
+                <Show when={bottomTab() === 'unslop'}>
+                  <UnslopTool
+                    compact={true}
+                    activeFileName={() => activeFilePath()}
+                    activeFileCode={() => editorContent()}
+                    onApplyToEditor={(cleanCode) => {
+                      setEditorContent(cleanCode)
+                      setFiles(prev => prev.map(f => f.path === activeFilePath() ? { ...f, content: cleanCode, modified: true } : f))
+                      setTerminalLogs(prev => [...prev, `[unslop] Refactored ${activeFilePath()} cleanly`])
+                    }}
+                  />
+                </Show>
               </div>
             </section>
           </Show>
@@ -920,7 +1020,7 @@ export const DesktopIdeRoute: Component = () => {
           <aside class="onyx-copilot-panel">
             <div class="onyx-copilot-header">
               <div class="onyx-copilot-title">
-                <span style={{ color: "#d8ff38" }}>✦</span>
+                <span style={{ width: "6px", height: "6px", "border-radius": "50%", background: "#d8ff38" }}></span>
                 <span>Agent Lucifer (Autonomous)</span>
               </div>
               <div style={{ display: "flex", gap: "6px" }}>
@@ -934,7 +1034,7 @@ export const DesktopIdeRoute: Component = () => {
                   }}
                   title="Switch Model"
                 >
-                  ⚡
+                  Model
                 </button>
                 <button type="button" class="onyx-icon-btn-sm" onClick={() => setCopilotVisible(false)} title="Close Panel">
                   ✕
@@ -1021,7 +1121,7 @@ export const DesktopIdeRoute: Component = () => {
                     class="onyx-key-badge"
                     onClick={() => setPermissionMode(permissionMode() === 'auto' ? 'manual' : 'auto')}
                   >
-                    {permissionMode() === 'auto' ? '⚡ Auto' : '✋ Manual'}
+                    {permissionMode() === 'auto' ? 'Auto' : 'Manual'}
                   </button>
                 </div>
 
@@ -1053,7 +1153,7 @@ export const DesktopIdeRoute: Component = () => {
             <span style={{ "margin-left": "4px" }}>⚠ 0</span>
           </div>
           <div class="onyx-status-pill emerald">
-            <span>🔀 main</span>
+            <span>git: main</span>
           </div>
         </div>
 
@@ -1071,7 +1171,7 @@ export const DesktopIdeRoute: Component = () => {
             <span>UTF-8</span>
           </div>
           <div class="onyx-status-pill" onClick={() => setPaletteOpen(true)} title="Shortcuts & Command Palette (Ctrl+Shift+P)">
-            <span>⌨ Shortcuts</span>
+            <span>Shortcuts</span>
           </div>
         </div>
       </footer>

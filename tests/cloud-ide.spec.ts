@@ -347,4 +347,22 @@ test.describe('Onyx Cloud IDE - Autonomous Workbench & Claude UI Integration', (
     await expect(qaMsg).toContainText('QA & Test Suite Synthesis')
     await expect(qaMsg.locator('.agent-apply-btn')).toBeVisible()
   })
+
+  test('Unslop Craft Tool audits UI/prose slop and auto-refactors cleanly in Cloud IDE', async ({ page }) => {
+    await page.goto(`${CONSOLE_BASE_URL}/cloud-agent`, { waitUntil: 'networkidle' })
+
+    // Quick card in Hub view opens Unslop Craft tab directly in workspace
+    const unslopCard = page.locator('.claude-quick-card:has-text("Unslop UI & Prose Craft")')
+    await expect(unslopCard).toBeVisible()
+    await unslopCard.click()
+
+    await expect(page.locator('.ide-workspace-view')).toBeVisible()
+    const unslopPanel = page.locator('.unslop-tool-panel')
+    await expect(unslopPanel).toBeVisible()
+    await expect(unslopPanel).toContainText('Unslop Craft & Linter Tool')
+    await expect(unslopPanel).toContainText('Craft Score:')
+
+    await unslopPanel.locator('button:has-text("Auto-Unslop Code")').click()
+    await expect(unslopPanel).toContainText('Refactored via 9-Pass Craft Engine')
+  })
 })

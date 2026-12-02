@@ -47,11 +47,11 @@ export function AppHeader(props: AppHeaderProps) {
 
       <div class="cloud-top-right">
         <div class="cloud-status-pill" title="In-process compiler verification and AST linting are active">
-          <span class="pulse-dot green"></span>
+          <span style={{ width: "6px", height: "6px", "border-radius": "50%", background: "#22c55e" }}></span>
           <span>AST Verifier: Active</span>
         </div>
         <div class="cloud-status-pill" title="Firecracker MicroVM Swarm cluster SLA">
-          <span class="pulse-dot volt"></span>
+          <span style={{ width: "6px", height: "6px", "border-radius": "50%", background: "#d8ff38" }}></span>
           <span>US-East Cluster: 99.98% SLA</span>
         </div>
         <a class="cloud-btn-ide-launch" href="/cloud-agent" title="Launch Cloud IDE Autonomous Workbench">

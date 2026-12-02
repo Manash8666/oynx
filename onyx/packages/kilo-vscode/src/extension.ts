@@ -909,6 +909,45 @@ export async function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand("kilo-code.new.reload", () => {
       provider.reload().catch((e) => console.error("[Kilo New] reload command failed:", e))
     }),
+    vscode.commands.registerCommand("kilo-code.new.unslopAudit", async () => {
+      const editor = vscode.window.activeTextEditor
+      if (!editor) {
+        void vscode.window.showInformationMessage("Open a file in the editor to audit UI and copywriting slop.")
+        return
+      }
+      const { auditDocumentSlop } = await import("./unslop")
+      const report = auditDocumentSlop(editor.document.getText())
+      const summary = report.violations.slice(0, 3).map((v) => `L${v.line}: ${v.title}`).join(" | ")
+      void vscode.window.showInformationMessage(
+        report.violations.length === 0
+          ? `Unslop Craft Score: 100/100 (Clean)`
+          : `Unslop Craft Score: ${report.score}/100 (${report.violations.length} violations) — ${summary}`,
+      )
+    }),
+    vscode.commands.registerCommand("kilo-code.new.unslopRefactor", async () => {
+      const editor = vscode.window.activeTextEditor
+      if (!editor) {
+        void vscode.window.showInformationMessage("Open a file in the editor to apply Unslop 9-Pass craft refactoring.")
+        return
+      }
+      const { refactorDocumentSlop } = await import("./unslop")
+      const text = editor.document.getText()
+      const res = refactorDocumentSlop(text)
+      if (res.refactored === text) {
+        void vscode.window.showInformationMessage(`Unslop Craft Score: ${res.scoreAfter}/100 — No changes needed.`)
+        return
+      }
+      const fullRange = new vscode.Range(
+        editor.document.positionAt(0),
+        editor.document.positionAt(text.length),
+      )
+      await editor.edit((builder) => {
+        builder.replace(fullRange, res.refactored)
+      })
+      void vscode.window.showInformationMessage(
+        `Unslopped active file: ${res.scoreBefore}/100 -> ${res.scoreAfter}/100 (${res.changes.join(", ")})`,
+      )
+    }),
   )
 
   // Register code actions (editor context menus, terminal context menus, keyboard shortcuts)

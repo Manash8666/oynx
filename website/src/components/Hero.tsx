@@ -224,8 +224,8 @@ export const Hero: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <span className="w-2 h-2 rounded-full bg-[#22c55e] animate-pulse"></span>
-            <span className="text-[#22c55e] font-medium text-[10px] sm:text-[11px] whitespace-nowrap">0 Diagnostics • AST Clean</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e]"></span>
+            <span className="text-[#22c55e] font-medium text-[10px] sm:text-[11px] whitespace-nowrap">0 Diagnostics · AST Clean</span>
           </div>
         </div>
 

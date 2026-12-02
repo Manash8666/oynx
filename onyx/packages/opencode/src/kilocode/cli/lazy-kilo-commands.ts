@@ -71,3 +71,9 @@ export const DevAliasCommand = lazy({
   describe: false,
   load: async () => (await import("@/kilocode/cli/dev-setup")).DevAliasCommand,
 })
+
+export const UnslopCommand = lazy({
+  command: "unslop <target>",
+  describe: "audit or auto-refactor UI code and prose using the 4-repo Unslop Craft engine",
+  load: async () => (await import("@/kilocode/cli/cmd/unslop")).UnslopCommand,
+})

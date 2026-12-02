@@ -119,34 +119,34 @@ export const ColibriPage: React.FC = () => {
     <div className="pt-24 pb-20 px-4 sm:px-6 max-w-7xl mx-auto space-y-16">
       {/* Hero Header */}
       <div className="text-center space-y-5">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#d8ff38]/30 bg-[#d8ff38]/10 text-xs font-mono text-[#d8ff38]">
-          <span className="w-2 h-2 rounded-full bg-[#d8ff38] animate-pulse" />
-          PURE C NVME HIERARCHICAL INFERENCE · AGENT LUCIFER
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg border border-[#d8ff38]/30 bg-[#d8ff38]/10 text-xs font-mono text-[#d8ff38]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#d8ff38]" />
+          Pure C NVMe hierarchical inference · Agent Lucifer
         </div>
         <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight">
           Run 700B MoE Frontier Models on Consumer NVMe SSDs with <span className="text-[#d8ff38]">Enhanced Colibri</span>
         </h1>
         <p className="text-base sm:text-lg text-gray-400 max-w-3xl mx-auto">
           Instead of fitting 700B parameters into datacenter GPUs, Onyx keeps dense attention in RAM (~12–18 GB)
-          and streams dynamically routed experts directly from consumer NVMe SSDs using 5 groundbreaking hardware optimizations.
+          and streams dynamically routed experts directly from consumer NVMe SSDs with hardware-level optimizations.
         </p>
 
         {/* Core Value Badges */}
         <div className="flex flex-wrap justify-center gap-3 pt-2">
           <span className="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-800 text-xs font-mono text-gray-300">
-            ⚡ 5.2x Faster than Upstream Colibri
+            5.2x faster than upstream Colibri
           </span>
           <span className="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-800 text-xs font-mono text-gray-300">
-            🔒 100% Offline Air-Gapped Zero Data Leakage
+            Offline air-gapped zero data leakage
           </span>
           <span className="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-800 text-xs font-mono text-gray-300">
-            ⚙️ Pure C Core (Zero Python/CUDA Wheels)
+            Pure C core (zero Python/CUDA wheels)
           </span>
           <span className="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-800 text-xs font-mono text-gray-300">
-            ⏱️ System One Decision Head (&lt;2ms on CPU)
+            System One decision head (&lt;2ms on CPU)
           </span>
           <span className="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-800 text-xs font-mono text-gray-300">
-            🔌 Native Model Context Protocol ('coli mcp')
+            Native Model Context Protocol (&apos;coli mcp&apos;)
           </span>
         </div>
       </div>
@@ -334,8 +334,8 @@ export const ColibriPage: React.FC = () => {
 
           {/* Integration Card */}
           <div className="rounded-xl border border-[#d8ff38]/30 bg-[#d8ff38]/5 p-5 space-y-3">
-            <div className="w-8 h-8 rounded-lg bg-[#d8ff38] text-black flex items-center justify-center font-bold text-sm">
-              ⚡
+            <div className="w-8 h-8 rounded-lg bg-[#d8ff38] text-black flex items-center justify-center font-mono font-bold text-xs">
+              5.2x
             </div>
             <h3 className="text-lg font-bold text-white">Combined Performance</h3>
             <p className="text-xs text-gray-400 leading-relaxed">

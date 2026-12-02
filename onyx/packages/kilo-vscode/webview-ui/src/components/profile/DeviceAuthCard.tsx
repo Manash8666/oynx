@@ -220,7 +220,7 @@ const DeviceAuthCard: Component<DeviceAuthCardProps> = (props) => {
                 onClick={handleCopyUrl}
                 title={language.t("deviceAuth.action.copyUrl")}
               >
-                📋
+                Copy
               </Button>
               <Button variant="secondary" size="small" onClick={handleOpenBrowser}>
                 {language.t("deviceAuth.action.openBrowser")}
@@ -332,7 +332,7 @@ const DeviceAuthCard: Component<DeviceAuthCardProps> = (props) => {
       <Match when={props.status === "success"}>
         <Card>
           <div style={{ "text-align": "center" }}>
-            <span style={{ "font-size": "var(--kilo-font-size-24)" }}>✅</span>
+            <span style={{ "font-size": "var(--kilo-font-size-14)", color: "#22c55e", "font-weight": 700 }}>Verified</span>
             <p
               style={{
                 "font-size": "var(--kilo-font-size-14)",
@@ -351,7 +351,7 @@ const DeviceAuthCard: Component<DeviceAuthCardProps> = (props) => {
       <Match when={props.status === "error"}>
         <Card>
           <div style={{ "text-align": "center" }}>
-            <span style={{ "font-size": "var(--kilo-font-size-24)" }}>❌</span>
+            <span style={{ "font-size": "var(--kilo-font-size-14)", color: "var(--vscode-errorForeground)", "font-weight": 700 }}>Error</span>
             <p
               style={{
                 "font-size": "var(--kilo-font-size-13)",

@@ -16,9 +16,9 @@ export const RetinaReady: React.FC = () => {
 
         {/* Header */}
         <div className="mb-12 text-center md:text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#162e24] text-[#22c55e] text-xs font-mono mb-4 border border-[#22c55e]/30">
-            <span className="w-2 h-2 rounded-full bg-[#22c55e] animate-pulse" />
-            <span>ONYX-SPEC-RETINA-2026-V1 · GLOBAL DISPLAY CERTIFICATION</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#162e24] text-[#22c55e] text-xs font-mono mb-4 border border-[#22c55e]/30">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e]" />
+            <span>ONYX-SPEC-RETINA-2026-V1 · Global display certification</span>
           </div>
           <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
             Retina Ready &amp; High-DPI Display Compliance
