@@ -91,7 +91,7 @@ export class AudioTranscriber {
   ): Promise<AudioTranscriptionResult> {
     // When calling external OpenAI / Cloud Whisper:
     // Prompt parameter is used for vocabulary biasing as documented in Whisper API
-    const promptBias = vocabularyBias.join(', ');
+    const _promptBias = vocabularyBias.join(', ');
     try {
       // In real cloud execution, post multipart form data to this.endpoint
       // Here we fall back safely if offline

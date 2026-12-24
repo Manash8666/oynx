@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { ContextKeyStore } from '../../src/core/context-keys/context-store.js';
 import { WhenExpressionEvaluator } from '../../src/core/context-keys/expression-evaluator.js';
-import { ChordRouter } from '../../src/core/keybindings/chord-router.js';
 import { CommandRegistry } from '../../src/core/commands/registry.js';
 
 describe('Command Palette & Context-Key (when Clause) Trie Router (Prompt 2)', () => {

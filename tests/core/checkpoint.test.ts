@@ -40,7 +40,7 @@ describe('Deterministic State Checkpoint & Time-Travel Rollback Engine', () => {
     const timeline = manager.getTimeline();
 
     // Turn 1: Initial baseline
-    const cp1 = await manager.createPreExecutionCheckpoint('turn-1', 'Initial baseline', [testFile1]);
+    const _cp1 = await manager.createPreExecutionCheckpoint('turn-1', 'Initial baseline', [testFile1]);
     await writeFile(testFile1, 'export const VERSION = "1.1.0";', 'utf-8');
     timeline.updateTurnStatus('turn-1', 'SUCCESS');
 
@@ -56,13 +56,13 @@ describe('Deterministic State Checkpoint & Time-Travel Rollback Engine', () => {
     timeline.updateTurnStatus('turn-3', 'SUCCESS');
 
     // Turn 4: Mutate version and count
-    const cp4 = await manager.createPreExecutionCheckpoint('turn-4', 'Mutate both', [testFile1, testFile2]);
+    const _cp4 = await manager.createPreExecutionCheckpoint('turn-4', 'Mutate both', [testFile1, testFile2]);
     await writeFile(testFile1, 'export const VERSION = "2.0.0";', 'utf-8');
     await writeFile(testFile2, 'export const COUNT = 999;', 'utf-8');
     timeline.updateTurnStatus('turn-4', 'SUCCESS');
 
     // Turn 5: Broken turn that causes application failure
-    const cp5 = await manager.createPreExecutionCheckpoint('turn-5', 'Broken syntax code', [testFile1]);
+    const _cp5 = await manager.createPreExecutionCheckpoint('turn-5', 'Broken syntax code', [testFile1]);
     await writeFile(testFile1, 'CORRUPTED_SYNTAX_BREAKING_APP();', 'utf-8');
     timeline.updateTurnStatus('turn-5', 'FAILED');
 

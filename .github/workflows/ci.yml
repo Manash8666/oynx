@@ -1,0 +1,193 @@
+name: Onyx CI
+
+on:
+  push:
+    branches: [main, master, "release/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: "true"
+  ONYX_AIRGAPPED_MODE: "true"
+  ONYX_DISABLE_CHANNEL_DB: "true"
+  KILO_DISABLE_CHANNEL_DB: "true"
+  KILO_DISABLE_SESSION_INGEST: "true"
+  BASE_URL: "http://127.0.0.1:3000"
+  CONSOLE_TEST_URL: "http://127.0.0.1:4173"
+
+jobs:
+  root-lint-typecheck-unit:
+    name: Root Lint, Format, Typecheck & Core Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+
+      - name: Install root dependencies from lockfile
+        run: npm ci
+
+      - name: Install onyx lint & format toolchain from lockfile
+        working-directory: onyx
+        run: bun install --frozen-lockfile
+
+      - name: Run oxlint
+        run: npm run lint
+
+      - name: Verify formatting with Prettier
+        run: npm run format:check
+
+      - name: Typecheck root workspace
+        run: npm run typecheck
+
+      - name: Run core Vitest unit suite (offline)
+        run: npx vitest run tests/core
+
+  website-build:
+    name: Website Build & Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: "9"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+          cache-dependency-path: website/pnpm-lock.yaml
+
+      - name: Install website dependencies from lockfile
+        working-directory: website
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck & build website
+        working-directory: website
+        run: pnpm run build
+
+  onyx-monorepo-tests:
+    name: Onyx Console & Extension Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+
+      - name: Install onyx workspace dependencies from lockfile
+        working-directory: onyx
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck, build, and test onyx-console
+        working-directory: onyx/packages/onyx-console
+        run: |
+          bun run typecheck
+          bun run build
+          bun test src
+
+      - name: Typecheck and lint VS Code extension (kilo-vscode)
+        working-directory: onyx/packages/kilo-vscode
+        run: |
+          bun run check-types
+          bun run lint
+
+  playwright-offline-e2e:
+    name: Isolated Offline Playwright E2E Suite
+    runs-on: ubuntu-latest
+    needs: [root-lint-typecheck-unit, website-build, onyx-monorepo-tests]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: "9"
+
+      - name: Install root dependencies from lockfile
+        run: npm ci
+
+      - name: Install website dependencies & build dist
+        working-directory: website
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+
+      - name: Install onyx dependencies & build onyx-console dist
+        working-directory: onyx
+        run: |
+          bun install --frozen-lockfile
+          bun run --cwd packages/onyx-console build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run isolated offline Playwright suites
+        run: npx playwright test --workers=2 --reporter=list
+
+  secret-scan:
+    name: Secret Scan (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run gitleaks with .gitleaks.toml
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITLEAKS_CONFIG: .gitleaks.toml
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  no-kilo-gate:
+    name: Legacy Identifier Audit (kilo → oynx)
+    runs-on: ubuntu-latest
+    # Switch continue-on-error to false once Phase 0 migration completes (see ARCHITECTURE.md)
+    continue-on-error: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for remaining kilo references
+        run: |
+          if rg -i "kilo" --glob '!.git' --glob '!**/node_modules/**' --glob '!**/dist/**' --count-matches; then
+            echo "::warning::Legacy 'kilo' references still exist; complete Phase 0 migration in ARCHITECTURE.md before enforcing hard failure."
+            exit 1
+          fi
+          echo "Zero legacy 'kilo' references found."

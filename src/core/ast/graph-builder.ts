@@ -1,6 +1,4 @@
 import type {
-  AstReference,
-  AstSymbol,
   DependencyGraph,
   DependencyGraphNode,
   ParsedSourceFile,

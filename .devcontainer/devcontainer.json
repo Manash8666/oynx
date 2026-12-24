@@ -1,0 +1,47 @@
+{
+  "name": "Onyx Monorepo Dev Environment",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    },
+    "ghcr.io/devcontainers/features/go:1": {
+      "version": "1.23"
+    }
+  },
+  "forwardPorts": [3000, 4173, 5173],
+  "portsAttributes": {
+    "3000": {
+      "label": "Onyx Local Dev Server & Website"
+    },
+    "4173": {
+      "label": "Onyx Console Offline Harness"
+    },
+    "5173": {
+      "label": "Vite HMR Dev Server"
+    }
+  },
+  "containerEnv": {
+    "ONYX_AIRGAPPED_MODE": "true",
+    "ONYX_DISABLE_CHANNEL_DB": "true",
+    "KILO_DISABLE_CHANNEL_DB": "true",
+    "KILO_DISABLE_SESSION_INGEST": "true",
+    "BASE_URL": "http://127.0.0.1:3000",
+    "CONSOLE_TEST_URL": "http://127.0.0.1:4173"
+  },
+  "postCreateCommand": "npm ci && (cd website && pnpm install --frozen-lockfile) && curl -fsSL https://bun.sh/install | bash -s bun-v1.4.4 && export PATH=\"$HOME/.bun/bin:$PATH\" && (cd onyx && bun install --frozen-lockfile)",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "oxc.oxc-vscode",
+        "esbenp.prettier-vscode",
+        "ms-playwright.playwright",
+        "golang.go"
+      ],
+      "settings": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true
+      }
+    }
+  }
+}

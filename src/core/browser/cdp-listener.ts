@@ -1,4 +1,4 @@
-import type { CDPSession, Page } from 'playwright';
+import type { Page } from 'playwright';
 import type {
   ConsoleMessageRecord,
   ExceptionRecord,

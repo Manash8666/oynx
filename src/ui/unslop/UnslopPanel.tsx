@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { auditSlop } from '../../core/unslop/detector.js';
 import { refactorSlop } from '../../core/unslop/refactorer.js';
-import { DESIGN_PRESETS } from '../../core/unslop/rules.js';
 import type { UnslopAuditReport, UnslopRefactorResult } from '../../core/unslop/types.js';
 
 export interface UnslopPanelProps {

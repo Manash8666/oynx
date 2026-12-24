@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { DapSessionManager } from '../../src/core/dap/session-manager.js';
-import type { Scope, StackFrame } from '../../src/core/dap/types.js';
+import type { StackFrame } from '../../src/core/dap/types.js';
 
 describe('Debug Adapter Protocol (DAP) Subsystem (VS Code Parity)', () => {
   let sessionManager: DapSessionManager;

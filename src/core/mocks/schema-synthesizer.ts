@@ -3,7 +3,7 @@ export class SchemaSynthesizer {
     const segments = urlPath.split('/').filter(Boolean);
     const params: string[] = [];
 
-    const parameterized = segments.map((seg, idx) => {
+    const parameterized = segments.map((seg, _idx) => {
       // Numbers or UUIDs or alphanumeric IDs
       if (/^\d+$/.test(seg)) {
         params.push('id');

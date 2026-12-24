@@ -2,10 +2,6 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { CDPListener, type CDPSessionLike } from '../../src/core/browser/cdp-listener.js';
 import { BrowserRunner } from '../../src/core/browser/runner.js';
 import {
-  browser_navigate,
-  browser_interact,
-  browser_capture_trace,
-  browser_export_spec,
   browserToolDefinitions,
   resetBrowserRunner,
 } from '../../src/core/agent/tools.js';

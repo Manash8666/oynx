@@ -4,7 +4,6 @@ import { AgentExecutionContext } from '../../src/core/agent/execution-context.js
 import { MergeResolver } from '../../src/core/vcs/merge-resolver.js';
 import { join } from 'path';
 import { existsSync } from 'fs';
-import { writeFile, readFile } from 'fs/promises';
 
 describe('Background Git Shadow Worktree Orchestrator (Prompt 2)', () => {
   const repoRoot = process.cwd();

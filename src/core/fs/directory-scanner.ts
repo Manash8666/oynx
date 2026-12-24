@@ -1,5 +1,5 @@
 import { EventEmitter } from 'events';
-import { readdir, stat, open } from 'fs/promises';
+import { readdir, stat } from 'fs/promises';
 import { join, extname } from 'path';
 import type { FileKind, IngestionProgressEvent, SelectedResourceHandle } from './types.js';
 
@@ -24,7 +24,7 @@ export class DirectoryScanner extends EventEmitter {
     '.mp4', '.webm', '.pdf', '.png', '.jpg', '.jpeg', '.webp', '.mp3', '.wav'
   ]);
 
-  public detectKind(filePath: string, sizeBytes: number): FileKind {
+  public detectKind(filePath: string, _sizeBytes: number): FileKind {
     const ext = extname(filePath).toLowerCase();
     if (this.multimodalExtensions.has(ext)) {
       return 'MULTIMODAL_MEDIA';

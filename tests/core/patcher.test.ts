@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { PatchEngine } from '../../src/core/patcher/engine.js';
 import { DiffParser } from '../../src/core/patcher/diff-parser.js';
-import { FuzzyMatcher } from '../../src/core/patcher/fuzzy-matcher.js';
 import { AstPatcher } from '../../src/core/patcher/ast-patcher.js';
 
 describe('Resilient Multi-File Fuzzy Diff & AST Patcher (Prompt 1)', () => {

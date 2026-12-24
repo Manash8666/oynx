@@ -1,5 +1,5 @@
 import { EventEmitter } from 'events';
-import type { DiffHunk, HunkStatus, LineRange } from './types.js';
+import type { DiffHunk, LineRange } from './types.js';
 
 export class HunkManager extends EventEmitter {
   private hunks: DiffHunk[] = [];

@@ -1,5 +1,5 @@
 import { EventEmitter } from 'events';
-import type { BreakpointRecord, Scope, SourceBreakpoint, StackFrame, Variable } from './types.js';
+import type { BreakpointRecord, Scope, SourceBreakpoint, StackFrame } from './types.js';
 
 export class DapClient extends EventEmitter {
   private seq = 1;

@@ -3,7 +3,6 @@ import { AudioTranscriber } from './audio-transcriber.js';
 import { PdfParser } from './pdf-parser.js';
 import type {
   MultimodalContextPayload,
-  PdfParseResult,
   TranscriptSegment,
   VideoSplitResult,
 } from './types.js';

@@ -7,7 +7,11 @@
     "dev": "bun run onyx-dev-server.ts",
     "start": "bun run onyx-dev-server.ts",
     "build": "cd website && npm run build",
+    "typecheck": "tsc --noEmit",
+    "lint": "bun onyx/node_modules/.bin/oxlint -c .oxlintrc.json src scripts tests",
+    "format:check": "bun onyx/node_modules/.bin/prettier --check --config .prettierrc.json --ignore-path .prettierignore scripts/serve-console-local.ts playwright.config.ts tests/cloud-ide.spec.ts tests/desktop-ide.spec.ts",
     "test": "npx playwright test tests/smoke.spec.ts --reporter=list",
+    "test:unit": "npx vitest run tests/core",
     "test:smoke": "npx playwright test tests/smoke.spec.ts --reporter=list"
   },
   "devDependencies": {

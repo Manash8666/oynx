@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { GitScmService } from '../../src/core/vcs/git-scm-service.js';
-import { AgentExecutionContext, REPOSITORY_CLEANLINESS_RULE } from '../../src/core/agent/execution-context.js';
+import { AgentExecutionContext } from '../../src/core/agent/execution-context.js';
 import { WorktreeManager } from '../../src/core/vcs/worktree-manager.js';
-import { mkdtempSync, rmSync, writeFileSync, existsSync, readFileSync } from 'fs';
+import { mkdtempSync, rmSync, writeFileSync, readFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
 import { execSync } from 'child_process';

@@ -17,7 +17,7 @@ export class HybridSearchEngine {
    */
   public generateEmbedding(text: string): number[] {
     const dim = 384;
-    const vec = new Array(dim).fill(0);
+    const vec = Array.from<number>({ length: dim }).fill(0);
     const tokens = this.store.tokenize(text);
 
     for (const token of tokens) {

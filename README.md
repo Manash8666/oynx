@@ -20,7 +20,60 @@ For detailed architecture, design specifications, and setup instructions, please
 - **Regulatory Compliances:** Detailed regulatory, privacy, EAR, and model AUP compliance standards are documented in **[COMPLIANCE.md](COMPLIANCE.md)**.
 - **Customer Code Ownership:** Under both AGPL and EULA, the customer retains **100% exclusive copyright and ownership** of all generated and assisted code.
 
-## Quickstart
+## Fresh-Clone Setup (Offline-Ready)
+
+All default test harnesses run against local loopback servers (`127.0.0.1:3000` and `127.0.0.1:4173`) with zero live production dependencies.
+
+### Option A: Local Toolchain
+Prerequisites: Node.js 22+, pnpm 9+, Bun 1.4.4+, and (optionally) Go 1.23+ for the Windows installer.
+
+```bash
+# 1. Copy environment template (all cloud/telemetry keys are optional & blank by default)
+cp .env.example .env
+
+# 2. Install locked dependencies per workspace
+npm ci
+(cd website && pnpm install --frozen-lockfile)
+(cd onyx && bun install --frozen-lockfile)
+
+# 3. Build workspace bundles
+(cd website && pnpm run build)
+(cd onyx/packages/onyx-console && bun run build)
+
+# 4. Lint, format check, and typecheck
+npm run lint
+npm run format:check
+npm run typecheck
+npx tsc -p website/tsconfig.json --noEmit
+(cd onyx/packages/onyx-console && bun run typecheck)
+(cd onyx/packages/kilo-vscode && bun run check-types && bun run lint)
+
+# 5. Run isolated offline tests
+npm run test:unit
+(cd onyx/packages/onyx-console && bun test src)
+npx playwright test --workers=2 --reporter=list
+```
+
+### Option B: Docker & Docker Compose
+```bash
+docker compose up --build
+# Website & API Dev Server: http://127.0.0.1:3000
+# Local Console Harness:    http://127.0.0.1:4173
+```
+
+### Option C: VS Code Dev Container
+Open the repository in VS Code or GitHub Codespaces and select **Reopen in Container**. `.devcontainer/devcontainer.json` installs locked dependencies, configures Prettier and Oxlint extensions, sets `ONYX_AIRGAPPED_MODE=true`, and forwards ports `3000`, `4173`, and `5173`.
+
+### Package Quick Reference
+| Workspace | Build | Typecheck | Lint / Format | Tests |
+| :--- | :--- | :--- | :--- | :--- |
+| Root (`./`) | `npm run build` | `npm run typecheck` | `npm run lint` / `npm run format:check` | `npm run test:unit` / `npx playwright test` |
+| Website (`website/`) | `pnpm run build` | `npx tsc -p website/tsconfig.json --noEmit` | Prettier (root config) | `npx playwright test tests/smoke.spec.ts` |
+| Console (`onyx/packages/onyx-console/`) | `bun run build` | `bun run typecheck` | `onyx/.oxlintrc.json` | `bun test src` |
+| VS Code Extension (`onyx/packages/kilo-vscode/`) | `bun run bundle:production` | `bun run check-types` | `bun run lint` | `bun test` |
+| Core (`onyx/packages/core/`) | — | `bun run typecheck` | `onyx/.oxlintrc.json` | `bun test test/` |
+
+### Legacy Quickstart
 ```bash
 # 1. Run Automated Legal Compliance Gate (0 Violations Verified)
 cd onyx

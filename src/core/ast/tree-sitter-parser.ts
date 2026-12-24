@@ -127,7 +127,7 @@ export class TreeSitterParser {
     content: string,
     lines: string[],
     filePath: string,
-    lang: SupportedLanguage
+    _lang: SupportedLanguage
   ): { symbols: AstSymbol[]; references: AstReference[]; rootNode: CstNode } {
     const symbols: AstSymbol[] = [];
     const references: AstReference[] = [];
@@ -827,7 +827,7 @@ export class TreeSitterParser {
   private parseUnknown(
     content: string,
     lines: string[],
-    filePath: string
+    _filePath: string
   ): { symbols: AstSymbol[]; references: AstReference[]; rootNode: CstNode } {
     const symbols: AstSymbol[] = [];
     const references: AstReference[] = [];

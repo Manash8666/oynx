@@ -8,6 +8,7 @@ export class AnsiCleaner {
     'g'
   );
 
+  // oxlint-disable-next-line no-control-regex
   private static readonly OSC_REGEX = /\x1B\][^\x07\x1B]*[\x07\x1B\\]/g;
 
   public static clean(text: string): string {
@@ -17,6 +18,7 @@ export class AnsiCleaner {
       .replace(this.ANSI_REGEX, '')
       .replace(/\r\n/g, '\n')
       .replace(/\r/g, '\n')
+      // oxlint-disable-next-line no-control-regex
       .replace(/[\x00-\x08\x0B-\x0C\x0E-\x1F]/g, '');
   }
 

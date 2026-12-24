@@ -3,9 +3,11 @@ import { promisify } from 'util';
 import { join } from 'path';
 import { existsSync, statSync, readdirSync, lstatSync } from 'fs';
 import { symlink, rm, mkdir, unlink } from 'fs/promises';
-import type { ShadowWorktree, WorktreeConfig } from './types.js';
+import type { ShadowWorktree } from './types.js';
 
 const execFileAsync = promisify(execFile);
+
+const SAFE_TASK_ID = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/;
 
 export class WorktreeManager {
   private repoRoot: string;
@@ -20,6 +22,9 @@ export class WorktreeManager {
   }
 
   public async createShadowWorktree(taskId: string): Promise<ShadowWorktree> {
+    if (!SAFE_TASK_ID.test(taskId)) {
+      throw new Error(`INVALID_TASK_ID: '${taskId}' contains disallowed characters`);
+    }
     const branchName = `onyx-agent-${taskId}`;
     const worktreePath = join(this.sandboxBaseDir, taskId);
 
@@ -65,6 +70,9 @@ export class WorktreeManager {
   }
 
   public async cleanupShadowWorktree(taskId: string): Promise<void> {
+    if (!SAFE_TASK_ID.test(taskId)) {
+      throw new Error(`INVALID_TASK_ID: '${taskId}' contains disallowed characters`);
+    }
     const shadow = this.activeWorktrees.get(taskId);
     const branchName = `onyx-agent-${taskId}`;
     const worktreePath = shadow ? shadow.worktreePath : join(this.sandboxBaseDir, taskId);

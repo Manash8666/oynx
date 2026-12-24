@@ -70,7 +70,7 @@ export class ProblemMatcher extends EventEmitter {
     }
   }
 
-  public parseChunk(chunk: string, cwd = ''): ExtractedProblem[] {
+  public parseChunk(chunk: string, _cwd = ''): ExtractedProblem[] {
     const problems: ExtractedProblem[] = [];
     const lines = chunk.split(/\r?\n/);
 

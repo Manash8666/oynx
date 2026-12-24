@@ -208,7 +208,7 @@ export async function terminal_run(command: string, autoRespond = true) {
  */
 export async function unslop_audit(
   target: string,
-  mode?: 'ui' | 'prose' | 'all'
+  _mode?: 'ui' | 'prose' | 'all'
 ): Promise<UnslopAuditReport> {
   let content = target;
   if (fs.existsSync(target)) {

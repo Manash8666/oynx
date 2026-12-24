@@ -27,7 +27,7 @@ export class CheckpointManager {
     userPrompt: string,
     targetFiles: string[]
   ): Promise<Checkpoint> {
-    const startTime = performance.now();
+    const _startTime = performance.now();
     const id = `cp_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
     const snapshots = new Map<string, FileSnapshot>();
 

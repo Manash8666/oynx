@@ -1,6 +1,6 @@
 import { EventEmitter } from 'events';
 import { HunkManager } from './hunk-manager.js';
-import type { DecorationRenderState, DiffHunk, LineRange, StreamingDiffDelta } from './types.js';
+import type { DecorationRenderState, DiffHunk } from './types.js';
 
 export class StreamingDiffDecorator extends EventEmitter {
   private originalContent: string;
@@ -71,7 +71,7 @@ export class StreamingDiffDecorator extends EventEmitter {
     const m = modifiedLines.length;
 
     // LCS dynamic programming table
-    const dp: number[][] = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+    const dp: number[][] = Array.from({ length: n + 1 }, () => Array.from({ length: m + 1 }, () => 0));
     for (let i = 1; i <= n; i++) {
       for (let j = 1; j <= m; j++) {
         if (originalLines[i - 1] === modifiedLines[j - 1]) {

@@ -329,7 +329,7 @@ $xaml = @'
               </Border>
 
               <Border Background="#102014" BorderBrush="#1d4227" BorderThickness="1" CornerRadius="6" Padding="12,8">
-                <TextBlock Text="System is 100% compatible with Onyx Autonomous Engineering Studio." Foreground="#4ade80" FontSize="11" FontWeight="SemiBold"/>
+                <TextBlock Text="System is 100%% compatible with Onyx Autonomous Engineering Studio." Foreground="#4ade80" FontSize="11" FontWeight="SemiBold"/>
               </Border>
             </StackPanel>
           </Grid>
@@ -369,9 +369,9 @@ ONYX COMMERCIAL ENTERPRISE SOFTWARE LICENSE
               <Border Background="#0e1218" BorderBrush="#1e2533" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,14">
                 <StackPanel>
                   <TextBlock Text="INSTALLATION LOCATION" Foreground="#64748b" FontSize="10" FontWeight="Bold" Margin="0,0,0,4"/>
-                  <TextBox Name="TargetDirBox" Text="%LOCALAPPDATA%\Onyx\bin" Background="#141822" Foreground="#ffffff" BorderBrush="#273244" BorderThickness="1" Padding="8,6" FontSize="12" IsReadOnly="True" Margin="0,0,0,14"/>
+                  <TextBox Name="TargetDirBox" Text="%%LOCALAPPDATA%%\Onyx\bin" Background="#141822" Foreground="#ffffff" BorderBrush="#273244" BorderThickness="1" Padding="8,6" FontSize="12" IsReadOnly="True" Margin="0,0,0,14"/>
 
-                  <CheckBox Content="Add Onyx CLI &amp; Compiler to User PATH (%PATH%)" IsChecked="True" Foreground="#e2e8f0" FontSize="12" Margin="0,0,0,8"/>
+                  <CheckBox Content="Add Onyx CLI &amp; Compiler to User PATH (%%PATH%%)" IsChecked="True" Foreground="#e2e8f0" FontSize="12" Margin="0,0,0,8"/>
                   <CheckBox Content="Create Desktop Shortcut ('Onyx AI IDE')" IsChecked="True" Foreground="#e2e8f0" FontSize="12" Margin="0,0,0,8"/>
                   <CheckBox Content="Register in Windows Start Menu &amp; Windows Apps Registry" IsChecked="True" Foreground="#e2e8f0" FontSize="12" Margin="0,0,0,8"/>
                   <CheckBox Content="Enable Per-Monitor High-DPI V2 Retina Acceleration" IsChecked="True" Foreground="#e2e8f0" FontSize="12"/>
@@ -438,7 +438,7 @@ ONYX COMMERCIAL ENTERPRISE SOFTWARE LICENSE
 
               <Border Background="#0e1218" BorderBrush="#1e2533" BorderThickness="1" CornerRadius="8" Padding="16" Margin="0,0,0,16">
                 <StackPanel>
-                  <TextBlock Text="✓ Core compiler engine unpacked (%LOCALAPPDATA%\Onyx\bin\onyx.exe)" Foreground="#22c55e" FontSize="11" Margin="0,0,0,6"/>
+                  <TextBlock Text="✓ Core compiler engine unpacked (%%LOCALAPPDATA%%\Onyx\bin\onyx.exe)" Foreground="#22c55e" FontSize="11" Margin="0,0,0,6"/>
                   <TextBlock Text="✓ User PATH environment variable registered for instant CLI access ('onyx')" Foreground="#22c55e" FontSize="11" Margin="0,0,0,6"/>
                   <TextBlock Text="✓ Desktop and Windows Start Menu shortcuts created" Foreground="#22c55e" FontSize="11" Margin="0,0,0,6"/>
                   <TextBlock Text="✓ Retina Ready High-DPI graphics &amp; 37 Tree-Sitter language WASMs configured" Foreground="#d8ff38" FontSize="11"/>
@@ -554,13 +554,13 @@ $installTimer.Add_Tick({
     $progressVal += 2
     $progressBar.Value = $progressVal
     if ($progressVal -lt 35) {
-        $installText.Text = "Unpacking high-performance compiler binaries (327 MB)... $progressVal%"
+        $installText.Text = "Unpacking high-performance compiler binaries (327 MB)... $progressVal%%"
     } elseif ($progressVal -lt 70) {
-        $installText.Text = "Configuring 37 Tree-Sitter language WASMs &amp; AST verifier... $progressVal%"
+        $installText.Text = "Configuring 37 Tree-Sitter language WASMs &amp; AST verifier... $progressVal%%"
     } elseif ($progressVal -lt 95) {
-        $installText.Text = "Registering User PATH and Desktop shortcuts... $progressVal%"
+        $installText.Text = "Registering User PATH and Desktop shortcuts... $progressVal%%"
     } else {
-        $installText.Text = "Finalizing Retina Ready High-DPI acceleration... 100%"
+        $installText.Text = "Finalizing Retina Ready High-DPI acceleration... 100%%"
     }
 
     if ($progressVal -ge 100) {

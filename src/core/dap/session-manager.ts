@@ -2,7 +2,7 @@ import { EventEmitter } from 'events';
 import { DapClient } from './dap-client.js';
 import { BreakpointStore } from './breakpoint-store.js';
 import { VariableResolver } from './variable-resolver.js';
-import type { DebugSessionState, Scope, StackFrame } from './types.js';
+import type { DebugSessionState, StackFrame } from './types.js';
 
 export class DapSessionManager extends EventEmitter {
   private sessions = new Map<string, { client: DapClient; state: DebugSessionState }>();

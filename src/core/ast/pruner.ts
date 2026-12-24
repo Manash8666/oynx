@@ -1,5 +1,4 @@
 import type {
-  DependencyGraphNode,
   PrunerResult,
   SupportedLanguage,
 } from './types.js';
@@ -446,7 +445,7 @@ export class AstPruner {
   private pruneGenericLines(
     lines: string[],
     replacement: string,
-    preservedSymbols: string[]
+    _preservedSymbols: string[]
   ): string[] {
     const result: string[] = [];
     let inBlock = false;

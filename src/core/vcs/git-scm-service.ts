@@ -12,7 +12,7 @@ import type {
   ConflictBlock,
 } from './types.js';
 
-const execFileAsync = promisify(execFile);
+const _execFileAsync = promisify(execFile);
 
 export interface GitScmOptions {
   repoRoot?: string;
@@ -391,8 +391,8 @@ ${diffLines}`;
     const uniqueImports = Array.from(new Set([...currentImports, ...incomingImports]));
 
     // Check if one side is purely imports and the other side is code
-    const currentHasCodeOnly = currentLines.some((l) => !/^\s*import\s+/i.test(l) && l.trim().length > 0);
-    const incomingHasCodeOnly = incomingLines.some((l) => !/^\s*import\s+/i.test(l) && l.trim().length > 0);
+    const _currentHasCodeOnly = currentLines.some((l) => !/^\s*import\s+/i.test(l) && l.trim().length > 0);
+    const _incomingHasCodeOnly = incomingLines.some((l) => !/^\s*import\s+/i.test(l) && l.trim().length > 0);
 
     let resolvedCode = '';
 

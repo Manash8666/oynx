@@ -4,7 +4,6 @@ import { AstPruner } from '../ast/pruner.js';
 import { WorktreeManager } from '../vcs/worktree-manager.js';
 import { ShadowVm } from '../runtime/shadow-vm.js';
 import { StreamingDiffDecorator } from '../../ui/editor/diff/streaming-decorator.js';
-import { AtomicWriter } from '../editor/save/atomic-writer.js';
 import { CheckpointManager } from '../history/checkpoint-manager.js';
 import { CommandRegistry } from '../commands/registry.js';
 import { populateMasterKeybindings } from '../commands/registry.js';
@@ -25,11 +24,11 @@ export class KernelWiring {
 
     // 1. Core Services Initialization
     const redactor = new SecretRedactor();
-    const pruner = new AstPruner();
-    const worktreeManager = new WorktreeManager({ repoRoot });
+    const _pruner = new AstPruner();
+    const _worktreeManager = new WorktreeManager({ repoRoot });
     const shadowVm = new ShadowVm();
-    const diffDecorator = new StreamingDiffDecorator();
-    const checkpointManager = new CheckpointManager();
+    const _diffDecorator = new StreamingDiffDecorator();
+    const _checkpointManager = new CheckpointManager();
     const commandRegistry = new CommandRegistry();
 
     populateMasterKeybindings(commandRegistry);
@@ -44,7 +43,7 @@ export class KernelWiring {
     });
 
     // 3. Wire: input:sanitized -> AST Slicing & Blast Radius
-    kernel.subscribe('input:sanitized', async (payload) => {
+    kernel.subscribe('input:sanitized', async (_payload) => {
       kernel.publish('context:ast_sliced', {
         targetFiles: ['src/app.ts'],
         prunedAstGraph: { nodes: 1 },

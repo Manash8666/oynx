@@ -1,0 +1,39 @@
+services:
+  onyx-dev-server:
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      ONYX_HOST: "0.0.0.0"
+      ONYX_PORT: "3000"
+      ONYX_BASE_URL: "http://127.0.0.1:3000"
+      ONYX_API_URL: "http://127.0.0.1:3000"
+      ONYX_AIRGAPPED_MODE: "true"
+      ONYX_DISABLE_CHANNEL_DB: "true"
+      KILO_DISABLE_CHANNEL_DB: "true"
+      KILO_DISABLE_SESSION_INGEST: "true"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  onyx-console-harness:
+    build:
+      context: .
+      target: runtime
+    command: ["bun", "run", "scripts/serve-console-local.ts"]
+    ports:
+      - "127.0.0.1:4173:4173"
+    environment:
+      CONSOLE_TEST_PORT: "4173"
+      ONYX_AIRGAPPED_MODE: "true"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:4173/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped

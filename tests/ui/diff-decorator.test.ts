@@ -36,7 +36,7 @@ function printInvoice(total: number): void {
 }
 `.trim();
 
-    const renderState = decorator.renderDecorations();
+    const _renderState = decorator.renderDecorations();
     decorator.setFullStream(modifiedCode);
     const hunks = hunkManager.getHunks();
 

@@ -15,11 +15,11 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
   nodes,
   edges,
   onNodeClick,
-  onEdgeConnect,
+  onEdgeConnect: _onEdgeConnect,
 }) => {
   const [zoom, setZoom] = useState(1.0);
   const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const [_selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [mode, setMode] = useState<'canvas' | 'split'>('canvas');
 
   return (
