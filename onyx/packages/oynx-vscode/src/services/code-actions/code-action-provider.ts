@@ -15,25 +15,25 @@ export class KiloCodeActionProvider implements vscode.CodeActionProvider {
     const actions: vscode.CodeAction[] = []
 
     const add = new vscode.CodeAction("Add to Onyx", vscode.CodeActionKind.RefactorRewrite)
-    add.command = { command: "kilo-code.new.addToContext", title: "Add to Onyx" }
+    add.command = { command: "oynx-code.new.addToContext", title: "Add to Onyx" }
     actions.push(add)
 
     const hasDiagnostics = context.diagnostics.length > 0
 
     if (hasDiagnostics) {
       const fix = new vscode.CodeAction("Fix with Onyx", vscode.CodeActionKind.QuickFix)
-      fix.command = { command: "kilo-code.new.fixCode", title: "Fix with Onyx" }
+      fix.command = { command: "oynx-code.new.fixCode", title: "Fix with Onyx" }
       fix.isPreferred = true
       actions.push(fix)
     }
 
     if (!hasDiagnostics) {
       const explain = new vscode.CodeAction("Explain with Onyx", vscode.CodeActionKind.RefactorRewrite)
-      explain.command = { command: "kilo-code.new.explainCode", title: "Explain with Onyx" }
+      explain.command = { command: "oynx-code.new.explainCode", title: "Explain with Onyx" }
       actions.push(explain)
 
       const improve = new vscode.CodeAction("Improve with Onyx", vscode.CodeActionKind.RefactorRewrite)
-      improve.command = { command: "kilo-code.new.improveCode", title: "Improve with Onyx" }
+      improve.command = { command: "oynx-code.new.improveCode", title: "Improve with Onyx" }
       actions.push(improve)
     }
 

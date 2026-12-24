@@ -9,13 +9,13 @@ describe("AutocompleteCodeActionProvider", () => {
     const provider = new AutocompleteCodeActionProvider(() => false)
     const actions = provider.provideCodeActions(document as never, range as never, {} as never, {} as never)
 
-    expect(actions?.at(0)?.command?.command).toBe("kilo-code.new.autocomplete.generateSuggestions")
+    expect(actions?.at(0)?.command?.command).toBe("oynx-code.new.autocomplete.generateSuggestions")
   })
 
   it("accepts or jumps to a pending next edit", () => {
     const provider = new AutocompleteCodeActionProvider(() => true)
     const actions = provider.provideCodeActions(document as never, range as never, {} as never, {} as never)
 
-    expect(actions?.at(0)?.command?.command).toBe("kilo-code.new.autocomplete.nextEdit.acceptOrJump")
+    expect(actions?.at(0)?.command?.command).toBe("oynx-code.new.autocomplete.nextEdit.acceptOrJump")
   })
 })

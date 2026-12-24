@@ -20,7 +20,7 @@ const original = {
 
 function stubConfig(state: Map<string, unknown>) {
   ;(vscode.workspace as unknown as Stub).getConfiguration = (section?: string) => {
-    if (section !== "kilo-code.new.agentManager") {
+    if (section !== "oynx-code.new.agentManager") {
       return { get: <T>(_key: string, fallback?: T) => fallback }
     }
     return {
@@ -66,18 +66,18 @@ describe("push fixes settings", () => {
       for (const listener of listeners) listener({ affectsConfiguration: (name) => name === key })
     }
 
-    emit("kilo-code.new.agentManager.autoBranchNaming")
+    emit("oynx-code.new.agentManager.autoBranchNaming")
     expect(parent).toEqual([])
     expect(child).toEqual([])
 
     state.set("pushFixes", false)
-    emit("kilo-code.new.agentManager.pushFixes")
+    emit("oynx-code.new.agentManager.pushFixes")
     expect(parent).toEqual([{ type: "pushFixesSettingLoaded", enabled: false }])
     expect(child).toEqual(parent)
 
     viewer.dispose()
     state.set("pushFixes", true)
-    emit("kilo-code.new.agentManager.pushFixes")
+    emit("oynx-code.new.agentManager.pushFixes")
     expect(parent).toHaveLength(2)
     expect(child).toHaveLength(1)
 

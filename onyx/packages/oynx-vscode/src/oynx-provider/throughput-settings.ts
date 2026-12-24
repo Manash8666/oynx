@@ -12,7 +12,7 @@ export function buildThroughputSettingMessage() {
 
 export function watchThroughputConfig(post: Post): vscode.Disposable {
   return vscode.workspace.onDidChangeConfiguration((event) => {
-    if (event.affectsConfiguration("kilo-code.new.showTokenThroughput")) {
+    if (event.affectsConfiguration("oynx-code.new.showTokenThroughput")) {
       post(buildThroughputSettingMessage())
     }
   })

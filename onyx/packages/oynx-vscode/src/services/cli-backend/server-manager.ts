@@ -119,7 +119,7 @@ export class ServerManager {
       //     trust store (Windows cert store, macOS keychain, Linux /etc/ssl).
       //     Mirrors VS Code's `http.systemCertificates` default (true).
       //   - Allow users behind MITM proxies to point at a custom CA bundle via
-      //     `kilo-code.new.extraCaCerts` (NODE_EXTRA_CA_CERTS).
+      //     `oynx-code.new.extraCaCerts` (NODE_EXTRA_CA_CERTS).
       //   - Honor VS Code's `http.proxyStrictSSL=false` as an explicit opt-out
       //     from verification, matching what VS Code already does for its own
       //     requests. Users explicitly set that; we don't flip it ourselves.

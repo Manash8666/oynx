@@ -27,7 +27,7 @@ export function isWorkStyleSetting(key: string): boolean {
 export function watchWorkStyleConfig(post: (message: unknown) => void, next?: vscode.Disposable) {
   const keys = ["agentWorkStyle", ...WORK_STYLE_SETTING_KEYS]
   const watcher = vscode.workspace.onDidChangeConfiguration((event) => {
-    if (keys.some((key) => event.affectsConfiguration(`kilo-code.new.${key}`))) post(getWorkStylePayload())
+    if (keys.some((key) => event.affectsConfiguration(`oynx-code.new.${key}`))) post(getWorkStylePayload())
   })
   return next ? vscode.Disposable.from(watcher, next) : watcher
 }

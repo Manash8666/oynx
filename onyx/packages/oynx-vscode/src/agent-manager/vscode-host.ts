@@ -67,7 +67,7 @@ export class VscodeHost implements Host {
     worktreeDirectories?: () => string[]
   }): PanelContext {
     const panel = vscode.window.createWebviewPanel(
-      "kilo-code.new.AgentManagerPanel",
+      "oynx-code.new.AgentManagerPanel",
       "Agent Manager",
       vscode.ViewColumn.One,
       {
@@ -141,9 +141,9 @@ export class VscodeHost implements Host {
       disableViewedRegistration: true,
       disableStatsPolling: true,
       focusTargetContext: {
-        prompt: "kilo-code.new.agentManagerPromptFocused",
-        mainTerminal: "kilo-code.new.agentManagerMainTerminalFocused",
-        sideTerminal: "kilo-code.new.agentManagerSideTerminalFocused",
+        prompt: "oynx-code.new.agentManagerPromptFocused",
+        mainTerminal: "oynx-code.new.agentManagerMainTerminalFocused",
+        sideTerminal: "oynx-code.new.agentManagerSideTerminalFocused",
       },
       onFocused: () => this.focus?.gained(),
       routeService: this.routes,
@@ -408,7 +408,7 @@ export class VscodeHost implements Host {
   }
 
   browserAutomation(): boolean {
-    return vscode.workspace.getConfiguration("kilo-code.new.experimental").get("browserAutomation", false)
+    return vscode.workspace.getConfiguration("oynx-code.new.experimental").get("browserAutomation", false)
   }
 
   async approveBrowserNavigation(origin: string): Promise<boolean> {
@@ -421,7 +421,7 @@ export class VscodeHost implements Host {
   }
 
   worktreePool(): boolean {
-    return vscode.workspace.getConfiguration("kilo-code.new.agentManager").get("worktreePool", true)
+    return vscode.workspace.getConfiguration("oynx-code.new.agentManager").get("worktreePool", true)
   }
 
   readProjects(): unknown {
@@ -454,7 +454,7 @@ export class VscodeHost implements Host {
 
   onDidChangeWorktreePool(cb: (enabled: boolean) => void): Disposable {
     return vscode.workspace.onDidChangeConfiguration((e) => {
-      if (e.affectsConfiguration("kilo-code.new.agentManager.worktreePool")) cb(this.worktreePool())
+      if (e.affectsConfiguration("oynx-code.new.agentManager.worktreePool")) cb(this.worktreePool())
     })
   }
 
@@ -463,7 +463,7 @@ export class VscodeHost implements Host {
   }
 
   autoBranchNaming(): { enabled: boolean; prefix: string } {
-    const cfg = vscode.workspace.getConfiguration("kilo-code.new.agentManager")
+    const cfg = vscode.workspace.getConfiguration("oynx-code.new.agentManager")
     return {
       enabled: cfg.get("autoBranchNaming", true),
       prefix: cfg.get("branchPrefix", ""),
@@ -548,7 +548,7 @@ export class VscodeHost implements Host {
   }
 
   openSettings(tab?: string, projectId?: string): void {
-    void vscode.commands.executeCommand("kilo-code.new.settingsButtonClicked", tab, projectId)
+    void vscode.commands.executeCommand("oynx-code.new.settingsButtonClicked", tab, projectId)
   }
 
   refreshGit(): void {

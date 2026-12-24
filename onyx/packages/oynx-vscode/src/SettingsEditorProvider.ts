@@ -51,7 +51,7 @@ export class SettingsEditorProvider implements vscode.Disposable {
     return resolvePanelProjectDirectory(active, vscode.workspace.workspaceFolders)
   }
 
-  /** Extract the PanelView from a viewType string like "kilo-code.new.settingsPanel". */
+  /** Extract the PanelView from a viewType string like "oynx-code.new.settingsPanel". */
   static viewFromType(type: string): PanelView | undefined {
     const match = type.match(/^kilo-code\.new\.(\w+)Panel$/)
     if (!match) return undefined
@@ -85,7 +85,7 @@ export class SettingsEditorProvider implements vscode.Disposable {
     }
 
     const panel = vscode.window.createWebviewPanel(
-      `kilo-code.new.${view}Panel`,
+      `oynx-code.new.${view}Panel`,
       PANEL_TITLES[view],
       vscode.ViewColumn.Active,
       {

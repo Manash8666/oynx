@@ -4,13 +4,13 @@ import { integratedBrowserLinkDestination } from "../services/browser-automation
 type Post = (msg: unknown) => void
 
 export function buildChatSettingsMessage() {
-  const config = vscode.workspace.getConfiguration("kilo-code.new.chat")
+  const config = vscode.workspace.getConfiguration("oynx-code.new.chat")
   return {
     type: "chatSettingsLoaded" as const,
     settings: {
       shiftTabCyclesVariant: config.get<boolean>("shiftTabCyclesVariant", true),
       browserAutomation: vscode.workspace
-        .getConfiguration("kilo-code.new.experimental")
+        .getConfiguration("oynx-code.new.experimental")
         .get("browserAutomation", false),
       agentManagerBrowserOpenLinksIn: integratedBrowserLinkDestination(),
       workspaceTrusted: vscode.workspace.isTrusted,
@@ -29,13 +29,13 @@ export function buildTimelineSettingMessage() {
 export function watchChatConfig(post: Post): vscode.Disposable {
   return vscode.workspace.onDidChangeConfiguration((event) => {
     if (
-      event.affectsConfiguration("kilo-code.new.chat") ||
-      event.affectsConfiguration("kilo-code.new.experimental.browserAutomation") ||
-      event.affectsConfiguration("kilo-code.new.agentManager.browser.openLinksIn")
+      event.affectsConfiguration("oynx-code.new.chat") ||
+      event.affectsConfiguration("oynx-code.new.experimental.browserAutomation") ||
+      event.affectsConfiguration("oynx-code.new.agentManager.browser.openLinksIn")
     ) {
       post(buildChatSettingsMessage())
     }
-    if (event.affectsConfiguration("kilo-code.new.showTaskTimeline")) {
+    if (event.affectsConfiguration("oynx-code.new.showTaskTimeline")) {
       post(buildTimelineSettingMessage())
     }
   })

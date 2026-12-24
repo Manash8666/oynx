@@ -105,89 +105,89 @@
     },
     "commands": [
       {
-        "command": "kilo-code.new.plusButtonClicked",
+        "command": "oynx-code.new.plusButtonClicked",
         "title": "New Task",
         "category": "Onyx",
         "icon": "$(add)"
       },
       {
-        "command": "kilo-code.new.closeTask",
+        "command": "oynx-code.new.closeTask",
         "title": "Close Task",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.closeAllTasks",
+        "command": "oynx-code.new.closeAllTasks",
         "title": "Close All Tasks",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManagerOpen",
+        "command": "oynx-code.new.agentManagerOpen",
         "title": "Agent Manager",
         "category": "Onyx",
         "icon": "$(organization)"
       },
       {
-        "command": "kilo-code.new.marketplaceButtonClicked",
+        "command": "oynx-code.new.marketplaceButtonClicked",
         "title": "Marketplace",
         "category": "Onyx",
         "icon": "$(extensions)"
       },
       {
-        "command": "kilo-code.new.historyButtonClicked",
+        "command": "oynx-code.new.historyButtonClicked",
         "title": "History",
         "category": "Onyx",
         "icon": "$(history)"
       },
       {
-        "command": "kilo-code.new.profileButtonClicked",
+        "command": "oynx-code.new.profileButtonClicked",
         "title": "Profile",
         "category": "Onyx",
         "icon": "$(account)"
       },
       {
-        "command": "kilo-code.new.settingsButtonClicked",
+        "command": "oynx-code.new.settingsButtonClicked",
         "title": "Settings",
         "category": "Onyx",
         "icon": "$(settings-gear)"
       },
       {
-        "command": "kilo-code.new.settingsSearch",
+        "command": "oynx-code.new.settingsSearch",
         "title": "Search Settings",
         "category": "Onyx",
         "icon": "$(search)"
       },
       {
-        "command": "kilo-code.new.sidebarTitle.plusButtonClicked",
+        "command": "oynx-code.new.sidebarTitle.plusButtonClicked",
         "title": "New Task",
         "icon": "$(add)"
       },
       {
-        "command": "kilo-code.new.sidebarTitle.agentManagerOpen",
+        "command": "oynx-code.new.sidebarTitle.agentManagerOpen",
         "title": "Agent Manager",
         "icon": "$(organization)"
       },
       {
-        "command": "kilo-code.new.sidebarTitle.marketplaceButtonClicked",
+        "command": "oynx-code.new.sidebarTitle.marketplaceButtonClicked",
         "title": "Marketplace",
         "icon": "$(extensions)"
       },
       {
-        "command": "kilo-code.new.sidebarTitle.historyButtonClicked",
+        "command": "oynx-code.new.sidebarTitle.historyButtonClicked",
         "title": "History",
         "icon": "$(history)"
       },
       {
-        "command": "kilo-code.new.sidebarTitle.profileButtonClicked",
+        "command": "oynx-code.new.sidebarTitle.profileButtonClicked",
         "title": "Profile",
         "icon": "$(account)"
       },
       {
-        "command": "kilo-code.new.sidebarTitle.settingsButtonClicked",
+        "command": "oynx-code.new.sidebarTitle.settingsButtonClicked",
         "title": "Settings",
         "icon": "$(settings-gear)"
       },
       {
-        "command": "kilo-code.new.openInTab",
+        "command": "oynx-code.new.openInTab",
         "title": "Open in Tab",
         "category": "Onyx",
         "icon": {
@@ -196,218 +196,218 @@
         }
       },
       {
-        "command": "kilo-code.new.openBrowser",
+        "command": "oynx-code.new.openBrowser",
         "title": "Open Integrated Browser",
         "category": "Onyx",
         "icon": "$(globe)"
       },
       {
-        "command": "kilo-code.new.showChanges",
+        "command": "oynx-code.new.showChanges",
         "title": "Show Changes",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.showMemory",
+        "command": "oynx-code.new.showMemory",
         "title": "Show Project Memory",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.toggleMemory",
+        "command": "oynx-code.new.toggleMemory",
         "title": "Toggle Project Memory",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.toggleCaffeination",
+        "command": "oynx-code.new.toggleCaffeination",
         "title": "Toggle Keep Awake",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.autocomplete.generateSuggestions",
+        "command": "oynx-code.new.autocomplete.generateSuggestions",
         "title": "Generate Suggested Edits",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.autocomplete.cancelSuggestions",
+        "command": "oynx-code.new.autocomplete.cancelSuggestions",
         "title": "Cancel Suggested Edits",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.autocomplete.nextEdit.acceptOrJump",
+        "command": "oynx-code.new.autocomplete.nextEdit.acceptOrJump",
         "title": "Next Edit: Accept or Jump to Suggested Edit",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.autocomplete.nextEdit.dismiss",
+        "command": "oynx-code.new.autocomplete.nextEdit.dismiss",
         "title": "Next Edit: Dismiss Pending Suggestion",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.previousSession",
+        "command": "oynx-code.new.agentManager.previousSession",
         "title": "Agent Manager: Previous Session",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.nextSession",
+        "command": "oynx-code.new.agentManager.nextSession",
         "title": "Agent Manager: Next Session",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.previousTab",
+        "command": "oynx-code.new.agentManager.previousTab",
         "title": "Previous Session Tab",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.nextTab",
+        "command": "oynx-code.new.agentManager.nextTab",
         "title": "Next Session Tab",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.previousTerminal",
+        "command": "oynx-code.new.agentManager.previousTerminal",
         "title": "Agent Manager: Previous Terminal",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.nextTerminal",
+        "command": "oynx-code.new.agentManager.nextTerminal",
         "title": "Agent Manager: Next Terminal",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.diagnostics",
+        "command": "oynx-code.new.agentManager.diagnostics",
         "title": "Agent Manager: Show Worktree Diagnostics",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.search",
+        "command": "oynx-code.new.agentManager.search",
         "title": "Agent Manager: Search Worktrees and Sessions",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.showTerminal",
+        "command": "oynx-code.new.agentManager.showTerminal",
         "title": "Agent Manager: Focus Terminal",
         "category": "Onyx",
         "icon": "$(terminal)"
       },
       {
-        "command": "kilo-code.new.agentManager.runScript",
+        "command": "oynx-code.new.agentManager.runScript",
         "title": "Agent Manager: Run Script",
         "category": "Onyx",
         "icon": "$(play)"
       },
       {
-        "command": "kilo-code.new.agentManager.toggleDiff",
+        "command": "oynx-code.new.agentManager.toggleDiff",
         "title": "Agent Manager: Toggle Diff Panel",
         "category": "Onyx",
         "icon": "$(diff)"
       },
       {
-        "command": "kilo-code.new.agentManager.showShortcuts",
+        "command": "oynx-code.new.agentManager.showShortcuts",
         "title": "Agent Manager: Show Keyboard Shortcuts",
         "category": "Onyx",
         "icon": "$(keyboard)"
       },
       {
-        "command": "kilo-code.new.agentManager.newTab",
+        "command": "oynx-code.new.agentManager.newTab",
         "title": "Agent Manager: New Tab",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.newTerminalTab",
+        "command": "oynx-code.new.agentManager.newTerminalTab",
         "title": "Agent Manager: New Terminal Tab",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.newSideTerminal",
+        "command": "oynx-code.new.agentManager.newSideTerminal",
         "title": "Agent Manager: New Sidebar Terminal Tab",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.closeTab",
+        "command": "oynx-code.new.agentManager.closeTab",
         "title": "Agent Manager: Close Tab",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.newWorktree",
+        "command": "oynx-code.new.agentManager.newWorktree",
         "title": "Agent Manager: Configure New Worktree",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.quickWorktree",
+        "command": "oynx-code.new.agentManager.quickWorktree",
         "title": "Agent Manager: New Worktree",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.openWorktree",
+        "command": "oynx-code.new.agentManager.openWorktree",
         "title": "Agent Manager: Open Worktree",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.updateFromBase",
+        "command": "oynx-code.new.agentManager.updateFromBase",
         "title": "Agent Manager: Update from base",
         "category": "Onyx",
-        "enablement": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "enablement": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.openPR",
+        "command": "oynx-code.new.agentManager.openPR",
         "title": "Agent Manager: Open Pull Request",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.closeWorktree",
+        "command": "oynx-code.new.agentManager.closeWorktree",
         "title": "Agent Manager: Close Worktree",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.advancedWorktree",
+        "command": "oynx-code.new.agentManager.advancedWorktree",
         "title": "Agent Manager: Configure New Worktree",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.jumpTo1",
+        "command": "oynx-code.new.agentManager.jumpTo1",
         "title": "Agent Manager: Jump to Item 1",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.jumpTo2",
+        "command": "oynx-code.new.agentManager.jumpTo2",
         "title": "Agent Manager: Jump to Item 2",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.jumpTo3",
+        "command": "oynx-code.new.agentManager.jumpTo3",
         "title": "Agent Manager: Jump to Item 3",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.jumpTo4",
+        "command": "oynx-code.new.agentManager.jumpTo4",
         "title": "Agent Manager: Jump to Item 4",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.jumpTo5",
+        "command": "oynx-code.new.agentManager.jumpTo5",
         "title": "Agent Manager: Jump to Item 5",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.jumpTo6",
+        "command": "oynx-code.new.agentManager.jumpTo6",
         "title": "Agent Manager: Jump to Item 6",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.jumpTo7",
+        "command": "oynx-code.new.agentManager.jumpTo7",
         "title": "Agent Manager: Jump to Item 7",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.jumpTo8",
+        "command": "oynx-code.new.agentManager.jumpTo8",
         "title": "Agent Manager: Jump to Item 8",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.agentManager.jumpTo9",
+        "command": "oynx-code.new.agentManager.jumpTo9",
         "title": "Agent Manager: Jump to Item 9",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.generateCommitMessage",
+        "command": "oynx-code.new.generateCommitMessage",
         "title": "Generate Commit Message",
         "category": "Onyx",
         "icon": {
@@ -416,273 +416,273 @@
         }
       },
       {
-        "command": "kilo-code.new.explainCode",
+        "command": "oynx-code.new.explainCode",
         "title": "Explain Code",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.unslopAudit",
+        "command": "oynx-code.new.unslopAudit",
         "title": "Unslop: Audit Active File for UI & Prose Slop",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.unslopRefactor",
+        "command": "oynx-code.new.unslopRefactor",
         "title": "Unslop: Auto-Refactor Active File to Quiet Craft (9-Pass)",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.pentagiAudit",
+        "command": "oynx-code.new.pentagiAudit",
         "title": "PentAGI: Audit Active File for OWASP & CWE Security Findings",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.pentagiFix",
+        "command": "oynx-code.new.pentagiFix",
         "title": "PentAGI: Auto-Remediate Security Findings in Active File",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.fixCode",
+        "command": "oynx-code.new.fixCode",
         "title": "Fix Code",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.improveCode",
+        "command": "oynx-code.new.improveCode",
         "title": "Improve Code",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.addToContext",
+        "command": "oynx-code.new.addToContext",
         "title": "Add to Context",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.terminalAddToContext",
+        "command": "oynx-code.new.terminalAddToContext",
         "title": "Add Terminal Content to Context",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.terminalFixCommand",
+        "command": "oynx-code.new.terminalFixCommand",
         "title": "Fix This Command",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.terminalExplainCommand",
+        "command": "oynx-code.new.terminalExplainCommand",
         "title": "Explain This Command",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.focusChatInput",
+        "command": "oynx-code.new.focusChatInput",
         "title": "Focus Chat Input",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.toggleChatSearch",
+        "command": "oynx-code.new.toggleChatSearch",
         "title": "Toggle Chat Search",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.cycleAgentMode",
+        "command": "oynx-code.new.cycleAgentMode",
         "title": "Cycle Agent Mode",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.cyclePreviousAgentMode",
+        "command": "oynx-code.new.cyclePreviousAgentMode",
         "title": "Cycle Previous Agent Mode",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.toggleAutoApprove",
+        "command": "oynx-code.new.toggleAutoApprove",
         "title": "Toggle Auto-Approve",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.generateTerminalCommand",
+        "command": "oynx-code.new.generateTerminalCommand",
         "title": "Generate Terminal Command",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.takeHeapSnapshot",
+        "command": "oynx-code.new.takeHeapSnapshot",
         "title": "Take Heap Snapshot",
         "category": "Onyx"
       },
       {
-        "command": "kilo-code.new.reload",
+        "command": "oynx-code.new.reload",
         "title": "Reload Config and Skills",
         "category": "Onyx"
       }
     ],
     "submenus": [
       {
-        "id": "kilo-code.new.editorContextMenu",
+        "id": "oynx-code.new.editorContextMenu",
         "label": "Onyx"
       },
       {
-        "id": "kilo-code.new.terminalContextMenu",
+        "id": "oynx-code.new.terminalContextMenu",
         "label": "Onyx"
       }
     ],
     "menus": {
       "commandPalette": [
         {
-          "command": "kilo-code.new.sidebarTitle.plusButtonClicked",
+          "command": "oynx-code.new.sidebarTitle.plusButtonClicked",
           "when": "false"
         },
         {
-          "command": "kilo-code.new.sidebarTitle.historyButtonClicked",
+          "command": "oynx-code.new.sidebarTitle.historyButtonClicked",
           "when": "false"
         },
         {
-          "command": "kilo-code.new.sidebarTitle.agentManagerOpen",
+          "command": "oynx-code.new.sidebarTitle.agentManagerOpen",
           "when": "false"
         },
         {
-          "command": "kilo-code.new.agentManager.advancedWorktree",
+          "command": "oynx-code.new.agentManager.advancedWorktree",
           "when": "false"
         },
         {
-          "command": "kilo-code.new.sidebarTitle.marketplaceButtonClicked",
+          "command": "oynx-code.new.sidebarTitle.marketplaceButtonClicked",
           "when": "false"
         },
         {
-          "command": "kilo-code.new.sidebarTitle.profileButtonClicked",
+          "command": "oynx-code.new.sidebarTitle.profileButtonClicked",
           "when": "false"
         },
         {
-          "command": "kilo-code.new.sidebarTitle.settingsButtonClicked",
+          "command": "oynx-code.new.sidebarTitle.settingsButtonClicked",
           "when": "false"
         }
       ],
       "view/title": [
         {
-          "command": "kilo-code.new.sidebarTitle.plusButtonClicked",
+          "command": "oynx-code.new.sidebarTitle.plusButtonClicked",
           "group": "navigation@0",
-          "when": "view == kilo-code.SidebarProvider && !kilo-code.new.isCursor"
+          "when": "view == kilo-code.SidebarProvider && !oynx-code.new.isCursor"
         },
         {
-          "command": "kilo-code.new.sidebarTitle.historyButtonClicked",
+          "command": "oynx-code.new.sidebarTitle.historyButtonClicked",
           "group": "navigation@1",
-          "when": "view == kilo-code.SidebarProvider && !kilo-code.new.isCursor"
+          "when": "view == kilo-code.SidebarProvider && !oynx-code.new.isCursor"
         },
         {
-          "command": "kilo-code.new.sidebarTitle.agentManagerOpen",
+          "command": "oynx-code.new.sidebarTitle.agentManagerOpen",
           "group": "navigation@2",
-          "when": "view == kilo-code.SidebarProvider && !kilo-code.new.isCursor"
+          "when": "view == kilo-code.SidebarProvider && !oynx-code.new.isCursor"
         },
         {
-          "command": "kilo-code.new.sidebarTitle.marketplaceButtonClicked",
+          "command": "oynx-code.new.sidebarTitle.marketplaceButtonClicked",
           "group": "navigation@3",
-          "when": "view == kilo-code.SidebarProvider && !kilo-code.new.isCursor"
+          "when": "view == kilo-code.SidebarProvider && !oynx-code.new.isCursor"
         },
         {
-          "command": "kilo-code.new.sidebarTitle.profileButtonClicked",
+          "command": "oynx-code.new.sidebarTitle.profileButtonClicked",
           "group": "navigation@4",
-          "when": "view == kilo-code.SidebarProvider && !kilo-code.new.isCursor"
+          "when": "view == kilo-code.SidebarProvider && !oynx-code.new.isCursor"
         },
         {
-          "command": "kilo-code.new.sidebarTitle.settingsButtonClicked",
+          "command": "oynx-code.new.sidebarTitle.settingsButtonClicked",
           "group": "navigation@5",
-          "when": "view == kilo-code.SidebarProvider && !kilo-code.new.isCursor"
+          "when": "view == kilo-code.SidebarProvider && !oynx-code.new.isCursor"
         }
       ],
       "scm/title": [
         {
-          "command": "kilo-code.new.generateCommitMessage",
+          "command": "oynx-code.new.generateCommitMessage",
           "group": "navigation",
           "when": "scmProvider == git"
         }
       ],
       "scm/input": [
         {
-          "command": "kilo-code.new.generateCommitMessage",
+          "command": "oynx-code.new.generateCommitMessage",
           "group": "navigation",
           "when": "scmProvider == git"
         }
       ],
       "editor/title": [
         {
-          "command": "kilo-code.new.openInTab",
+          "command": "oynx-code.new.openInTab",
           "group": "navigation",
           "when": "true"
         },
         {
-          "command": "kilo-code.new.plusButtonClicked",
+          "command": "oynx-code.new.plusButtonClicked",
           "group": "navigation@0",
-          "when": "activeWebviewPanelId == kilo-code.new.TabPanel && !kilo-code.new.isCursor"
+          "when": "activeWebviewPanelId == oynx-code.new.TabPanel && !oynx-code.new.isCursor"
         },
         {
-          "command": "kilo-code.new.historyButtonClicked",
+          "command": "oynx-code.new.historyButtonClicked",
           "group": "navigation@1",
-          "when": "activeWebviewPanelId == kilo-code.new.TabPanel && !kilo-code.new.isCursor"
+          "when": "activeWebviewPanelId == oynx-code.new.TabPanel && !oynx-code.new.isCursor"
         },
         {
-          "command": "kilo-code.new.profileButtonClicked",
+          "command": "oynx-code.new.profileButtonClicked",
           "group": "navigation@2",
-          "when": "activeWebviewPanelId == kilo-code.new.TabPanel && !kilo-code.new.isCursor"
+          "when": "activeWebviewPanelId == oynx-code.new.TabPanel && !oynx-code.new.isCursor"
         },
         {
-          "command": "kilo-code.new.settingsButtonClicked",
+          "command": "oynx-code.new.settingsButtonClicked",
           "group": "navigation@3",
-          "when": "activeWebviewPanelId == kilo-code.new.TabPanel && !kilo-code.new.isCursor"
+          "when": "activeWebviewPanelId == oynx-code.new.TabPanel && !oynx-code.new.isCursor"
         }
       ],
       "editor/context": [
         {
-          "submenu": "kilo-code.new.editorContextMenu",
+          "submenu": "oynx-code.new.editorContextMenu",
           "group": "1_kilocode"
         }
       ],
-      "kilo-code.new.editorContextMenu": [
+      "oynx-code.new.editorContextMenu": [
         {
-          "command": "kilo-code.new.explainCode",
+          "command": "oynx-code.new.explainCode",
           "group": "1_actions@1"
         },
         {
-          "command": "kilo-code.new.fixCode",
+          "command": "oynx-code.new.fixCode",
           "group": "1_actions@2"
         },
         {
-          "command": "kilo-code.new.improveCode",
+          "command": "oynx-code.new.improveCode",
           "group": "1_actions@3"
         },
         {
-          "command": "kilo-code.new.addToContext",
+          "command": "oynx-code.new.addToContext",
           "group": "1_actions@4"
         }
       ],
       "terminal/context": [
         {
-          "submenu": "kilo-code.new.terminalContextMenu",
+          "submenu": "oynx-code.new.terminalContextMenu",
           "group": "2_kilocode"
         }
       ],
-      "kilo-code.new.terminalContextMenu": [
+      "oynx-code.new.terminalContextMenu": [
         {
-          "command": "kilo-code.new.terminalAddToContext",
+          "command": "oynx-code.new.terminalAddToContext",
           "group": "1_actions@1"
         },
         {
-          "command": "kilo-code.new.terminalFixCommand",
+          "command": "oynx-code.new.terminalFixCommand",
           "group": "1_actions@2"
         },
         {
-          "command": "kilo-code.new.terminalExplainCommand",
+          "command": "oynx-code.new.terminalExplainCommand",
           "group": "1_actions@3"
         }
       ]
     },
     "keybindings": [
       {
-        "command": "kilo-code.new.focusChatInput",
+        "command": "oynx-code.new.focusChatInput",
         "key": "ctrl+shift+a",
         "mac": "cmd+shift+a"
       },
       {
-        "command": "kilo-code.new.toggleAutoApprove",
+        "command": "oynx-code.new.toggleAutoApprove",
         "key": "ctrl+alt+a",
         "mac": "cmd+alt+a"
       },
       {
-        "command": "kilo-code.new.generateTerminalCommand",
+        "command": "oynx-code.new.generateTerminalCommand",
         "key": "ctrl+shift+g",
         "mac": "cmd+shift+g"
       },
@@ -692,240 +692,240 @@
         "mac": "cmd+shift+m"
       },
       {
-        "command": "kilo-code.new.agentManagerOpen",
+        "command": "oynx-code.new.agentManagerOpen",
         "key": "ctrl+shift+m",
         "mac": "cmd+shift+m"
       },
       {
-        "command": "kilo-code.new.addToContext",
+        "command": "oynx-code.new.addToContext",
         "key": "ctrl+k ctrl+a",
         "mac": "cmd+k cmd+a",
         "when": "editorTextFocus && editorHasSelection"
       },
       {
-        "command": "kilo-code.new.agentManager.previousSession",
+        "command": "oynx-code.new.agentManager.previousSession",
         "key": "ctrl+alt+up",
         "mac": "cmd+alt+up",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.nextSession",
+        "command": "oynx-code.new.agentManager.nextSession",
         "key": "ctrl+alt+down",
         "mac": "cmd+alt+down",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.previousTab",
+        "command": "oynx-code.new.agentManager.previousTab",
         "key": "ctrl+alt+left",
         "mac": "cmd+alt+left",
-        "when": "kilo-code.new.sidebarFocused || activeWebviewPanelId == 'kilo-code.new.TabPanel' || activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "oynx-code.new.sidebarFocused || activeWebviewPanelId == 'oynx-code.new.TabPanel' || activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.nextTab",
+        "command": "oynx-code.new.agentManager.nextTab",
         "key": "ctrl+alt+right",
         "mac": "cmd+alt+right",
-        "when": "kilo-code.new.sidebarFocused || activeWebviewPanelId == 'kilo-code.new.TabPanel' || activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "oynx-code.new.sidebarFocused || activeWebviewPanelId == 'oynx-code.new.TabPanel' || activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.previousTerminal",
+        "command": "oynx-code.new.agentManager.previousTerminal",
         "key": "ctrl+shift+[",
         "mac": "cmd+shift+[",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.nextTerminal",
+        "command": "oynx-code.new.agentManager.nextTerminal",
         "key": "ctrl+shift+]",
         "mac": "cmd+shift+]",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.search",
+        "command": "oynx-code.new.agentManager.search",
         "key": "ctrl+f",
         "mac": "cmd+f",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel' && !terminalFocus"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel' && !terminalFocus"
       },
       {
-        "command": "kilo-code.new.agentManager.showTerminal",
+        "command": "oynx-code.new.agentManager.showTerminal",
         "key": "ctrl+/",
         "mac": "cmd+/",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel' && !kilo-code.new.sidebarFocused"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel' && !oynx-code.new.sidebarFocused"
       },
       {
-        "command": "kilo-code.new.agentManager.runScript",
+        "command": "oynx-code.new.agentManager.runScript",
         "key": "ctrl+e",
         "mac": "cmd+e",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel' && (isMac || !terminalFocus)"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel' && (isMac || !terminalFocus)"
       },
       {
-        "command": "kilo-code.new.agentManager.toggleDiff",
+        "command": "oynx-code.new.agentManager.toggleDiff",
         "key": "ctrl+d",
         "mac": "cmd+d",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.showShortcuts",
+        "command": "oynx-code.new.agentManager.showShortcuts",
         "key": "ctrl+shift+/",
         "mac": "cmd+shift+/",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.newTab",
+        "command": "oynx-code.new.agentManager.newTab",
         "key": "ctrl+t",
         "mac": "cmd+t",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel' && !kilo-code.new.agentManagerSideTerminalFocused"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel' && !oynx-code.new.agentManagerSideTerminalFocused"
       },
       {
-        "command": "kilo-code.new.agentManager.newTerminalTab",
+        "command": "oynx-code.new.agentManager.newTerminalTab",
         "key": "ctrl+shift+t",
         "mac": "cmd+shift+t",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel' && !kilo-code.new.agentManagerSideTerminalFocused"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel' && !oynx-code.new.agentManagerSideTerminalFocused"
       },
       {
-        "command": "kilo-code.new.agentManager.newSideTerminal",
+        "command": "oynx-code.new.agentManager.newSideTerminal",
         "key": "ctrl+t",
         "mac": "cmd+t",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel' && kilo-code.new.agentManagerSideTerminalFocused"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel' && oynx-code.new.agentManagerSideTerminalFocused"
       },
       {
-        "command": "kilo-code.new.agentManager.closeTab",
+        "command": "oynx-code.new.agentManager.closeTab",
         "key": "ctrl+w",
         "mac": "cmd+w",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.newWorktree",
+        "command": "oynx-code.new.agentManager.newWorktree",
         "key": "ctrl+n",
         "mac": "cmd+n",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.quickWorktree",
+        "command": "oynx-code.new.agentManager.quickWorktree",
         "key": "ctrl+shift+n",
         "mac": "cmd+shift+n",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.openWorktree",
+        "command": "oynx-code.new.agentManager.openWorktree",
         "key": "ctrl+shift+o",
         "mac": "cmd+shift+o",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.openPR",
+        "command": "oynx-code.new.agentManager.openPR",
         "key": "ctrl+shift+r",
         "mac": "cmd+shift+r",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.closeWorktree",
+        "command": "oynx-code.new.agentManager.closeWorktree",
         "key": "ctrl+shift+w",
         "mac": "cmd+shift+w",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.jumpTo1",
+        "command": "oynx-code.new.agentManager.jumpTo1",
         "key": "ctrl+1",
         "mac": "cmd+1",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.jumpTo2",
+        "command": "oynx-code.new.agentManager.jumpTo2",
         "key": "ctrl+2",
         "mac": "cmd+2",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.jumpTo3",
+        "command": "oynx-code.new.agentManager.jumpTo3",
         "key": "ctrl+3",
         "mac": "cmd+3",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.jumpTo4",
+        "command": "oynx-code.new.agentManager.jumpTo4",
         "key": "ctrl+4",
         "mac": "cmd+4",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.jumpTo5",
+        "command": "oynx-code.new.agentManager.jumpTo5",
         "key": "ctrl+5",
         "mac": "cmd+5",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.jumpTo6",
+        "command": "oynx-code.new.agentManager.jumpTo6",
         "key": "ctrl+6",
         "mac": "cmd+6",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.jumpTo7",
+        "command": "oynx-code.new.agentManager.jumpTo7",
         "key": "ctrl+7",
         "mac": "cmd+7",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.jumpTo8",
+        "command": "oynx-code.new.agentManager.jumpTo8",
         "key": "ctrl+8",
         "mac": "cmd+8",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.agentManager.jumpTo9",
+        "command": "oynx-code.new.agentManager.jumpTo9",
         "key": "ctrl+9",
         "mac": "cmd+9",
-        "when": "activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel'"
       },
       {
-        "command": "kilo-code.new.cycleAgentMode",
+        "command": "oynx-code.new.cycleAgentMode",
         "key": "ctrl+.",
         "mac": "cmd+.",
-        "when": "kilo-code.new.sidebarFocused || activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel' || activeWebviewPanelId == 'kilo-code.new.TabPanel'"
+        "when": "oynx-code.new.sidebarFocused || activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel' || activeWebviewPanelId == 'oynx-code.new.TabPanel'"
       },
       {
-        "command": "kilo-code.new.cyclePreviousAgentMode",
+        "command": "oynx-code.new.cyclePreviousAgentMode",
         "key": "ctrl+shift+.",
         "mac": "cmd+shift+.",
-        "when": "kilo-code.new.sidebarFocused || activeWebviewPanelId == 'kilo-code.new.AgentManagerPanel' || activeWebviewPanelId == 'kilo-code.new.TabPanel'"
+        "when": "oynx-code.new.sidebarFocused || activeWebviewPanelId == 'oynx-code.new.AgentManagerPanel' || activeWebviewPanelId == 'oynx-code.new.TabPanel'"
       },
       {
-        "command": "kilo-code.new.autocomplete.cancelSuggestions",
+        "command": "oynx-code.new.autocomplete.cancelSuggestions",
         "key": "escape",
-        "when": "editorTextFocus && !editorTabMovesFocus && !inSnippetMode && kilo-code.new.autocomplete.hasSuggestions"
+        "when": "editorTextFocus && !editorTabMovesFocus && !inSnippetMode && oynx-code.new.autocomplete.hasSuggestions"
       },
       {
-        "command": "kilo-code.new.autocomplete.generateSuggestions",
+        "command": "oynx-code.new.autocomplete.generateSuggestions",
         "key": "ctrl+l",
         "mac": "cmd+l",
         "when": "editorTextFocus && !editorTabMovesFocus && !inSnippetMode && kilocode.autocomplete.enableSmartInlineTaskKeybinding && !github.copilot.completions.enabled"
       },
       {
-        "command": "kilo-code.new.autocomplete.showIncompatibilityExtensionPopup",
+        "command": "oynx-code.new.autocomplete.showIncompatibilityExtensionPopup",
         "key": "ctrl+l",
         "mac": "cmd+l",
         "when": "editorTextFocus && !editorTabMovesFocus && !inSnippetMode && kilocode.autocomplete.enableSmartInlineTaskKeybinding && github.copilot.completions.enabled"
       },
       {
-        "command": "kilo-code.new.autocomplete.nextEdit.acceptOrJump",
+        "command": "oynx-code.new.autocomplete.nextEdit.acceptOrJump",
         "key": "tab",
         "when": "editorTextFocus && !editorTabMovesFocus && !inSnippetMode && !suggestWidgetVisible && kilo-code.nextEdit.hasPendingSuggestion"
       },
       {
-        "command": "kilo-code.new.autocomplete.nextEdit.dismiss",
+        "command": "oynx-code.new.autocomplete.nextEdit.dismiss",
         "key": "escape",
         "when": "editorTextFocus && !editorTabMovesFocus && !inSnippetMode && kilo-code.nextEdit.hasPendingSuggestion"
       },
       {
-        "command": "kilo-code.new.settingsSearch",
+        "command": "oynx-code.new.settingsSearch",
         "key": "ctrl+f",
         "mac": "cmd+f",
-        "when": "activeWebviewPanelId == 'kilo-code.new.settingsPanel'"
+        "when": "activeWebviewPanelId == 'oynx-code.new.settingsPanel'"
       }
     ],
     "configuration": {
       "title": "Onyx",
       "properties": {
-        "kilo-code.new.language": {
+        "oynx-code.new.language": {
           "type": "string",
           "default": "",
           "description": "Override the UI language for Onyx (e.g. en, de, ja). Empty means use VS Code's display language.",
@@ -978,7 +978,7 @@
             "فارسی"
           ]
         },
-        "kilo-code.new.languageCommitMessage": {
+        "oynx-code.new.languageCommitMessage": {
           "type": "string",
           "default": "sync",
           "description": "Language used for AI-generated commit messages. Choose 'sync' to follow the Onyx UI language, or select a specific language.",
@@ -1031,17 +1031,17 @@
             "فارسی"
           ]
         },
-        "kilo-code.new.model.providerID": {
+        "oynx-code.new.model.providerID": {
           "type": "string",
           "default": "kilo",
           "description": "Default model provider ID for new sessions"
         },
-        "kilo-code.new.model.modelID": {
+        "oynx-code.new.model.modelID": {
           "type": "string",
           "default": "kilo-auto/free",
           "description": "Default model ID for new sessions"
         },
-        "kilo-code.new.autocomplete.model": {
+        "oynx-code.new.autocomplete.model": {
           "type": "string",
           "enum": [
             "mistralai/codestral-2508",
@@ -1061,7 +1061,7 @@
           ],
           "description": "Model to use for inline autocomplete suggestions. If unset, the recommended default is used."
         },
-        "kilo-code.new.autocomplete.provider": {
+        "oynx-code.new.autocomplete.provider": {
           "type": "string",
           "enum": [
             "kilo",
@@ -1075,58 +1075,58 @@
           ],
           "description": "Provider to use for inline autocomplete suggestions. If unset, Kilo Gateway is used."
         },
-        "kilo-code.new.autocomplete.enableAutoTrigger": {
+        "oynx-code.new.autocomplete.enableAutoTrigger": {
           "type": "boolean",
           "default": true,
           "description": "Enable automatic inline completion suggestions"
         },
-        "kilo-code.new.autocomplete.enableSmartInlineTaskKeybinding": {
+        "oynx-code.new.autocomplete.enableSmartInlineTaskKeybinding": {
           "type": "boolean",
           "default": false,
           "description": "Enable smart inline task keybinding"
         },
-        "kilo-code.new.autocomplete.enableChatAutocomplete": {
+        "oynx-code.new.autocomplete.enableChatAutocomplete": {
           "type": "boolean",
           "default": false,
           "description": "Enable chat textarea autocomplete"
         },
-        "kilo-code.new.agentManager.autoBranchNaming": {
+        "oynx-code.new.agentManager.autoBranchNaming": {
           "type": "boolean",
           "default": true,
           "scope": "application",
           "description": "Automatically name new Agent Manager branches when the conversation describes a clear task. Explicitly named and published branches are never renamed."
         },
-        "kilo-code.new.agentManager.branchPrefix": {
+        "oynx-code.new.agentManager.branchPrefix": {
           "type": "string",
           "default": "",
           "scope": "application",
           "description": "Prefix for automatically named Agent Manager branches, for example 'marius/' or 'feature/'. Explicit branch names are unchanged."
         },
-        "kilo-code.new.agentManager.worktreePool": {
+        "oynx-code.new.agentManager.worktreePool": {
           "type": "boolean",
           "default": true,
           "scope": "application",
           "description": "Pre-warm a ready worktree in the background so new Agent Manager sessions start faster. Uses extra disk space equal to one checkout per open project. Turn off to create worktrees only on demand."
         },
-        "kilo-code.new.experimental.browserAutomation": {
+        "oynx-code.new.experimental.browserAutomation": {
           "type": "boolean",
           "default": false,
           "scope": "application",
           "description": "Enable the experimental Integrated Browser panel and browser_open tool in Agent Manager."
         },
-        "kilo-code.new.experimental.conversationPromptHistory": {
+        "oynx-code.new.experimental.conversationPromptHistory": {
           "type": "boolean",
           "default": false,
           "scope": "application",
           "description": "Keep the prompt input history (ArrowUp/ArrowDown recall) separate for each conversation instead of sharing one history across all conversations."
         },
-        "kilo-code.new.experimental.claudeMigration": {
+        "oynx-code.new.experimental.claudeMigration": {
           "type": "boolean",
           "default": false,
           "scope": "application",
           "description": "Experimental one-time import of supported global Claude Code instructions, simple skills, and disabled MCP definitions into Kilo. The original Claude files are never changed."
         },
-        "kilo-code.new.agentManager.terminalButtonDestination": {
+        "oynx-code.new.agentManager.terminalButtonDestination": {
           "type": "string",
           "scope": "application",
           "default": "agentManager",
@@ -1140,34 +1140,34 @@
           ],
           "description": "Default destination for the Agent Manager terminal button and Focus Terminal keyboard shortcut. The terminal button's dropdown remembers its own choice per Agent Manager panel; this setting only applies to panels that never picked one."
         },
-        "kilo-code.new.indexing.showButtonWhenDisabled": {
+        "oynx-code.new.indexing.showButtonWhenDisabled": {
           "type": "boolean",
           "default": true,
           "scope": "application",
           "description": "Show the codebase indexing button below the prompt while indexing is disabled."
         },
-        "kilo-code.new.claudeCodeCompat": {
+        "oynx-code.new.claudeCodeCompat": {
           "type": "boolean",
           "default": false,
           "description": "Load CLAUDE.md instructions and skills from your Claude Code configuration directory into Kilo sessions. Enable this if you want Kilo to use your Claude Code instructions and skills."
         },
-        "kilo-code.new.extraCaCerts": {
+        "oynx-code.new.extraCaCerts": {
           "type": "string",
           "default": "",
           "description": "Absolute path to a PEM file containing extra CA certificates to trust when the Kilo backend makes HTTPS requests (sets NODE_EXTRA_CA_CERTS on the CLI process). Use this if you're behind a corporate proxy that performs SSL inspection. Leave empty to rely on the OS trust store."
         },
-        "kilo-code.new.autoApprove.enabled": {
+        "oynx-code.new.autoApprove.enabled": {
           "type": "boolean",
           "default": false,
           "description": "Start Onyx with the main auto-approve toggle enabled. When enabled, permission prompts are approved automatically. Sandbox escalation prompts are always excluded."
         },
-        "kilo-code.new.maxCost": {
+        "oynx-code.new.maxCost": {
           "type": "number",
           "default": 0,
           "minimum": 0,
           "description": "Show a non-blocking alert when a session exceeds this USD amount. Use whole dollars; set to 0 to disable."
         },
-        "kilo-code.new.fontSize": {
+        "oynx-code.new.fontSize": {
           "type": "number",
           "default": 13,
           "minimum": 10,
@@ -1189,28 +1189,28 @@
           "default": "'Fragment Mono', 'Geist Mono', 'JetBrains Mono', monospace",
           "description": "Font family for code blocks, terminal sessions, and AST diffs in Onyx IDE."
         },
-        "kilo-code.new.browserAutomation.enabled": {
+        "oynx-code.new.browserAutomation.enabled": {
           "type": "boolean",
           "default": false,
           "description": "Enable browser automation powered by Playwright. When enabled, the AI agent can interact with web pages in a visible Chrome window."
         },
-        "kilo-code.new.browserAutomation.useSystemChrome": {
+        "oynx-code.new.browserAutomation.useSystemChrome": {
           "type": "boolean",
           "default": true,
           "description": "Use your system's installed Chrome browser instead of downloading a separate Chromium instance."
         },
-        "kilo-code.new.browserAutomation.headless": {
+        "oynx-code.new.browserAutomation.headless": {
           "type": "boolean",
           "default": false,
           "description": "Run browser automation in headless mode (no visible window). When disabled, you can watch the agent interact with the browser."
         },
-        "kilo-code.new.agentManager.browser.useSystemChrome": {
+        "oynx-code.new.agentManager.browser.useSystemChrome": {
           "type": "boolean",
           "default": true,
           "scope": "application",
           "description": "Use system-installed Google Chrome for the Integrated Browser. Disable only when a compatible Playwright Chromium browser is already installed."
         },
-        "kilo-code.new.agentManager.browser.openLinksIn": {
+        "oynx-code.new.agentManager.browser.openLinksIn": {
           "type": "string",
           "enum": [
             "external",
@@ -1224,22 +1224,22 @@
           "scope": "application",
           "description": "Choose where web links open from Kilo chats. Requires the experimental Integrated Browser."
         },
-        "kilo-code.new.attention.enabled": {
+        "oynx-code.new.attention.enabled": {
           "type": "boolean",
           "default": false,
           "description": "Play sounds when sessions complete, error, or need input"
         },
-        "kilo-code.new.attention.notifications": {
+        "oynx-code.new.attention.notifications": {
           "type": "boolean",
           "default": false,
           "description": "Show VS Code notifications when Kilo completes a task or needs input. Notifications are suppressed while a Kilo panel is active."
         },
-        "kilo-code.new.attention.OSNotifications": {
+        "oynx-code.new.attention.OSNotifications": {
           "type": "boolean",
           "default": false,
           "description": "Show native OS notification alerts when Kilo completes a task or needs input while VS Code is not active."
         },
-        "kilo-code.new.attention.sound": {
+        "oynx-code.new.attention.sound": {
           "type": "string",
           "default": "default",
           "enum": [
@@ -1293,37 +1293,37 @@
           ],
           "description": "Use different sounds for completion, input, and errors, or choose one sound for every event"
         },
-        "kilo-code.new.showTaskTimeline": {
+        "oynx-code.new.showTaskTimeline": {
           "type": "boolean",
           "default": true,
           "description": "Show the task timeline graph in the chat header"
         },
-        "kilo-code.new.showShortcutHints": {
+        "oynx-code.new.showShortcutHints": {
           "type": "boolean",
           "default": true,
           "description": "Show the keyboard shortcut that fits what you do now in the empty prompt, for example how to add selected code or return to the prompt."
         },
-        "kilo-code.new.showTokenThroughput": {
+        "oynx-code.new.showTokenThroughput": {
           "type": "boolean",
           "default": true,
           "description": "Show tokens-per-second (prompt-processing / text-generation) badges on assistant messages and the task header"
         },
-        "kilo-code.new.showAutoApprovalReason": {
+        "oynx-code.new.showAutoApprovalReason": {
           "type": "boolean",
           "default": true,
           "description": "Show a line on tool calls explaining why they were auto-approved (matched rule, agent default, YOLO mode, etc.)"
         },
-        "kilo-code.new.chat.shiftTabCyclesVariant": {
+        "oynx-code.new.chat.shiftTabCyclesVariant": {
           "type": "boolean",
           "default": true,
           "description": "Cycle through reasoning effort variants with Shift+Tab in prompt inputs. Disable to keep Shift+Tab for keyboard focus navigation."
         },
-        "kilo-code.new.agentManager.pushFixes": {
+        "oynx-code.new.agentManager.pushFixes": {
           "type": "boolean",
           "default": true,
           "description": "Agent Manager: when you send pull request CI failures or review comments to the agent, or update a worktree from its base, ask the agent to commit and push so the pull request updates. Permission prompts still apply. Disable to keep commits manual."
         },
-        "kilo-code.new.agentWorkStyle": {
+        "oynx-code.new.agentWorkStyle": {
           "type": "string",
           "scope": "application",
           "default": "unset",
@@ -1341,12 +1341,12 @@
           ],
           "description": "Preferred agent work style. Set to Unset to show the onboarding flow again."
         },
-        "kilo-code.new.diff.renderMarkdown": {
+        "oynx-code.new.diff.renderMarkdown": {
           "type": "boolean",
           "default": false,
           "description": "Render Markdown files in Kilo diff viewers by default. Toggle this from a Markdown file header in the diff viewer."
         },
-        "kilo-code.new.diff.style": {
+        "oynx-code.new.diff.style": {
           "type": "string",
           "enum": [
             "unified",

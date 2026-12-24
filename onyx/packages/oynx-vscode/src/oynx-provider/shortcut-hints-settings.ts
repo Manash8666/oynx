@@ -17,7 +17,7 @@ export function buildShortcutHintsSettingMessage() {
 /** Push the setting to every webview when another surface changes it. */
 export function watchShortcutHintsConfig(post: Post): vscode.Disposable {
   return vscode.workspace.onDidChangeConfiguration((event) => {
-    if (!event.affectsConfiguration("kilo-code.new.showShortcutHints")) return
+    if (!event.affectsConfiguration("oynx-code.new.showShortcutHints")) return
     post(buildShortcutHintsSettingMessage())
   })
 }

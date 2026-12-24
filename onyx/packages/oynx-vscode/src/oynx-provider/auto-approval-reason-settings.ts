@@ -12,7 +12,7 @@ export function buildAutoApprovalReasonSettingMessage() {
 
 export function watchAutoApprovalReasonConfig(post: Post): vscode.Disposable {
   return vscode.workspace.onDidChangeConfiguration((event) => {
-    if (event.affectsConfiguration("kilo-code.new.showAutoApprovalReason")) {
+    if (event.affectsConfiguration("oynx-code.new.showAutoApprovalReason")) {
       post(buildAutoApprovalReasonSettingMessage())
     }
   })

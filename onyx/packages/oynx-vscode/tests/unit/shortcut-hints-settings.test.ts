@@ -66,18 +66,18 @@ describe("shortcut hints settings", () => {
       for (const listener of listeners) listener({ affectsConfiguration: (name) => name === key })
     }
 
-    emit("kilo-code.new.agentManager.autoBranchNaming")
+    emit("oynx-code.new.agentManager.autoBranchNaming")
     expect(parent).toEqual([])
     expect(child).toEqual([])
 
     state.set("showShortcutHints", false)
-    emit("kilo-code.new.showShortcutHints")
+    emit("oynx-code.new.showShortcutHints")
     expect(parent).toEqual([{ type: "shortcutHintsSettingLoaded", visible: false }])
     expect(child).toEqual(parent)
 
     viewer.dispose()
     state.set("showShortcutHints", true)
-    emit("kilo-code.new.showShortcutHints")
+    emit("oynx-code.new.showShortcutHints")
     expect(parent).toHaveLength(2)
     expect(child).toHaveLength(1)
 

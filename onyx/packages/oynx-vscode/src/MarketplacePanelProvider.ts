@@ -33,7 +33,7 @@ interface MarketplaceMessage {
 }
 
 export class MarketplacePanelProvider implements vscode.Disposable {
-  public static readonly viewType = "kilo-code.new.marketplacePanel"
+  public static readonly viewType = "oynx-code.new.marketplacePanel"
 
   private panel: vscode.WebviewPanel | undefined
   private project: string | null = null
