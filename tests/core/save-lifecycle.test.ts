@@ -26,8 +26,11 @@ describe('VS Code-Parity Auto-Save, Save Participants & Atomic Persistence Pipel
     saveManager.updateBuffer(testFile, 'export const MUTATED = 2;   ');
     expect(dirtyTracker.isDirty(testFile)).toBe(true);
 
-    // Wait for debounce timer (50ms) and atomic fsync+rename to finish
-    await new Promise((resolve) => setTimeout(resolve, 250));
+    // Wait for debounce timer (50ms) and atomic fsync+rename to finish (bounded poll for slow CI runners)
+    const afterDelayDeadline = Date.now() + 3000;
+    while (dirtyTracker.isDirty(testFile) && Date.now() < afterDelayDeadline) {
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    }
 
     expect(dirtyTracker.isDirty(testFile)).toBe(false);
     const contentOnDisk = await readFile(testFile, 'utf-8');
@@ -45,7 +48,10 @@ describe('VS Code-Parity Auto-Save, Save Participants & Atomic Persistence Pipel
     // Trigger window blur
     saveManager.onWindowChange();
 
-    await new Promise((resolve) => setTimeout(resolve, 150));
+    const windowChangeDeadline = Date.now() + 3000;
+    while (dirtyTracker.isDirty(testFile) && Date.now() < windowChangeDeadline) {
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    }
     expect(dirtyTracker.isDirty(testFile)).toBe(false);
     const content = await readFile(testFile, 'utf-8');
     expect(content).toContain('WINDOW_SAVE = 42;');
