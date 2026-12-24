@@ -1,5 +1,5 @@
-import { Button } from "@kilocode/kilo-web-ui/button"
-import { Card } from "@kilocode/kilo-web-ui/card"
+import { Button } from "@oynx/web-ui/button"
+import { Card } from "@oynx/web-ui/card"
 import type { IndexingConfig } from "@kilocode/sdk/v2/client"
 import { For, Show, createEffect, createMemo, createResource, createSignal, type JSX } from "solid-js"
 import { CustomSelect, type SelectOption } from "../../components/CustomSelect"

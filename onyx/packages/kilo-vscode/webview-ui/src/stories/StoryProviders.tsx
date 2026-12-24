@@ -39,8 +39,8 @@ import { TranscriptSearchProvider } from "../context/transcript-search"
 import { dict as uiEn } from "@kilocode/kilo-ui/i18n/en"
 import { dict as appEn } from "../i18n/en"
 import { dict as amEn } from "../../agent-manager/i18n/en"
-import { dict as kiloEn } from "@kilocode/kilo-i18n/en"
-import { hasIndexingPlugin } from "@kilocode/kilo-indexing/detect"
+import { dict as kiloEn } from "@oynx/i18n/en"
+import { hasIndexingPlugin } from "@oynx/indexing/detect"
 import { resolveTemplate } from "../context/language-utils"
 import type {
   Config,

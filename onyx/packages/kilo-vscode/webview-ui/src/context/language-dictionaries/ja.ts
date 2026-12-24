@@ -1,6 +1,6 @@
 import { dict as app } from "../../i18n/ja"
 import { dict as ui } from "@kilocode/kilo-ui/i18n/ja"
-import { dict as kilo } from "@kilocode/kilo-i18n/ja"
+import { dict as kilo } from "@oynx/i18n/ja"
 import { dict as english } from "../../../agent-manager/i18n/en"
 import { dict as am } from "../../../agent-manager/i18n/ja"
 

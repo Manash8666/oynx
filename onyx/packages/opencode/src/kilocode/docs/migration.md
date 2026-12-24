@@ -384,6 +384,6 @@ Action: Learn More -> https://oynx.si/docs/skills
 
 ## Related Files
 
-- [`notifications.ts`](../../../../kilo-gateway/src/api/notifications.ts) - Fetch function and types
-- [`routes.ts`](../../../../kilo-gateway/src/server/routes.ts) - Server endpoint `/kilo/notifications`
+- [`notifications.ts`](../../../../oynx-gateway/src/api/notifications.ts) - Fetch function and types
+- [`routes.ts`](../../../../oynx-gateway/src/server/routes.ts) - Server endpoint `/kilo/notifications`
 - [`app.tsx`](../../cli/cmd/tui/app.tsx) - TUI notification display logic

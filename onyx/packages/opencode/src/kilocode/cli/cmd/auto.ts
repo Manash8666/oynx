@@ -21,7 +21,7 @@ import {
   type CustomRouterListEntry,
   type CustomRouterReference,
   type CustomRouterSummary,
-} from "@kilocode/kilo-gateway"
+} from "@oynx/gateway"
 import { clientEntry, linkChoice } from "@/kilocode/auto-routing/entries"
 import { KiloCustomRouter } from "@/kilocode/auto-routing/router"
 import { KiloAutoEval } from "@/kilocode/auto-routing/eval"

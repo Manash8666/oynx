@@ -1,6 +1,6 @@
 import { Auth } from "@/auth"
 import { EventServiceClient } from "@/kilocode/event-service/client"
-import { KILO_EVENT_SERVICE_URL } from "@kilocode/kilo-gateway"
+import { KILO_EVENT_SERVICE_URL } from "@oynx/gateway"
 import * as Log from "@opencode-ai/core/util/log"
 import { Context, Effect, Layer } from "effect"
 import type { Platform } from "./context"

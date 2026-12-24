@@ -87,7 +87,7 @@ function sdkKey(npm: string): string | undefined {
       return "gateway"
     case "@openrouter/ai-sdk-provider":
       return "openrouter"
-    case "@kilocode/kilo-gateway": // onyx_change
+    case "@oynx/gateway": // onyx_change
       return "openrouter"
     case "merge-gateway-ai-sdk-provider":
       return "mergeGateway"
@@ -561,7 +561,7 @@ export function message(msgs: ModelMessage[], model: Provider.Model, options: Re
       model.api.npm === "@ai-sdk/alibaba" ||
       ((model.api.npm === "@ai-sdk/openai" ||
         model.api.npm === "@ai-sdk/azure" ||
-        model.api.npm === "@kilocode/kilo-gateway") &&
+        model.api.npm === "@oynx/gateway") &&
         supportsPromptCacheBreakpoint(model, options))) &&
     model.api.npm !== "@ai-sdk/gateway" &&
     !usesAnthropicAutomaticCaching
@@ -852,7 +852,7 @@ function googleThinkingVariants(model: Provider.Model): Record<string, Record<st
 export function variants(model: Provider.Model): Record<string, Record<string, any>> {
   // onyx_change start
   if (
-    ["@kilocode/kilo-gateway", "@ai-sdk/openai-compatible"].includes(model.api.npm) &&
+    ["@oynx/gateway", "@ai-sdk/openai-compatible"].includes(model.api.npm) &&
     model.variants &&
     Object.keys(model.variants).length > 0
   ) {
@@ -1420,7 +1420,7 @@ function reasoningEffort(model: Provider.Model, effort: string) {
     case "ai-gateway-provider":
     case "merge-gateway-ai-sdk-provider":
       return { reasoningEffort: effort }
-    case "@kilocode/kilo-gateway": // onyx_change - OpenRouter-shaped reasoning effort
+    case "@oynx/gateway": // onyx_change - OpenRouter-shaped reasoning effort
       return { reasoning: { effort } } // onyx_change
     case "@ai-sdk/cohere":
     case "@ai-sdk/perplexity":
@@ -1533,7 +1533,7 @@ export function options(input: {
   if (
     input.model.api.npm === "@openrouter/ai-sdk-provider" ||
     input.model.api.npm === "@llmgateway/ai-sdk-provider" ||
-    input.model.api.npm === "@kilocode/kilo-gateway" // onyx_change
+    input.model.api.npm === "@oynx/gateway" // onyx_change
   ) {
     result["usage"] = {
       include: true,
@@ -1647,7 +1647,7 @@ export function options(input: {
         input.model.api.npm === "@ai-sdk/azure" ||
         input.model.api.npm === "@ai-sdk/github-copilot" ||
         input.model.api.npm === "@openrouter/ai-sdk-provider" || // onyx_change
-        input.model.api.npm === "@kilocode/kilo-gateway" || // onyx_change
+        input.model.api.npm === "@oynx/gateway" || // onyx_change
         input.model.api.npm === "@ai-sdk/amazon-bedrock/mantle"
       ) {
         result["reasoningSummary"] = reasoningSummary(input.model) // onyx_change
@@ -1664,7 +1664,7 @@ export function options(input: {
         input.model.api.npm === "@ai-sdk/amazon-bedrock/mantle" ||
         input.model.api.npm === "@ai-sdk/github-copilot" ||
         input.model.api.npm === "@openrouter/ai-sdk-provider" ||
-        input.model.api.npm === "@kilocode/kilo-gateway") &&
+        input.model.api.npm === "@oynx/gateway") &&
       input.model.api.id.includes("gpt-5.") &&
       !input.model.api.id.includes("codex") &&
       !input.model.api.id.includes("-chat") &&
@@ -1700,7 +1700,7 @@ export function smallOptions(model: Provider.Model) {
       return { reasoning: { enabled: false } }
     }
   }
-  if (model.api.npm === "@kilocode/kilo-gateway") {
+  if (model.api.npm === "@oynx/gateway") {
     // onyx_change
     if (!model.capabilities.reasoning) return {} // onyx_change - omit unsupported reasoning options
     return { reasoning: { enabled: true } } // onyx_change - use the model's supported default effort
@@ -1762,7 +1762,7 @@ export function providerOptions(model: Provider.Model, options: { [x: string]: a
   }
 
   // onyx_change start
-  if (model.api.npm === "@kilocode/kilo-gateway") {
+  if (model.api.npm === "@oynx/gateway") {
     return kiloProviderOptions(options)
   }
   // onyx_change end

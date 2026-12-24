@@ -181,7 +181,7 @@ A warm first reply matters most for people who are new here.
 
 - The PR is not a draft, its author is a community member, and it is not waiting for the contributor.
 - The last commit has passing checks, and GitHub reports the PR as mergeable.
-- No changed file is risky: `.github/`, `.kilo/`, `script/`, `patches/`, `packages/kilo-gateway/`, `package.json` or `bun.lock`.
+- No changed file is risky: `.github/`, `.kilo/`, `script/`, `patches/`, `packages/oynx-gateway/`, `package.json` or `bun.lock`.
 - One of these shapes fits:
 
 | Shape | Rule |

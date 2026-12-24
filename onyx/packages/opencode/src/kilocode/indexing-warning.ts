@@ -1,4 +1,4 @@
-import type { IndexingStatus } from "@kilocode/kilo-indexing/status"
+import type { IndexingStatus } from "@oynx/indexing/status"
 import { zeroID } from "@opencode-ai/core/kilocode/zero-id"
 
 export const INDEXING_WARNING_CODES = ["qdrant.version-incompatible", "qdrant.version-unavailable"] as const

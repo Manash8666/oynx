@@ -1828,7 +1828,7 @@ const projectA: AgentProjectSnapshot = {
 const projectB: AgentProjectSnapshot = {
   id: "prj-bbbb2222bbbb",
   root: "/repos/kilo-gateway",
-  label: "kilo-gateway",
+  label: "oynx-gateway",
   pinned: false,
   active: false,
   expanded: true,

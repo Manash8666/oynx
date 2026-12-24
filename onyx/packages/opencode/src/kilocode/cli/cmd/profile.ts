@@ -1,6 +1,6 @@
 import type { Argv } from "yargs"
 import type { Info as AuthInfo } from "../../../auth"
-import type { KilocodeBalance, KilocodeProfile } from "@kilocode/kilo-gateway"
+import type { KilocodeBalance, KilocodeProfile } from "@oynx/gateway"
 import { cmd } from "../../../cli/cmd/cmd"
 import { UI } from "../../../cli/ui"
 
@@ -87,7 +87,7 @@ export async function handle(args: Args) {
     return
   }
 
-  const { fetchBalance, fetchProfile } = await import("@kilocode/kilo-gateway")
+  const { fetchBalance, fetchProfile } = await import("@oynx/gateway")
   const org = auth.accountId ?? null
   const result = await (async () => {
     try {

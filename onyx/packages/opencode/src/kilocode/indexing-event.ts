@@ -1,5 +1,5 @@
 import { Schema } from "effect"
-import { INDEXING_STATUS_STATES } from "@kilocode/kilo-indexing/status"
+import { INDEXING_STATUS_STATES } from "@oynx/indexing/status"
 import { BusEvent } from "@/bus/bus-event"
 import { NonNegativeInt } from "@opencode-ai/core/schema"
 import { INDEXING_WARNING_CODES } from "./indexing-warning"

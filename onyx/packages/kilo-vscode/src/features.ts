@@ -1,4 +1,4 @@
-import { hasIndexingPlugin } from "@kilocode/kilo-indexing/detect"
+import { hasIndexingPlugin } from "@oynx/indexing/detect"
 import type { KiloClient } from "@kilocode/sdk/v2"
 import * as vscode from "vscode"
 

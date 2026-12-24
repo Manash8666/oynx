@@ -20,7 +20,7 @@ export interface MercuryEditProviderOptions {
 
 /**
  * Thin wrapper around the SDK's `client.kilo.edit(...)` endpoint (non-streaming).
- * The gateway (`packages/kilo-gateway/src/server/edit.ts`) handles auth, routing
+ * The gateway (`packages/oynx-gateway/src/server/edit.ts`) handles auth, routing
  * to Mercury's `/v1/edit/completions`, and unwrapping the triple-backtick fence —
  * so the VSCode side only deals in already-parsed code.
  */

@@ -39,7 +39,7 @@ Onyx CLI forks upstream OpenCode. Prefer Kilo-owned directories and packages for
 |---|---|
 | `packages/opencode/src/kilocode/` | Broad edits to shared `packages/opencode/src/` files |
 | `packages/opencode/test/kilocode/` | Shared tests that encode only Kilo behavior |
-| `packages/kilo-vscode/`, `packages/kilo-jetbrains/`, `packages/kilo-docs/`, `packages/kilo-indexing/` | Moving Kilo-only behavior into upstream-owned modules |
+| `packages/kilo-vscode/`, `packages/kilo-jetbrains/`, `packages/kilo-docs/`, `packages/oynx-indexing/` | Moving Kilo-only behavior into upstream-owned modules |
 | Narrow import or route seams in shared files | Refactors that enlarge upstream merge conflicts |
 
 ## Shared OpenCode files

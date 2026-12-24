@@ -12,8 +12,8 @@
     "typecheck": "tsgo --noEmit"
   },
   "dependencies": {
-    "@kilocode/kilo-indexing": "workspace:*",
-    "@kilocode/kilo-web-ui": "workspace:*",
+    "@oynx/indexing": "workspace:*",
+    "@oynx/web-ui": "workspace:*",
     "@kilocode/sdk": "workspace:*",
     "@pierre/diffs": "catalog:",
     "@solidjs/router": "catalog:",

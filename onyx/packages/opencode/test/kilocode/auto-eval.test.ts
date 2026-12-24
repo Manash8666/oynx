@@ -18,7 +18,7 @@ import {
   redactedConfig,
 } from "@/kilocode/auto-routing/eval-docker"
 import { parseKiloRunEvents } from "@/kilocode/auto-routing/eval-events"
-import { fetchClientEvalCase } from "@kilocode/kilo-gateway"
+import { fetchClientEvalCase } from "@oynx/gateway"
 
 const MODEL: Provider.Model = {
   id: ModelV2.ID.make("qwen3"),

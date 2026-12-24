@@ -13,7 +13,7 @@ function model(id: string, reasoning = true): Model {
     api: {
       id,
       url: "https://api.oynx.si/api/openrouter",
-      npm: "@kilocode/kilo-gateway",
+      npm: "@oynx/gateway",
     },
     name: id,
     capabilities: {

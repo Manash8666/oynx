@@ -45,7 +45,7 @@ import { ConfigPluginV1 } from "@opencode-ai/core/v1/config/plugin"
 import { AccountTest } from "../fake/account"
 import { AuthTest } from "../fake/auth"
 import { NpmTest } from "../fake/npm"
-import { isIndexingPlugin } from "@kilocode/kilo-indexing/detect" // onyx_change
+import { isIndexingPlugin } from "@oynx/indexing/detect" // onyx_change
 import { isAtomicChatPlugin } from "@/kilocode/atomic-chat-feature" // onyx_change
 
 const unexpectedHttp = HttpClient.make((request) =>

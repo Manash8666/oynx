@@ -3634,7 +3634,7 @@ function case12_surfaceSegmentation() {
     commits: {
       "packages/opencode/": [stubCommit("alice", 1), stubCommit("bob", 5)],
       "packages/kilo-vscode/": [stubCommit("erin", 1), stubCommit("frank", 3)],
-      "packages/kilo-gateway/": [stubCommit("carol", 2), stubCommit("dave", 4)],
+      "packages/oynx-gateway/": [stubCommit("carol", 2), stubCommit("dave", 4)],
     },
     permissions: { alice: "write", bob: "write", erin: "write", frank: "write", carol: "write", dave: "write" },
   })
@@ -3709,7 +3709,7 @@ function case13_surfaceFailureIsolated() {
   const stub = startSurfaceStub({
     openPrs: [],
     failHead: `${SURFACE_PREFIX}cli`,
-    commits: { "packages/kilo-gateway/": [stubCommit("carol", 2), stubCommit("dave", 4)] },
+    commits: { "packages/oynx-gateway/": [stubCommit("carol", 2), stubCommit("dave", 4)] },
     permissions: { carol: "write", dave: "write" },
   })
   try {
@@ -3810,7 +3810,7 @@ function case15_surfaceUpdate() {
     ],
     commits: {
       "packages/opencode/": [stubCommit("alice", 1), stubCommit("bob", 5)],
-      "packages/kilo-gateway/": [stubCommit("carol", 2), stubCommit("dave", 4)],
+      "packages/oynx-gateway/": [stubCommit("carol", 2), stubCommit("dave", 4)],
     },
     permissions: { alice: "write", bob: "write", carol: "write", dave: "write" },
   })
@@ -3856,7 +3856,7 @@ function case16_surfaceDeletion() {
     openPrs: [],
     commits: {
       "packages/opencode/": [stubCommit("alice", 1)],
-      "packages/kilo-gateway/": [stubCommit("carol", 2), stubCommit("dave", 4)],
+      "packages/oynx-gateway/": [stubCommit("carol", 2), stubCommit("dave", 4)],
     },
     permissions: { alice: "write", carol: "write", dave: "write" },
   })

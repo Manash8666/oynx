@@ -5,7 +5,7 @@ import {
   type ByokEntry,
   type CodingPlanQuotaWindow,
   type CodingPlanSubscription,
-} from "@kilocode/kilo-gateway"
+} from "@oynx/gateway"
 import type { ProviderUsage } from "@opencode-ai/schema/kilocode/provider-usage"
 
 export { fetchByokEntries, fetchCodingPlanSubscriptions, fetchCodingPlanUsage }

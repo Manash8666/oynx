@@ -133,7 +133,7 @@ describe("Kilo gateway HttpApi statuses", () => {
             state.info = new Auth.Oauth({ type: "oauth", access: "test-token", refresh: "", expires: 0 })
             return {
               console: spyOn(console, "warn").mockImplementation(() => {}),
-              log: spyOn(Log.create({ service: "kilo-gateway" }), "warn").mockImplementation(() => {}),
+              log: spyOn(Log.create({ service: "oynx-gateway" }), "warn").mockImplementation(() => {}),
             }
           }),
           (spies) =>

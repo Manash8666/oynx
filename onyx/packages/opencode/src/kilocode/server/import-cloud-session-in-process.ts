@@ -16,7 +16,7 @@ import {
   fetchCloudSessionForImport,
   getToken,
   prepareSessionImport,
-} from "@kilocode/kilo-gateway"
+} from "@oynx/gateway"
 import { baseKey } from "@/kilocode/session-portability/cumulative-diff"
 import { extractSessionDiffs, restoreSessionDiffs } from "@/kilocode/session-portability/session-diff-restore"
 import * as Log from "@opencode-ai/core/util/log"

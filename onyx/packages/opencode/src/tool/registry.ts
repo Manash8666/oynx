@@ -72,7 +72,7 @@ import { Git } from "@/git" // onyx_change
 import { BackgroundJob } from "@/background/job"
 import { RuntimeFlags } from "@/effect/runtime-flags"
 import * as ToolNetwork from "@/kilocode/sandbox/network" // onyx_change
-import { MemoryService } from "@kilocode/kilo-memory/effect/service" // onyx_change
+import { MemoryService } from "@oynx/memory/effect/service" // onyx_change
 import { ProviderV2 } from "@opencode-ai/core/provider"
 import { ModelV2 } from "@opencode-ai/core/model"
 import { RepositoryCache } from "@opencode-ai/core/repository-cache" // onyx_change

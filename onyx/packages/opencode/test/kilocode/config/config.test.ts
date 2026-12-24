@@ -76,7 +76,7 @@ function decode(input: unknown): Config.Info {
 }
 
 const cfg: Partial<Config.Info> = {
-  plugin: ["@kilocode/kilo-indexing"],
+  plugin: ["@oynx/indexing"],
   indexing: {
     provider: "ollama",
     vectorStore: "qdrant",
@@ -1213,7 +1213,7 @@ describe("project plugin dependencies", () => {
   test("does not install dependencies for built-in or package plugins", async () => {
     await sandbox(async (dir) => {
       await writeConfig(path.join(dir, ".kilo"), {
-        plugin: ["@kilocode/kilo-indexing", "opencode-gitlab-auth"],
+        plugin: ["@oynx/indexing", "opencode-gitlab-auth"],
       })
       const calls: string[] = []
       const npm = Layer.mock(Npm.Service)({

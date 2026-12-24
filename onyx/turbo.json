@@ -43,7 +43,7 @@
       "outputs": [],
       "passThroughEnv": ["*"]
     },
-    "@kilocode/kilo-gateway#test:ci": {
+    "@oynx/gateway#test:ci": {
       "outputs": [".artifacts/unit/junit.xml"]
     },
     "@kilocode/kilo-docs#build": {

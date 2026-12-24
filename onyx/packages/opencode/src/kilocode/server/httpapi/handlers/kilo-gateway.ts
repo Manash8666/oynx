@@ -6,7 +6,7 @@ import {
   getCloudSessions,
   getOrganizationId,
   getToken,
-} from "@kilocode/kilo-gateway"
+} from "@oynx/gateway"
 import {
   HEADER_FEATURE,
   resolveKiloGatewayUrl,
@@ -16,11 +16,11 @@ import {
   fetchKiloPassState,
   fetchOrganizationModes,
   fetchProfile,
-} from "@kilocode/kilo-gateway"
-import { DIRECT_FIM_ENV, requestMistralFim, resolveFimTarget } from "@kilocode/kilo-gateway/fim"
-import { DIRECT_EDIT_ENV, extractFencedBody, resolveEditTarget } from "@kilocode/kilo-gateway/edit"
-import { buildMercuryEditPrompt } from "@kilocode/kilo-gateway/edit-prompt"
-import { buildKiloHeaders } from "@kilocode/kilo-gateway"
+} from "@oynx/gateway"
+import { DIRECT_FIM_ENV, requestMistralFim, resolveFimTarget } from "@oynx/gateway/fim"
+import { DIRECT_EDIT_ENV, extractFencedBody, resolveEditTarget } from "@oynx/gateway/edit"
+import { buildMercuryEditPrompt } from "@oynx/gateway/edit-prompt"
+import { buildKiloHeaders } from "@oynx/gateway"
 import { Effect, Schema } from "effect"
 import * as Stream from "effect/Stream"
 import { HttpServerRequest, HttpServerResponse } from "effect/unstable/http"
@@ -42,7 +42,7 @@ import { InstanceHttpApi } from "@/server/routes/instance/httpapi/api"
 import { AudioTranscriptionsBody, CloudSessionImportError, EditBody, FimBody } from "../groups/kilo-gateway"
 
 const FIM_TIMEOUT_MS = 30_000
-const log = Log.create({ service: "kilo-gateway" })
+const log = Log.create({ service: "oynx-gateway" })
 
 function jsonError(error: string, status: number) {
   return HttpServerResponse.jsonUnsafe({ error }, { status })

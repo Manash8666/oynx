@@ -143,7 +143,7 @@ describe("KiloPlugin", () => {
 
         expect(updated?.api).toEqual({
           type: "aisdk",
-          package: "@kilocode/kilo-gateway",
+          package: "@oynx/gateway",
           url: "https://ai-gateway.oynx.si/api/v1",
         })
         expect(updated?.request.body.kilocodeToken).toBe("stored-token")
@@ -154,10 +154,10 @@ describe("KiloPlugin", () => {
             api: {
               id: ModelV2.ID.make("kilo-auto/free"),
               type: "aisdk",
-              package: "@kilocode/kilo-gateway",
+              package: "@oynx/gateway",
             },
           }),
-          package: "@kilocode/kilo-gateway",
+          package: "@oynx/gateway",
           options: updated?.request.body ?? {},
         })
         expect(result.sdk).toBeDefined()

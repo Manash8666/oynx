@@ -62,8 +62,8 @@
     "drizzle-kit": "catalog:"
   },
   "dependencies": {
-    "@kilocode/kilo-gateway": "workspace:*",
-    "@kilocode/kilo-indexing": "workspace:*",
+    "@oynx/gateway": "workspace:*",
+    "@oynx/indexing": "workspace:*",
     "@oynx/sandbox": "workspace:*",
     "@effect/opentelemetry": "catalog:",
     "@effect/platform-node": "catalog:",

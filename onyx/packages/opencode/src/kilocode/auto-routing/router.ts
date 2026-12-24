@@ -9,7 +9,7 @@ import {
   type CustomRouterListResponse,
   type CustomRouterSummary,
   type FetchLike,
-} from "@kilocode/kilo-gateway"
+} from "@oynx/gateway"
 import { Log } from "@opencode-ai/core/util/log"
 import { ModelV2 } from "@opencode-ai/core/model"
 import { ProviderV2 } from "@opencode-ai/core/provider"

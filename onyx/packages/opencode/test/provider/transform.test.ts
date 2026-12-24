@@ -3739,7 +3739,7 @@ describe("ProviderTransform.message - cache control on gateway", () => {
       api: {
         id: "openai/gpt-5.6",
         url: "https://api.oynx.si/api/gateway",
-        npm: "@kilocode/kilo-gateway",
+        npm: "@oynx/gateway",
       },
       id: "openai/gpt-5.6",
     })
@@ -4679,7 +4679,7 @@ describe("ProviderTransform.variants", () => {
   })
 
   // onyx_change start
-  describe("@kilocode/kilo-gateway", () => {
+  describe("@oynx/gateway", () => {
     test("mercury-2 uses server-provided variants from kilo gateway", () => {
       const serverVariants = {
         low: { reasoningEffort: "low" },
@@ -4692,7 +4692,7 @@ describe("ProviderTransform.variants", () => {
         api: {
           id: "inception/mercury-2",
           url: "https://gateway.oynx.si",
-          npm: "@kilocode/kilo-gateway",
+          npm: "@oynx/gateway",
         },
         variants: serverVariants,
       })
@@ -6069,7 +6069,7 @@ describe("ProviderTransform.variants", () => {
 
   // onyx_change start
   describe("ProviderTransform.smallOptions", () => {
-    describe("@kilocode/kilo-gateway", () => {
+    describe("@oynx/gateway", () => {
       test("claude models use their default reasoning effort", () => {
         const model = createMockModel({
           id: "kilo/anthropic/claude-sonnet-4",
@@ -6077,7 +6077,7 @@ describe("ProviderTransform.variants", () => {
           api: {
             id: "anthropic/claude-sonnet-4",
             url: "https://gateway.oynx.si",
-            npm: "@kilocode/kilo-gateway",
+            npm: "@oynx/gateway",
           },
         })
         const result = ProviderTransform.smallOptions(model)
@@ -6091,7 +6091,7 @@ describe("ProviderTransform.variants", () => {
           api: {
             id: "openai/gpt-4",
             url: "https://gateway.oynx.si",
-            npm: "@kilocode/kilo-gateway",
+            npm: "@oynx/gateway",
           },
         })
         const result = ProviderTransform.smallOptions(model)
@@ -6105,7 +6105,7 @@ describe("ProviderTransform.variants", () => {
           api: {
             id: "google/gemini-2.0-flash",
             url: "https://gateway.oynx.si",
-            npm: "@kilocode/kilo-gateway",
+            npm: "@oynx/gateway",
           },
         })
         const result = ProviderTransform.smallOptions(model)
@@ -6388,9 +6388,9 @@ describe("ProviderTransform.options - OpenAI Responses API params guard", () => 
     expect(result.reasoningSummary).toBe("auto")
   })
 
-  test("includes reasoningSummary for @kilocode/kilo-gateway", () => {
+  test("includes reasoningSummary for @oynx/gateway", () => {
     const result = ProviderTransform.options({
-      model: gpt5Model("@kilocode/kilo-gateway", "kilo"),
+      model: gpt5Model("@oynx/gateway", "kilo"),
       sessionID,
     })
     expect(result.reasoningSummary).toBe("auto")

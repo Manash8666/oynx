@@ -1,5 +1,5 @@
 import type { KiloClient } from "@kilocode/sdk/v2"
-import { MEMORY_USAGE, parseMemoryCommand, type ParsedMemoryCommand } from "@kilocode/kilo-memory/commands"
+import { MEMORY_USAGE, parseMemoryCommand, type ParsedMemoryCommand } from "@oynx/memory/commands"
 import { errorMessage } from "@/util/error"
 
 export { MEMORY_USAGE }

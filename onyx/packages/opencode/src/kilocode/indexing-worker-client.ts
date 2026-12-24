@@ -2,8 +2,8 @@ import type {
   IndexingConfigInput,
   IndexingTelemetryEvent,
   VectorStoreSearchResult,
-} from "@kilocode/kilo-indexing/engine"
-import type { IndexingStatus } from "@kilocode/kilo-indexing/status"
+} from "@oynx/indexing/engine"
+import type { IndexingStatus } from "@oynx/indexing/status"
 import { zeroID } from "@opencode-ai/core/kilocode/zero-id"
 import { withTimeout } from "@/util/timeout"
 import type { Event, Log, Message, Request, Result } from "./indexing-worker-protocol"

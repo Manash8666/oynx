@@ -8,7 +8,7 @@ import {
   resolveKiloAiGatewayBase,
   resolveKiloOpenRouterBaseUrl,
   supportsTools,
-} from "@kilocode/kilo-gateway"
+} from "@oynx/gateway"
 import { Context, Effect, Layer, Redacted, Schema } from "effect"
 import z from "zod"
 import type { CloudAuth } from "./auth"

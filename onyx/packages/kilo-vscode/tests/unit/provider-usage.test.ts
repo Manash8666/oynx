@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test"
 import type { ProviderUsage, ProviderUsageWindow } from "@kilocode/sdk/v2/client"
-import { formatWindow, windowLabel, windowProgress } from "@kilocode/kilo-gateway/provider-usage"
+import { formatWindow, windowLabel, windowProgress } from "@oynx/gateway/provider-usage"
 
 const { OynxProvider } = await import("../../src/OynxProvider")
 

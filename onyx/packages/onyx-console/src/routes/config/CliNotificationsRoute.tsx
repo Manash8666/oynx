@@ -1,5 +1,5 @@
-import { Button } from "@kilocode/kilo-web-ui/button"
-import { Card } from "@kilocode/kilo-web-ui/card"
+import { Button } from "@oynx/web-ui/button"
+import { Card } from "@oynx/web-ui/card"
 import { CustomSelect, type SelectOption } from "../../components/CustomSelect"
 import { ConfigPage, ConfigToggle as Toggle } from "./ConfigPage"
 import { type TitleIcon, useTuiNotificationSettings } from "./state/ui"

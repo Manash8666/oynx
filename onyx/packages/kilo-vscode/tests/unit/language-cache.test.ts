@@ -147,7 +147,7 @@ describe("language dictionary cache", () => {
       expect(module.getImportDeclarations().map((item) => item.getModuleSpecifierValue())).toEqual([
         `../../i18n/${locale}`,
         `@kilocode/kilo-ui/i18n/${locale}`,
-        ...(locale === "fa" ? [] : [`@kilocode/kilo-i18n/${locale}`]),
+        ...(locale === "fa" ? [] : [`@oynx/i18n/${locale}`]),
         "../../../agent-manager/i18n/en",
         `../../../agent-manager/i18n/${locale}`,
       ])
@@ -163,7 +163,7 @@ describe("language dictionary cache", () => {
           .getImportDeclarations()
           .filter((item) => item.getNamedImports().some((name) => name.getName() === "dict"))
           .map((item) => item.getModuleSpecifierValue()),
-      ).toEqual(["@kilocode/kilo-ui/i18n/en", "../i18n/en", "../../agent-manager/i18n/en", "@kilocode/kilo-i18n/en"])
+      ).toEqual(["@kilocode/kilo-ui/i18n/en", "../i18n/en", "../../agent-manager/i18n/en", "@oynx/i18n/en"])
       expect(state.requests).toHaveLength(0)
       expect(Object.keys(state.cache)).toEqual(["en"])
       expect(await state.load("en")).toBe(state.cache.en)
@@ -214,7 +214,7 @@ describe("language dictionary cache", () => {
       const [app, ui, kilo, am] = await Promise.all([
         import(path.resolve(path.dirname(file), `../i18n/${locale}.ts`)),
         import(`@kilocode/kilo-ui/i18n/${locale}`),
-        locale === "fa" ? { dict: {} } : import(`@kilocode/kilo-i18n/${locale}`),
+        locale === "fa" ? { dict: {} } : import(`@oynx/i18n/${locale}`),
         import(path.resolve(path.dirname(file), `../../agent-manager/i18n/${locale}.ts`)),
       ])
       const expected =

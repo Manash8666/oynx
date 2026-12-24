@@ -108,7 +108,7 @@ test("cloud sources are repo-qualified while bare strings still mean this repo",
   assert.equal(surfaceForSource("packages/cloud-agent-sdk/src/index.ts", map), "cloud-agent")
   // The committed bare-string entries keep resolving to this repository.
   assert.equal(surfaceForSource("packages/opencode/src/index.ts", map), "cli")
-  assert.equal(surfaceForSource("packages/kilo-gateway/src/index.ts", map), "gateway")
+  assert.equal(surfaceForSource("packages/oynx-gateway/src/index.ts", map), "gateway")
 
   assert.deepEqual(surfaceSourceRepos("cloud-web", map), ["Kilo-Org/cloud"])
   assert.deepEqual(surfaceSourceRepos("cloud-agent", map), ["Kilo-Org/cloud"])
@@ -267,7 +267,7 @@ test("product-surface reviewers come from ranked commits that have write access"
   const result = await computeSurfaceReviewers("gateway", { api, repo: "acme/kilo", now: NOW, map })
   assert.deepEqual(result.reviewers, ["bob", "carl"])
   assert.deepEqual(result.sourcePrefixes, surfaceSourcePrefixes("gateway", map))
-  assert.ok(seen.some((p) => p === "/repos/acme/kilo/commits?path=packages%2Fkilo-gateway%2F&per_page=100"))
+  assert.ok(seen.some((p) => p === "/repos/acme/kilo/commits?path=packages%2Foynx-gateway%2F&per_page=100"))
   assert.match(result.note, /packages\/kilo-gateway\//)
   assert.match(result.note, /half-life 180 days/)
   assert.match(result.note, /write/)

@@ -279,7 +279,7 @@ for (const scenario of scenarios) {
       const config: Config.Info = {
         provider: {
           kilo: {
-            npm: "@kilocode/kilo-gateway",
+            npm: "@oynx/gateway",
             env: ["KILO_API_KEY"],
             options: { ...scenario.options, headers: { "x-custom": "preserved" }, fetch },
             models: { "test-model": { name: "Test Model", limit: { context: 128000, output: 4096 } } },

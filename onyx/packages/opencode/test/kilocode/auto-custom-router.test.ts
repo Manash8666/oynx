@@ -12,7 +12,7 @@ import {
   type CustomRouterListEntry,
   type CustomRouterListResponse,
   type FetchLike,
-} from "@kilocode/kilo-gateway"
+} from "@oynx/gateway"
 import { KiloCustomRouter } from "@/kilocode/auto-routing/router"
 import { clientEntry, linkChoice } from "@/kilocode/auto-routing/entries"
 import { openaiMessages, openaiTools } from "@/kilocode/auto-routing/messages"

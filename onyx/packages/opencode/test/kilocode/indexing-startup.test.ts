@@ -3,8 +3,8 @@ import { $ } from "bun"
 import { Effect } from "effect"
 import fs from "node:fs/promises"
 import path from "node:path"
-import { CodeIndexManager } from "@kilocode/kilo-indexing/engine"
-import { normalizeIndexingStatus } from "@kilocode/kilo-indexing/status"
+import { CodeIndexManager } from "@oynx/indexing/engine"
+import { normalizeIndexingStatus } from "@oynx/indexing/status"
 import type { Config } from "../../src/config/config"
 import { GlobalBus } from "../../src/bus/global"
 import { WorkspaceV2 } from "@opencode-ai/core/workspace"
@@ -24,7 +24,7 @@ Log.init({ print: false })
 const fetch = global.fetch
 
 const cfg: Partial<Config.Info> = {
-  plugin: ["@kilocode/kilo-indexing"],
+  plugin: ["@oynx/indexing"],
   indexing: {
     enabled: true,
     provider: "ollama",
@@ -36,7 +36,7 @@ const cfg: Partial<Config.Info> = {
 }
 
 const unset: Partial<Config.Info> = {
-  plugin: ["@kilocode/kilo-indexing"],
+  plugin: ["@oynx/indexing"],
   indexing: {
     provider: "ollama",
     vectorStore: "qdrant",
@@ -46,7 +46,7 @@ const unset: Partial<Config.Info> = {
   },
 }
 const inactive: Partial<Config.Info> = {
-  plugin: ["@kilocode/kilo-indexing"],
+  plugin: ["@oynx/indexing"],
   indexing: {
     enabled: false,
     provider: "ollama",
@@ -54,14 +54,14 @@ const inactive: Partial<Config.Info> = {
   },
 }
 const kilo: Partial<Config.Info> = {
-  plugin: ["@kilocode/kilo-indexing"],
+  plugin: ["@oynx/indexing"],
   indexing: {
     enabled: true,
     vectorStore: "qdrant",
   },
 }
 const implicitOpenAi: Partial<Config.Info> = {
-  plugin: ["@kilocode/kilo-indexing"],
+  plugin: ["@oynx/indexing"],
   indexing: {
     enabled: true,
     vectorStore: "qdrant",
@@ -71,7 +71,7 @@ const implicitOpenAi: Partial<Config.Info> = {
   },
 }
 const staleKilo: Partial<Config.Info> = {
-  plugin: ["@kilocode/kilo-indexing"],
+  plugin: ["@oynx/indexing"],
   indexing: {
     enabled: true,
     provider: "kilo",

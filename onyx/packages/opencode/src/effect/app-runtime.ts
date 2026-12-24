@@ -46,7 +46,7 @@ import { Vcs } from "@/project/vcs"
 import { Workspace } from "@/control-plane/workspace"
 import { Worktree } from "@/worktree"
 import { Installation } from "@/installation"
-import { MemoryService } from "@kilocode/kilo-memory/effect/service" // onyx_change
+import { MemoryService } from "@oynx/memory/effect/service" // onyx_change
 import { ShareNext } from "@/share/share-next"
 import { SessionShare } from "@/share/session"
 import { Npm } from "@opencode-ai/core/npm"

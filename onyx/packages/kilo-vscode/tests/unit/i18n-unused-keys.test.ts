@@ -11,7 +11,7 @@
  *
  * Covered pools:
  *   app           webview sidebar dict (webview-ui/src/i18n)
- *   kilo-i18n     shared webview overrides (packages/kilo-i18n)
+ *   kilo-i18n     shared webview overrides (packages/oynx-i18n)
  *   agent-manager agent manager webview dict
  *   cli-backend   extension server/remote dict
  *   host          extension host dict (autocomplete)
@@ -42,7 +42,7 @@ import { Glob } from "bun"
 import path from "node:path"
 
 import { dict as appEn } from "../../webview-ui/src/i18n/en"
-import { dict as kiloEn } from "../../../kilo-i18n/src/en"
+import { dict as kiloEn } from "../../../oynx-i18n/src/en"
 import { dict as amEn } from "../../webview-ui/agent-manager/i18n/en"
 import { dict as cliEn } from "../../src/services/cli-backend/i18n/en"
 import { dict as hostEn } from "../../src/services/i18n/en"
@@ -57,7 +57,7 @@ const WEBVIEW_ROOTS = [
   VSCODE,
   path.join(REPO, "packages/kilo-ui"),
   path.join(REPO, "packages/opencode"),
-  path.join(REPO, "packages/kilo-gateway"),
+  path.join(REPO, "packages/oynx-gateway"),
 ]
 
 const pools = [
@@ -65,7 +65,7 @@ const pools = [
   // kilo-i18n also overrides upstream ui.* keys consumed by components in
   // packages/ui/src (and the TUI), so those count as usage too.
   {
-    name: "kilo-i18n",
+    name: "oynx-i18n",
     dict: kiloEn,
     roots: [...WEBVIEW_ROOTS, path.join(REPO, "packages/ui"), path.join(REPO, "packages/tui")],
     runtime: ["plan.followup.", "snapshot.slowRepo.", "settings.providers.note."],

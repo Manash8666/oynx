@@ -1,6 +1,6 @@
 import { createUniqueId, Show } from "solid-js"
-import { Button } from "@kilocode/kilo-web-ui/button"
-import { Icon } from "@kilocode/kilo-web-ui/icon"
+import { Button } from "@oynx/web-ui/button"
+import { Icon } from "@oynx/web-ui/icon"
 
 type Props = {
   open: boolean

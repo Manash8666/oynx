@@ -21,7 +21,7 @@ import { ZodOverride } from "../../effect-zod"
 import {
   IndexingConfig as KiloIndexingConfig,
   IndexingSchema as KiloIndexingSchema,
-} from "@kilocode/kilo-indexing/config"
+} from "@oynx/indexing/config"
 import z from "zod"
 // onyx_change end
 

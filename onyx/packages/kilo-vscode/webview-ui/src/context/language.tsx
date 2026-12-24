@@ -1,7 +1,7 @@
 /**
  * Language context
  * Provides i18n translations for kilo-ui components.
- * Merges UI translations from @opencode-ai/ui and Kilo overrides from @kilocode/kilo-i18n.
+ * Merges UI translations from @opencode-ai/ui and Kilo overrides from @oynx/i18n.
  *
  * Locale priority: user override → VS Code display language → browser language → "en"
  */
@@ -12,7 +12,7 @@ import type { UiI18nKey, UiI18nParams, UiI18nPluralKey } from "@kilocode/kilo-ui
 import { dict as uiEn } from "@kilocode/kilo-ui/i18n/en"
 import { dict as appEn } from "../i18n/en"
 import { dict as amEn } from "../../agent-manager/i18n/en"
-import { dict as kiloEn } from "@kilocode/kilo-i18n/en"
+import { dict as kiloEn } from "@oynx/i18n/en"
 import { useVSCode } from "./vscode"
 import { normalizeLocale as _normalizeLocale, resolveTemplate as _resolveTemplate } from "./language-utils"
 

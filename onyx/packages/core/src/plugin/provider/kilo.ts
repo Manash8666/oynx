@@ -1,4 +1,4 @@
-import { createKilo, KILO_OPENROUTER_BASE } from "@kilocode/kilo-gateway" // onyx_change
+import { createKilo, KILO_OPENROUTER_BASE } from "@oynx/gateway" // onyx_change
 import { Effect } from "effect"
 import { ProviderV2 } from "../../provider" // onyx_change
 import { define } from "../internal"
@@ -20,7 +20,7 @@ export const KiloPlugin = define({
 
             provider.api = {
               type: "aisdk",
-              package: "@kilocode/kilo-gateway",
+              package: "@oynx/gateway",
               url: KILO_OPENROUTER_BASE,
             }
             // onyx_change end

@@ -9,8 +9,8 @@ import type {
   MemoryRebuildResponse,
   MemoryStatusResponse,
 } from "@kilocode/sdk/v2"
-import type { MemoryOperation as SharedMemoryOperation } from "@kilocode/kilo-memory/commands"
-import type { MemorySchema } from "@kilocode/kilo-memory/schema"
+import type { MemoryOperation as SharedMemoryOperation } from "@oynx/memory/commands"
+import type { MemorySchema } from "@oynx/memory/schema"
 
 export type MemorySourceFile = MemorySchema.Source
 

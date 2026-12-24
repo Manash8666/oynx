@@ -1,7 +1,7 @@
 import * as path from "path"
 import { existsSync, readFileSync } from "fs"
 import * as vscode from "vscode"
-import { TRANSIENT as MEMORY_TRANSIENT } from "@kilocode/kilo-memory/schema"
+import { TRANSIENT as MEMORY_TRANSIENT } from "@oynx/memory/schema"
 import type {
   KiloClient,
   ProviderUsage,
@@ -179,7 +179,7 @@ import type { OynxProviderOptions } from "./kilo-provider/options"
 import { watchRestore } from "./kilo-provider/prompt-focus"
 import type { ProjectRef, SessionRef, WorktreeRef } from "./agent-manager/project/route"
 import { indexingConsentStore, registeredProjects } from "./indexing-consent"
-import { fetchKiloEmbeddingModelCatalog } from "@kilocode/kilo-gateway"
+import { fetchKiloEmbeddingModelCatalog } from "@oynx/gateway"
 import { fetchImageModels } from "./image-generation/models"
 import { fetchSpeechToTextModels } from "./speech-to-text/catalog"
 import { SPEECH_TO_TEXT_MODELS } from "./speech-to-text/models"

@@ -299,7 +299,7 @@ Source development can serve built Console assets from package output or build t
 
 ## Codebase indexing
 
-`packages/kilo-indexing/` owns indexing engine. CLI bridge injects indexing plugin by default unless default plugins are disabled, then starts indexing asynchronously per normalized directory during instance bootstrap.
+`packages/oynx-indexing/` owns indexing engine. CLI bridge injects indexing plugin by default unless default plugins are disabled, then starts indexing asynchronously per normalized directory during instance bootstrap.
 
 | Area | Behavior |
 |---|---|
@@ -327,7 +327,7 @@ Paths below are relative to [`Manash8666/oynx`](https://github.com/Manash8666/oy
 | Snapshots | `packages/opencode/src/snapshot/index.ts`{% linebreak /%}`packages/opencode/src/kilocode/snapshot/track.ts` |
 | SDK | `packages/sdk/js/`{% linebreak /%}`script/generate.ts` |
 | Console | `packages/kilo-console/`{% linebreak /%}`packages/opencode/src/kilocode/console/` |
-| Indexing | `packages/kilo-indexing/`{% linebreak /%}`packages/opencode/src/kilocode/indexing.ts` |
+| Indexing | `packages/oynx-indexing/`{% linebreak /%}`packages/opencode/src/kilocode/indexing.ts` |
 
 ## Related pages
 

@@ -88,7 +88,7 @@ Not every hosted flow launches Cloud Agent. Shared services also route model req
 
 ## Kilo Gateway
 
-Gateway consists of cloud API routes plus `packages/kilo-gateway/` client integration in `Manash8666/oynx`. It handles account-aware and anonymous-free model access. See [Cloud Security](/docs/contributing/architecture/cloud-security#model-request-gateway) for request branches and endpoint families.
+Gateway consists of cloud API routes plus `packages/oynx-gateway/` client integration in `Manash8666/oynx`. It handles account-aware and anonymous-free model access. See [Cloud Security](/docs/contributing/architecture/cloud-security#model-request-gateway) for request branches and endpoint families.
 
 | Responsibility | Description |
 |---|---|

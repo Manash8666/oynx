@@ -133,22 +133,22 @@ describe("indexing feature detection", () => {
   })
 
   it("enables indexing settings when the indexing plugin is present", () => {
-    expect(configFeatures({ plugin: ["kilo-indexing"] }).indexing).toBe(true)
+    expect(configFeatures({ plugin: ["oynx-indexing"] }).indexing).toBe(true)
   })
 
   it("detects supported indexing plugin specifiers", () => {
-    expect(configFeatures({ plugin: ["kilo-indexing"] }).indexing).toBe(true)
+    expect(configFeatures({ plugin: ["oynx-indexing"] }).indexing).toBe(true)
     expect(configFeatures({ plugin: ["kilo-indexing@1.2.3"] }).indexing).toBe(true)
-    expect(configFeatures({ plugin: ["@kilocode/kilo-indexing"] }).indexing).toBe(true)
-    expect(configFeatures({ plugin: ["@kilocode/kilo-indexing@1.2.3"] }).indexing).toBe(true)
+    expect(configFeatures({ plugin: ["@oynx/indexing"] }).indexing).toBe(true)
+    expect(configFeatures({ plugin: ["@oynx/indexing@1.2.3"] }).indexing).toBe(true)
     expect(configFeatures({ plugin: ["file:///tmp/.opencode/plugin/kilo-indexing.js"] }).indexing).toBe(true)
-    expect(configFeatures({ plugin: ["file:///tmp/node_modules/@kilocode/kilo-indexing/index.js"] }).indexing).toBe(
+    expect(configFeatures({ plugin: ["file:///tmp/node_modules/@oynx/indexing/index.js"] }).indexing).toBe(
       true,
     )
   })
 
   it("ignores unrelated plugin lists", () => {
-    expect(configFeatures({ plugin: ["@kilocode/kilo-gateway"] }).indexing).toBe(false)
+    expect(configFeatures({ plugin: ["@oynx/gateway"] }).indexing).toBe(false)
     expect(configFeatures({ plugin: ["file:///tmp/.opencode/plugin/index.js"] }).indexing).toBe(false)
     expect(configFeatures({}).indexing).toBe(false)
   })

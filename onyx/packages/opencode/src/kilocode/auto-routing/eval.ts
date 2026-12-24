@@ -21,7 +21,7 @@ import {
   type ClientEvalPlanItem,
   type CustomRouterEntryRef,
   type CustomRouterSummary,
-} from "@kilocode/kilo-gateway"
+} from "@oynx/gateway"
 import { parseKiloRunEvents } from "./eval-events"
 import { KiloCustomRouter } from "./router"
 import {

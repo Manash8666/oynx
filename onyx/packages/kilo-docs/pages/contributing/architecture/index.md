@@ -169,7 +169,7 @@ Hosted service families live in [`Kilo-Org/cloud`](https://github.com/Kilo-Org/c
 |---|---|---|
 | Onyx Cloud | `apps/web/`{% linebreak /%}`services/` | Hosted platform repository for identity, billing, routing, product configuration, automation, and scoped execution services |
 | Web control plane | `apps/web/` | Hosted application layer for authorization, configuration, and API orchestration |
-| Kilo Gateway | `apps/ai-gateway/`{% linebreak /%}`packages/web-shared/src/lib/ai-gateway/`{% linebreak /%}Local integration: `Manash8666/oynx/packages/kilo-gateway/` | First-party model-routing boundary and local client integration |
+| Kilo Gateway | `apps/ai-gateway/`{% linebreak /%}`packages/web-shared/src/lib/ai-gateway/`{% linebreak /%}Local integration: `Manash8666/oynx/packages/oynx-gateway/` | First-party model-routing boundary and local client integration |
 | Cloud Agent | `services/cloud-agent-next/` | Hosted coding-session capability with policy-selected sandbox allocation |
 | Automation Services | `services/code-review-infra/`{% linebreak /%}`services/auto-triage-infra/`{% linebreak /%}`services/auto-fix-infra/`{% linebreak /%}`services/security-auto-analysis/`{% linebreak /%}`services/security-sync/`{% linebreak /%}`services/webhook-agent-ingest/` | Trigger-driven review, triage, fix, security, and configured webhook flows |
 | Adjacent hosted boundaries | `services/gastown/`{% linebreak /%}`services/wasteland/`{% linebreak /%}Supporting services | Gas Town, Wasteland, chat, notifications, and supporting services |
@@ -180,9 +180,9 @@ These supporting packages also live in [`Manash8666/oynx`](https://github.com/Ma
 
 | Package in `Manash8666/oynx` | Role |
 |---|---|
-| `packages/kilo-indexing/` | Per-directory asynchronous codebase indexing engine behind Onyx CLI bridge |
+| `packages/oynx-indexing/` | Per-directory asynchronous codebase indexing engine behind Onyx CLI bridge |
 | `packages/sdk/js/` | Generated JavaScript client and handwritten wrapper for local server APIs |
-| `packages/kilo-gateway/` | Local Kilo Gateway client integration used by Onyx CLI runtime |
+| `packages/oynx-gateway/` | Local Kilo Gateway client integration used by Onyx CLI runtime |
 | `packages/kilo-console/` | Deprecated browser UI served by local daemon at `/console` |
 
 ## Architecture pages
