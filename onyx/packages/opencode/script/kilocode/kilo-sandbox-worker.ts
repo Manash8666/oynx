@@ -3,11 +3,11 @@ import os from "node:os"
 import path from "node:path"
 
 export namespace KiloSandboxWorker {
-  export const filename = "kilo-sandbox-mutation-worker.js"
+  export const filename = "oynx-sandbox-mutation-worker.js"
 
   export async function bundle() {
     const result = await Bun.build({
-      entrypoints: ["../oynx-sandbox/src/kilo-sandbox-mutation-worker.ts"],
+      entrypoints: ["../oynx-sandbox/src/oynx-sandbox-mutation-worker.ts"],
       target: "bun",
       format: "esm",
       minify: true,

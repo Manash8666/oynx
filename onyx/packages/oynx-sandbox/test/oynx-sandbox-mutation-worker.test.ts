@@ -8,7 +8,7 @@ import { isResponse, type Request } from "../src/mutation-protocol"
 const roots: string[] = []
 
 async function worker(request: Request) {
-  const entry = fileURLToPath(new URL("../src/kilo-sandbox-mutation-worker.ts", import.meta.url))
+  const entry = fileURLToPath(new URL("../src/oynx-sandbox-mutation-worker.ts", import.meta.url))
   const proc = Bun.spawn([process.execPath, entry], {
     stdin: "pipe",
     stdout: "pipe",

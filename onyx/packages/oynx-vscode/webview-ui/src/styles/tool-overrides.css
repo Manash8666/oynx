@@ -147,7 +147,7 @@
   padding: 8px 12px;
 }
 
-html[data-theme="kilo-vscode"]
+html[data-theme="oynx-vscode"]
   [data-component="tool-part-wrapper"][data-part-type="tool"]
   [data-component="background-process-details"]
   [data-component="tool-output"][data-variant="preview"] {
@@ -194,7 +194,7 @@ html[data-theme="kilo-vscode"]
    Generic / MCP Tool
    ============================================ */
 
-html[data-theme="kilo-vscode"]
+html[data-theme="oynx-vscode"]
   [data-component="tool-part-wrapper"][data-part-type="tool"]
   [data-slot="collapsible-content"]:has(> [data-slot="mcp-section-label"]) {
   overflow: hidden;

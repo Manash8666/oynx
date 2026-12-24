@@ -27,7 +27,7 @@ class KiloRepoCliTest {
 
         assertTrue(cli.isFile)
         assertEquals("#!/bin/old\n", cli.readText())
-        assertTrue(File(cli.parentFile, "kilo-sandbox-mutation-worker.js").isFile)
+        assertTrue(File(cli.parentFile, "oynx-sandbox-mutation-worker.js").isFile)
         assertTrue(File(dir, ".complete").isFile)
 
         val cached = KiloRepoCli.extract(false, dir) { ByteArrayInputStream(next) }
@@ -93,7 +93,7 @@ class KiloRepoCliTest {
             zip.putNextEntry(ZipEntry(entry))
             zip.write(script.toByteArray())
             zip.closeEntry()
-            zip.putNextEntry(ZipEntry("bin/kilo-sandbox-mutation-worker.js"))
+            zip.putNextEntry(ZipEntry("bin/oynx-sandbox-mutation-worker.js"))
             zip.write("worker".toByteArray())
             zip.closeEntry()
         }

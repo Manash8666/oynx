@@ -273,7 +273,7 @@ async function ensureBuiltBinary(): Promise<string> {
 
 async function bundleKiloSandboxWorker() {
   const result = await Bun.build({
-    entrypoints: [join(sandboxDir, "src", "kilo-sandbox-mutation-worker.ts")],
+    entrypoints: [join(sandboxDir, "src", "oynx-sandbox-mutation-worker.ts")],
     target: "bun",
     format: "esm",
     minify: true,

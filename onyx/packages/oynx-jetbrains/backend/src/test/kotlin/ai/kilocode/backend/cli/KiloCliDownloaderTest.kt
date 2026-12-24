@@ -45,7 +45,7 @@ class KiloCliDownloaderTest {
             assertTrue(cli.isFile)
             assertEquals(File(File(dir, "1.2.3"), KiloCliPlatform.current()).absolutePath, cli.parentFile.parentFile.absolutePath)
             assertEquals("#!/bin/sh\n", cli.readText())
-            assertTrue(File(cli.parentFile, "kilo-sandbox-mutation-worker.js").isFile)
+            assertTrue(File(cli.parentFile, "oynx-sandbox-mutation-worker.js").isFile)
             assertEquals("/release/v1.2.3/kilo-${KiloCliPlatform.current()}.${KiloCliPlatform.archive()}", server.takeRequest().path)
             assertEquals(CliDownload(0, "1.2.3", KiloCliPlatform.current()), seen.first())
             assertTrue(seen.any { it.percent == 100 && it.version == "1.2.3" && it.platform == KiloCliPlatform.current() })
@@ -379,7 +379,7 @@ class KiloCliDownloaderTest {
     private fun archive(script: String = "#!/bin/sh\n"): ByteArray {
         val files = mapOf(
             "bin/${KiloCliPlatform.exe()}" to script.toByteArray(),
-            "bin/kilo-sandbox-mutation-worker.js" to "worker\n".toByteArray(),
+            "bin/oynx-sandbox-mutation-worker.js" to "worker\n".toByteArray(),
         )
         if (KiloCliPlatform.archive() == "zip") return zip(files)
         return tar(files)

@@ -152,8 +152,8 @@ function copyResources(source) {
     fs.cpSync(licenses, target, { recursive: true })
   }
 
-  const worker = path.join(path.dirname(source), "kilo-sandbox-mutation-worker.js")
-  if (fs.existsSync(worker)) fs.copyFileSync(worker, path.join(__dirname, "bin", "kilo-sandbox-mutation-worker.js"))
+  const worker = path.join(path.dirname(source), "oynx-sandbox-mutation-worker.js")
+  if (fs.existsSync(worker)) fs.copyFileSync(worker, path.join(__dirname, "bin", "oynx-sandbox-mutation-worker.js"))
 }
 
 function copyBinary(source) {

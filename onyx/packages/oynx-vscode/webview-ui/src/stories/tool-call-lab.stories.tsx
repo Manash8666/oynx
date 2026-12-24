@@ -162,7 +162,7 @@ const gapPatch = [
   "--- packages/oynx-ui/src/components/message-part.css",
   "+++ packages/oynx-ui/src/components/message-part.css",
   "@@ -560,5 +560,5 @@",
-  ' html[data-theme="kilo-vscode"] [data-component="reasoning-part"] {',
+  ' html[data-theme="oynx-vscode"] [data-component="reasoning-part"] {',
   '   [data-component="collapsible"].tool-collapsible {',
   "-    gap: 4px;",
   "+    gap: 8px;",

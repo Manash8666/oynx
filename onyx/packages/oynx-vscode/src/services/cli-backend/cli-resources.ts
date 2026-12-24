@@ -5,11 +5,11 @@ import * as path from "path"
 
 const dir = "tree-sitter"
 const runtime = "tree-sitter.wasm"
-const kiloSandboxWorker = "kilo-sandbox-mutation-worker.js"
+const kiloSandboxWorker = "oynx-sandbox-mutation-worker.js"
 const bwrap = "bwrap"
 const bwrapLicense = path.join("licenses", "bubblewrap")
 const bwrapLicenseFiles = ["NOTICE", "COPYING", "MUSL-COPYRIGHT", "build.ts"]
-const sandboxNetworkFiles = ["kilo-sandbox-network-relay.js", "kilo-sandbox-seccomp"]
+const sandboxNetworkFiles = ["oynx-sandbox-network-relay.js", "oynx-sandbox-seccomp"]
 const sandboxRuntimeLicense = path.join("licenses", "sandbox-runtime")
 
 function paths(file: string) {
@@ -70,7 +70,7 @@ export async function copySandboxResources(source: string, target: string): Prom
     if (!fs.existsSync(input)) continue
     const output = path.join(to, file)
     await fs.promises.copyFile(input, output)
-    if (file === "kilo-sandbox-seccomp") await fs.promises.chmod(output, 0o755)
+    if (file === "oynx-sandbox-seccomp") await fs.promises.chmod(output, 0o755)
   }
   const runtimeLicense = path.join(from, sandboxRuntimeLicense)
   if (fs.existsSync(runtimeLicense)) {

@@ -116,7 +116,7 @@ describe("cli tree-sitter resources", () => {
 
     expect(treeSitterDirForBinary(bin)).toBe(`${root}/bin/tree-sitter`)
     expect(treeSitterDirForExtension(root)).toBe(`${root}/bin/tree-sitter`)
-    expect(kiloSandboxWorkerForBinary(bin)).toBe(`${root}/bin/kilo-sandbox-mutation-worker.js`)
+    expect(kiloSandboxWorkerForBinary(bin)).toBe(`${root}/bin/oynx-sandbox-mutation-worker.js`)
     expect(resolveTreeSitterEnv(root)).toEqual({ KILO_TREE_SITTER_WASM_DIR: `${root}/bin/tree-sitter` })
   })
 
@@ -126,7 +126,7 @@ describe("cli tree-sitter resources", () => {
 
     expect(treeSitterDirForBinary(bin)).toBe(String.raw`${root}\bin\tree-sitter`)
     expect(treeSitterDirForExtension(root)).toBe(String.raw`${root}\bin\tree-sitter`)
-    expect(kiloSandboxWorkerForBinary(bin)).toBe(String.raw`${root}\bin\kilo-sandbox-mutation-worker.js`)
+    expect(kiloSandboxWorkerForBinary(bin)).toBe(String.raw`${root}\bin\oynx-sandbox-mutation-worker.js`)
     expect(resolveTreeSitterEnv(root)).toEqual({
       KILO_TREE_SITTER_WASM_DIR: String.raw`${root}\bin\tree-sitter`,
     })
@@ -182,8 +182,8 @@ describe("cli tree-sitter resources", () => {
       const helper = path.join(path.dirname(source), "bwrap")
       const license = path.join(path.dirname(source), "licenses", "bubblewrap", "COPYING")
       const notice = path.join(path.dirname(license), "NOTICE")
-      const relay = path.join(path.dirname(source), "kilo-sandbox-network-relay.js")
-      const seccomp = path.join(path.dirname(source), "kilo-sandbox-seccomp")
+      const relay = path.join(path.dirname(source), "oynx-sandbox-network-relay.js")
+      const seccomp = path.join(path.dirname(source), "oynx-sandbox-seccomp")
       const runtimeLicense = path.join(path.dirname(source), "licenses", "sandbox-runtime", "LICENSE")
 
       await fs.mkdir(path.dirname(license), { recursive: true })
@@ -209,8 +209,8 @@ describe("cli tree-sitter resources", () => {
       expect(await fs.readFile(path.join(path.dirname(target), "licenses", "bubblewrap", "NOTICE"), "utf8")).toBe(
         "SPDX-License-Identifier: LGPL-2.0-or-later",
       )
-      expect(await fs.readFile(path.join(path.dirname(target), "kilo-sandbox-network-relay.js"), "utf8")).toBe("relay")
-      const copiedSeccomp = path.join(path.dirname(target), "kilo-sandbox-seccomp")
+      expect(await fs.readFile(path.join(path.dirname(target), "oynx-sandbox-network-relay.js"), "utf8")).toBe("relay")
+      const copiedSeccomp = path.join(path.dirname(target), "oynx-sandbox-seccomp")
       expect(await fs.readFile(copiedSeccomp, "utf8")).toBe("seccomp")
       expect((await fs.stat(copiedSeccomp)).mode & 0o111).not.toBe(0)
       expect(await fs.readFile(path.join(path.dirname(target), "licenses", "sandbox-runtime", "LICENSE"), "utf8")).toBe(
@@ -226,8 +226,8 @@ describe("cli tree-sitter resources", () => {
     try {
       const source = path.join(root, "dist", "bin", "kilo")
       const target = path.join(root, "extension", "bin", "kilo")
-      const relay = path.join(path.dirname(source), "kilo-sandbox-network-relay.js")
-      const seccomp = path.join(path.dirname(source), "kilo-sandbox-seccomp")
+      const relay = path.join(path.dirname(source), "oynx-sandbox-network-relay.js")
+      const seccomp = path.join(path.dirname(source), "oynx-sandbox-seccomp")
       const license = path.join(path.dirname(source), "licenses", "sandbox-runtime", "LICENSE")
 
       await fs.mkdir(path.dirname(license), { recursive: true })
@@ -240,8 +240,8 @@ describe("cli tree-sitter resources", () => {
 
       await copySandboxResources(source, target)
 
-      expect(await fs.readFile(path.join(path.dirname(target), "kilo-sandbox-network-relay.js"), "utf8")).toBe("relay")
-      expect(await fs.readFile(path.join(path.dirname(target), "kilo-sandbox-seccomp"), "utf8")).toBe("seccomp")
+      expect(await fs.readFile(path.join(path.dirname(target), "oynx-sandbox-network-relay.js"), "utf8")).toBe("relay")
+      expect(await fs.readFile(path.join(path.dirname(target), "oynx-sandbox-seccomp"), "utf8")).toBe("seccomp")
       expect(await fs.readFile(path.join(path.dirname(target), "licenses", "sandbox-runtime", "LICENSE"), "utf8")).toBe(
         "Apache-2.0",
       )

@@ -5,12 +5,12 @@ import path from "node:path"
 const require = createRequire(path.resolve(import.meta.dirname, "../../../oynx-sandbox/package.json"))
 
 export namespace KiloSandboxNetwork {
-  export const relay = "kilo-sandbox-network-relay.js"
-  export const seccomp = "kilo-sandbox-seccomp"
+  export const relay = "oynx-sandbox-network-relay.js"
+  export const seccomp = "oynx-sandbox-seccomp"
 
   export async function bundle() {
     const result = await Bun.build({
-      entrypoints: ["../oynx-sandbox/src/kilo-sandbox-network-relay.ts"],
+      entrypoints: ["../oynx-sandbox/src/oynx-sandbox-network-relay.ts"],
       target: "bun",
       format: "esm",
       minify: true,
