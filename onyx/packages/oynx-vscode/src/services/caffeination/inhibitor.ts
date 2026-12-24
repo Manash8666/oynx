@@ -1,2 +1,2 @@
-export { createCaffeinationDriver } from "@opencode-ai/core/kilocode/caffeination"
-export type { CaffeinationDriver } from "@opencode-ai/core/kilocode/caffeination"
+export { createCaffeinationDriver } from "@opencode-ai/core/oynx/caffeination"
+export type { CaffeinationDriver } from "@opencode-ai/core/oynx/caffeination"

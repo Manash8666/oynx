@@ -12,7 +12,7 @@ import path from "path"
 import { tmpdir } from "../fixture/tmpdir"
 import { SessionHistory } from "@opencode-ai/core/session/history"
 import { SessionV2 } from "@opencode-ai/core/session"
-import { ensure } from "@opencode-ai/core/kilocode/database-compat"
+import { ensure } from "@opencode-ai/core/oynx/database-compat"
 import { Database } from "@opencode-ai/core/database/database"
 
 const make = EffectDrizzleSqlite.makeWithDefaults()

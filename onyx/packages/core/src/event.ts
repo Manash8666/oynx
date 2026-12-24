@@ -6,8 +6,8 @@ import type { Data, Definition, Payload } from "@opencode-ai/schema/event"
 import { and, asc, eq, gt, inArray } from "drizzle-orm"
 import { Database } from "./database/database"
 import { EventSequenceTable, EventTable } from "./event/sql"
-import * as EventStorage from "./kilocode/event-storage" // onyx_change - released tool content shapes
-import * as EventBatch from "./kilocode/event-batch" // onyx_change
+import * as EventStorage from "./oynx/event-storage" // onyx_change - released tool content shapes
+import * as EventBatch from "./oynx/event-batch" // onyx_change
 import { Location } from "./location"
 import { makeGlobalNode } from "./effect/app-node"
 import { isDeepStrictEqual } from "node:util"

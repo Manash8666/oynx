@@ -8,7 +8,7 @@ import { FileSystem } from "../filesystem"
 import { FSUtil } from "../fs-util"
 // onyx_change start
 import { Global } from "../global"
-import * as SearchTarget from "../kilocode/search-target"
+import * as SearchTarget from "../oynx/search-target"
 // onyx_change end
 import { Location } from "../location"
 import { Reference } from "../reference" // onyx_change

@@ -5,7 +5,7 @@ import { MessageDecodeError } from "./error"
 import { SessionMessage } from "./message"
 import { SessionSchema } from "./schema"
 import { SessionContextEpochTable, SessionMessageTable } from "./sql"
-import { normalize } from "../kilocode/session-message" // onyx_change
+import { normalize } from "../oynx/session-message" // onyx_change
 
 type DatabaseService = Database.Interface["db"]
 

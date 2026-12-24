@@ -7,8 +7,8 @@ import { Global } from "../global"
 import { Flag } from "../flag/flag"
 import { isAbsolute, join } from "path"
 import { existsSync } from "fs" // onyx_change
-import { DbPreflight } from "../kilocode/db-preflight" // onyx_change
-import { ensure as compat } from "../kilocode/database-compat" // onyx_change
+import { DbPreflight } from "../oynx/db-preflight" // onyx_change
+import { ensure as compat } from "../oynx/database-compat" // onyx_change
 import { DatabaseMigration } from "./migration"
 import { InstallationChannel } from "../installation/version"
 import { makeGlobalNode } from "../effect/app-node"

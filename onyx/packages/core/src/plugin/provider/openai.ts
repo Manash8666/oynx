@@ -6,7 +6,7 @@ import type { Scope } from "effect"
 import { Credential } from "../../credential"
 import { InstallationVersion } from "../../installation/version"
 import { Integration } from "../../integration"
-import { KiloOauthCallbackPage } from "../../kilocode/oauth/page" // onyx_change
+import { KiloOauthCallbackPage } from "../../oynx/oauth/page" // onyx_change
 import { ModelV2 } from "../../model"
 import { ProviderV2 } from "../../provider"
 import type { PluginInternal } from "../internal"

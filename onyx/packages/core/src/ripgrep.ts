@@ -4,10 +4,10 @@ import { Context, Duration, Effect, Fiber, Layer, Schema, Stream } from "effect"
 import { ChildProcess } from "effect/unstable/process"
 import { makeGlobalNode } from "./effect/app-node"
 import { Entry, Match } from "@opencode-ai/schema/filesystem"
-import * as KiloGlob from "./kilocode/ripgrep-glob" // onyx_change
-import * as KiloGrep from "./kilocode/ripgrep-grep" // onyx_change
-import * as SpawnExit from "./kilocode/spawn-exit" // onyx_change
-import * as SpawnValidation from "./kilocode/spawn-validation" // onyx_change
+import * as KiloGlob from "./oynx/ripgrep-glob" // onyx_change
+import * as KiloGrep from "./oynx/ripgrep-grep" // onyx_change
+import * as SpawnExit from "./oynx/spawn-exit" // onyx_change
+import * as SpawnValidation from "./oynx/spawn-validation" // onyx_change
 import { AppProcess, collectStream, waitForAbort } from "./process"
 import { NonNegativeInt, PositiveInt, RelativePath } from "./schema"
 import { RipgrepBinary } from "./ripgrep/binary"

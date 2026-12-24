@@ -5,7 +5,7 @@ export * from "drizzle-orm"
 import { RuntimeFlags } from "@/effect/runtime-flags"
 import { LocalContext } from "@/util/local-context"
 import { Global } from "@opencode-ai/core/global"
-import { DbPreflight } from "@opencode-ai/core/kilocode/db-preflight" // onyx_change
+import { DbPreflight } from "@opencode-ai/core/oynx/db-preflight" // onyx_change
 import * as Log from "@opencode-ai/core/util/log"
 import { NamedError } from "@opencode-ai/core/util/error"
 import path from "path"

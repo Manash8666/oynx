@@ -4,7 +4,7 @@ import type {
   VectorStoreSearchResult,
 } from "@oynx/indexing/engine"
 import type { IndexingStatus } from "@oynx/indexing/status"
-import { zeroID } from "@opencode-ai/core/kilocode/zero-id"
+import { zeroID } from "@opencode-ai/core/oynx/zero-id"
 import { withTimeout } from "@/util/timeout"
 import type { Event, Log, Message, Request, Result } from "./indexing-worker-protocol"
 import type { IndexingWarning } from "./indexing-warning"

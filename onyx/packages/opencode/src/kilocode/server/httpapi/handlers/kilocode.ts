@@ -36,7 +36,7 @@ import {
   MarketplaceRemovePayload,
   type MarketplaceRemoveResult,
 } from "@/kilocode/marketplace/schema"
-import { ProviderUsage } from "@opencode-ai/core/kilocode/provider-usage"
+import { ProviderUsage } from "@opencode-ai/core/oynx/provider-usage"
 import { Location } from "@opencode-ai/core/location"
 import { LocationServiceMap } from "@opencode-ai/core/location-services"
 import { AbsolutePath } from "@opencode-ai/core/schema"

@@ -10,9 +10,9 @@ import { PtyID } from "./pty/schema"
 import { SessionSchema } from "./session/schema" // onyx_change
 import { Shell } from "./shell"
 import { lazy } from "./util/lazy"
-import { KiloPtySelfCommand } from "./kilocode/pty-self-command" // onyx_change
-import * as KiloPtyRegistry from "./kilocode/pty/registry" // onyx_change
-import type { Active, Subscriber } from "./kilocode/pty/registry" // onyx_change
+import { KiloPtySelfCommand } from "./oynx/pty-self-command" // onyx_change
+import * as KiloPtyRegistry from "./oynx/pty/registry" // onyx_change
+import type { Active, Subscriber } from "./oynx/pty/registry" // onyx_change
 
 const BUFFER_LIMIT = 1024 * 1024 * 2
 // Exited sessions stay observable (status, exit code, retained output) until removed explicitly.

@@ -4,8 +4,8 @@ import { xdgData, xdgCache, xdgConfig, xdgState } from "xdg-basedir"
 import os from "os"
 import { Context, Effect, Layer } from "effect"
 import { Flock } from "./util/flock"
-import { markNoIndex } from "./kilocode/spotlight" // onyx_change
-import { ensureRealDir, resolveState } from "./kilocode/global" // onyx_change
+import { markNoIndex } from "./oynx/spotlight" // onyx_change
+import { ensureRealDir, resolveState } from "./oynx/global" // onyx_change
 import { Flag } from "./flag/flag"
 import { makeGlobalNode } from "./effect/app-node"
 

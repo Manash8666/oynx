@@ -8,7 +8,7 @@ import { Flock } from "./util/flock"
 import { Hash } from "./util/hash"
 import { FSUtil } from "./fs-util"
 import { InstallationChannel, InstallationVersion } from "./installation/version"
-import * as ModelsRefresh from "./kilocode/models-refresh" // onyx_change
+import * as ModelsRefresh from "./oynx/models-refresh" // onyx_change
 import { EventV2 } from "./event"
 import { makeGlobalNode } from "./effect/app-node"
 import { httpClient } from "./effect/app-node-platform"

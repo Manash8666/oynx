@@ -2,10 +2,10 @@ import type * as Arr from "effect/Array"
 import { NodeFileSystem, NodeSink, NodeStream } from "@effect/platform-node"
 import * as NodePath from "@effect/platform-node/NodePath"
 import { prepareCommand as prepareSandbox } from "@oynx/sandbox" // onyx_change
-import { tap as tapStdio, tapped } from "./kilocode/stdio-tap" // onyx_change - Bun drops buffered stdio on close
-import * as SpawnExit from "./kilocode/spawn-exit" // onyx_change
-import * as SpawnValidation from "./kilocode/spawn-validation" // onyx_change
-import { settle } from "./kilocode/exit-code" // onyx_change - settle signal termination as 128 + signum
+import { tap as tapStdio, tapped } from "./oynx/stdio-tap" // onyx_change - Bun drops buffered stdio on close
+import * as SpawnExit from "./oynx/spawn-exit" // onyx_change
+import * as SpawnValidation from "./oynx/spawn-validation" // onyx_change
+import { settle } from "./oynx/exit-code" // onyx_change - settle signal termination as 128 + signum
 import * as Deferred from "effect/Deferred"
 import * as Effect from "effect/Effect"
 import * as Exit from "effect/Exit"

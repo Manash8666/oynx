@@ -20,7 +20,7 @@ import { SessionProjector } from "@opencode-ai/core/session/projector"
 import { SessionExecution } from "@opencode-ai/core/session/execution"
 import { SessionInput } from "@opencode-ai/core/session/input"
 import { SessionInputTable, SessionMessageTable, SessionTable } from "@opencode-ai/core/session/sql"
-import * as StoredMessage from "@opencode-ai/core/kilocode/session-message" // onyx_change
+import * as StoredMessage from "@opencode-ai/core/oynx/session-message" // onyx_change
 import { testEffect } from "./lib/effect"
 import { Snapshot } from "@opencode-ai/core/snapshot"
 

@@ -14,8 +14,8 @@ import { FSUtil } from "./fs-util"
 import { Global } from "./global"
 import { DataMigrationTable } from "./data-migration.sql"
 import path from "path"
-import { parse as parseKiloAccounts } from "./kilocode/credential-migration"
-import { isBusy } from "./kilocode/sqlite-error"
+import { parse as parseKiloAccounts } from "./oynx/credential-migration"
+import { isBusy } from "./oynx/sqlite-error"
 import { NonNegativeInt } from "./schema"
 // onyx_change end
 

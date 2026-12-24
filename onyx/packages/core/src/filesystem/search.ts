@@ -12,8 +12,8 @@ import { Ripgrep } from "../ripgrep"
 import { RelativePath } from "../schema"
 import { Flag } from "../flag/flag"
 // onyx_change start
-import * as SearchTarget from "../kilocode/search-target"
-import { allowed, message } from "../kilocode/fff"
+import * as SearchTarget from "../oynx/search-target"
+import { allowed, message } from "../oynx/fff"
 // onyx_change end
 
 export interface Interface {

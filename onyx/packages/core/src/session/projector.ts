@@ -10,13 +10,13 @@ import { SessionV1 } from "../v1/session"
 import { WorkspaceTable } from "../control-plane/workspace.sql"
 import { SessionMessage } from "./message"
 import { SessionMessageUpdater } from "./message-updater"
-import * as StoredMessage from "../kilocode/session-message" // onyx_change
+import * as StoredMessage from "../oynx/session-message" // onyx_change
 import { SessionInput } from "./input"
 import { WorkspaceV2 } from "../workspace"
 import { SessionContextEpoch } from "./context-epoch" // onyx_change - released clients retain this compatibility table
 import { MessageTable, PartTable, SessionInputTable, SessionMessageTable, SessionTable } from "./sql"
 import type { DeepMutable } from "../schema"
-import * as PromptCompat from "../kilocode/session/prompt-promoted" // onyx_change - released replay key
+import * as PromptCompat from "../oynx/session/prompt-promoted" // onyx_change - released replay key
 
 type DatabaseService = Database.Interface["db"]
 

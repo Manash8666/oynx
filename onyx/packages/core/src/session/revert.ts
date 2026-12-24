@@ -8,7 +8,7 @@ import { RelativePath } from "../schema"
 import { Snapshot } from "../snapshot"
 import { SessionEvent } from "./event"
 import { SessionMessage } from "./message"
-import * as StoredMessage from "../kilocode/session-message" // onyx_change
+import * as StoredMessage from "../oynx/session-message" // onyx_change
 import { SessionSchema } from "./schema"
 import { SessionMessageTable } from "./sql"
 

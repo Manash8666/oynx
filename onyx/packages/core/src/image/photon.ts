@@ -5,7 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { FileSystem } from "../filesystem"
 import { DecodeError, PixelLimitError, ResizerUnavailableError, SizeError } from "../image" // onyx_change
-import { allowed, dimensions, MAX_DIMENSION, MAX_PIXELS } from "../kilocode/image-size" // onyx_change
+import { allowed, dimensions, MAX_DIMENSION, MAX_PIXELS } from "../oynx/image-size" // onyx_change
 
 const JPEG_QUALITIES = [80, 85, 70, 55, 40]
 

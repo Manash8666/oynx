@@ -1,5 +1,5 @@
 import { spawn as create } from "bun-pty"
-import { latch } from "../kilocode/pty/latch" // onyx_change
+import { latch } from "../oynx/pty/latch" // onyx_change
 import type { Opts, Proc } from "./pty"
 
 export type { Disp, Exit, Opts, Proc } from "./pty"

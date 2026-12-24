@@ -13,8 +13,8 @@ import { WorkspaceV2 } from "../workspace"
 import { Timestamps } from "../database/schema.sql"
 import type { SystemContext } from "../system-context/index"
 import type { Revert } from "@opencode-ai/schema/revert"
-import { RecallPartIndex } from "../kilocode/session/recall-part-index" // onyx_change
-import { RecallMessageIndex } from "../kilocode/session/recall-message-index" // onyx_change
+import { RecallPartIndex } from "../oynx/session/recall-part-index" // onyx_change
+import { RecallMessageIndex } from "../oynx/session/recall-message-index" // onyx_change
 import { sql } from "drizzle-orm" // onyx_change
 
 type SessionMessageData = Omit<(typeof SessionMessage.Message)["Encoded"], "type" | "id">

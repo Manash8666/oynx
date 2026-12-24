@@ -16,7 +16,7 @@ import { Location } from "../location"
 import { lazy } from "../util/lazy"
 import { Ignore } from "./ignore"
 import { Protected } from "./protected"
-import { allowed } from "../kilocode/fff" // onyx_change
+import { allowed } from "../oynx/fff" // onyx_change
 
 declare const KILO_LIBC: string | undefined
 

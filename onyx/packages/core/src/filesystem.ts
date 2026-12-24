@@ -8,7 +8,7 @@ import { Location } from "./location"
 import { PositiveInt, RelativePath } from "./schema"
 import { FileSystemSearch } from "./filesystem/search"
 import { Entry, FileSystem, FindInput, Match } from "@opencode-ai/schema/filesystem"
-import * as SearchTarget from "./kilocode/search-target" // onyx_change
+import * as SearchTarget from "./oynx/search-target" // onyx_change
 export { Entry, Match, Submatch } from "@opencode-ai/schema/filesystem"
 
 export const ReadInput = Schema.Struct({

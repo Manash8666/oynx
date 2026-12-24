@@ -8,7 +8,7 @@ import { mergeDeep } from "remeda"
 import { Global } from "@opencode-ai/core/global"
 import fsNode from "fs/promises"
 import { Flag } from "@opencode-ai/core/flag/flag"
-import { notices } from "@opencode-ai/core/kilocode/fff" // onyx_change
+import { notices } from "@opencode-ai/core/oynx/fff" // onyx_change
 import { Auth } from "../auth"
 import { Env } from "../env"
 import { applyEdits, findNodeAtLocation, modify, parseTree } from "jsonc-parser" // onyx_change - parseTree/findNodeAtLocation used in patchJsonc

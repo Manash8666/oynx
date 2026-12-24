@@ -7,7 +7,7 @@ import { makeLocationNode } from "../effect/app-node"
 import { FileSystem } from "../filesystem"
 // onyx_change start
 import { FSUtil } from "../fs-util"
-import * as SearchTarget from "../kilocode/search-target"
+import * as SearchTarget from "../oynx/search-target"
 // onyx_change end
 import { Location } from "../location"
 import { Reference } from "../reference" // onyx_change

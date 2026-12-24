@@ -1,7 +1,7 @@
 import type { Hooks, PluginInput } from "@kilocode/plugin"
 import { OAUTH_DUMMY_KEY } from "../auth"
 import { InstallationVersion } from "@opencode-ai/core/installation/version"
-import { KiloOauthCallbackPage as OauthCallbackPage } from "@opencode-ai/core/kilocode/oauth/page" // onyx_change - Kilo-branded callback page
+import { KiloOauthCallbackPage as OauthCallbackPage } from "@opencode-ai/core/oynx/oauth/page" // onyx_change - Kilo-branded callback page
 import { createServer } from "http"
 import { openUrl } from "@opencode-ai/core/open" // onyx_change - backport upstream browser URL validation
 

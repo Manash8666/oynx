@@ -12,7 +12,7 @@ import { FileSystemSearch } from "./filesystem/search"
 import { Watcher } from "./filesystem/watcher"
 import { Image } from "./image"
 import { Integration } from "./integration"
-import { ProviderUsage } from "./kilocode/provider-usage" // onyx_change
+import { ProviderUsage } from "./oynx/provider-usage" // onyx_change
 import { Location } from "./location"
 import { LocationMutation } from "./location-mutation"
 import { LocationServiceMap } from "./location-service-map"
