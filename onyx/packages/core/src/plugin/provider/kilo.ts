@@ -1,5 +1,6 @@
 import { createKilo, KILO_OPENROUTER_BASE } from "@oynx/gateway" // onyx_change
 import { Effect } from "effect"
+import { readOynxEnv } from "../../oynx/env"
 import { ProviderV2 } from "../../provider" // onyx_change
 import { define } from "../internal"
 
@@ -15,8 +16,8 @@ export const KiloPlugin = define({
           evt.provider.update(item.provider.id, (provider) => {
             // onyx_change start
             const options = provider.request.body
-            const token = options.kilocodeToken ?? options.apiKey ?? process.env.KILO_API_KEY
-            const org = process.env.KILO_ORG_ID ?? options.kilocodeOrganizationId
+            const token = options.kilocodeToken ?? options.apiKey ?? readOynxEnv("OYNX_API_KEY", "KILO_API_KEY")
+            const org = readOynxEnv("OYNX_ORG_ID", "KILO_ORG_ID") ?? options.kilocodeOrganizationId
 
             provider.api = {
               type: "aisdk",

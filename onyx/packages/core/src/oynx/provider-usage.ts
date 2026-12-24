@@ -2,6 +2,7 @@ export * as ProviderUsage from "./provider-usage"
 
 import { Context, Effect, Layer, Schema } from "effect"
 import { createHash } from "node:crypto"
+import { readOynxEnv } from "./env"
 import { ProviderUsage as Contract } from "@opencode-ai/schema/kilocode/provider-usage"
 import { Catalog } from "../catalog"
 import { makeGlobalNode, makeLocationNode } from "../effect/app-node"
@@ -305,7 +306,8 @@ const inputs = Effect.fn("ProviderUsage.inputs")(function* (
   )
   const kilo = yield* resolve(integrations, Integration.ID.make("kilo"))
   const kiloProvider = byID.get(ProviderV2.ID.kilo)
-  const configuredOrg = nonempty(process.env.KILO_ORG_ID) ?? nonempty(kiloProvider?.request.body.kilocodeOrganizationId)
+  const configuredOrg =
+    nonempty(readOynxEnv("OYNX_ORG_ID", "KILO_ORG_ID")) ?? nonempty(kiloProvider?.request.body.kilocodeOrganizationId)
   const organization =
     configuredOrg !== undefined ||
     (kilo.ok && kilo.value?.type === "oauth" && nonempty(kilo.value.metadata?.accountID) !== undefined)
