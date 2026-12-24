@@ -27,7 +27,7 @@ export const kiloVscodeTheme = kiloVscodeJson as DesktopTheme
 
 export const KILO_THEMES: Record<string, DesktopTheme> = {
   kilo: kiloTheme,
-  "kilo-vscode": kiloVscodeTheme,
+  "oynx-vscode": kiloVscodeTheme,
 }
 
 // Override DEFAULT_THEMES: Kilo themes first, then upstream

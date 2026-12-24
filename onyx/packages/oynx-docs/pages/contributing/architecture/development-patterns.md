@@ -39,7 +39,7 @@ Onyx CLI forks upstream OpenCode. Prefer Kilo-owned directories and packages for
 |---|---|
 | `packages/opencode/src/kilocode/` | Broad edits to shared `packages/opencode/src/` files |
 | `packages/opencode/test/kilocode/` | Shared tests that encode only Kilo behavior |
-| `packages/kilo-vscode/`, `packages/kilo-jetbrains/`, `packages/oynx-docs/`, `packages/oynx-indexing/` | Moving Kilo-only behavior into upstream-owned modules |
+| `packages/oynx-vscode/`, `packages/kilo-jetbrains/`, `packages/oynx-docs/`, `packages/oynx-indexing/` | Moving Kilo-only behavior into upstream-owned modules |
 | Narrow import or route seams in shared files | Refactors that enlarge upstream merge conflicts |
 
 ## Shared OpenCode files
@@ -53,13 +53,13 @@ Use `onyx_change` markers when Kilo-specific code must modify shared upstream fi
 | New file in shared path | Top-level `// onyx_change - new file` |
 | JSX or TSX | JSX comment equivalents |
 
-Marker exemptions apply to paths already owned by Kilo, including paths whose names contain `kilocode` and Kilo packages such as `packages/kilo-vscode/` or `packages/oynx-ui/`. Do not add markers there.
+Marker exemptions apply to paths already owned by Kilo, including paths whose names contain `kilocode` and Kilo packages such as `packages/oynx-vscode/` or `packages/oynx-ui/`. Do not add markers there.
 
 | Guard | When to run |
 |---|---|
 | `bun run script/check-opencode-annotations.ts` | PR touches `packages/opencode/`; verifies shared OpenCode Kilo edits are annotated |
 | `bun run script/check-opencode-promise-facades.ts` | Service adapter changes; prevents new runtime-backed Promise facades in shared Effect services |
-| `bun run check-kilocode-change` from `packages/kilo-vscode/` | VS Code or Kilo UI changes; markers must not appear in fully Kilo-owned packages |
+| `bun run check-kilocode-change` from `packages/oynx-vscode/` | VS Code or Kilo UI changes; markers must not appear in fully Kilo-owned packages |
 | `bun run script/check-workflows.ts` | Workflow add or remove changes; keeps workflow allowlist explicit |
 
 ## CLI server API

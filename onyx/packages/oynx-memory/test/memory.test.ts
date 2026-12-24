@@ -52,7 +52,7 @@ describe("memory facade", () => {
       await Memory.remember({
         root: t.root,
         key: "設定",
-        text: "日本語の設定は packages/kilo-vscode に保存します。",
+        text: "日本語の設定は packages/oynx-vscode に保存します。",
       })
 
       const shown = await Memory.show({ root: t.root })

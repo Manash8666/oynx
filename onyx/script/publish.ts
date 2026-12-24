@@ -105,7 +105,7 @@ await import(`../packages/plugin/script/publish.ts`)
 
 // onyx_change start
 console.log("\n=== vscode ===\n")
-await import(`../packages/kilo-vscode/script/publish.ts`)
+await import(`../packages/oynx-vscode/script/publish.ts`)
 // onyx_change end
 
 // onyx_change start - Kilo does not ship the opencode desktop app

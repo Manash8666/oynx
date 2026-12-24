@@ -163,7 +163,7 @@ test(
         "packages/oynx-docs/src/copy.ts": source,
         "packages/kilo-jetbrains/src/first.ts": source,
         "packages/kilo-jetbrains/src/second.tsx": source,
-        "packages/kilo-vscode/src/services/autocomplete/continuedev/copy.ts": source,
+        "packages/oynx-vscode/src/services/autocomplete/continuedev/copy.ts": source,
       },
       async (root) => {
         const result = await scan(root)

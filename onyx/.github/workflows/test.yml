@@ -48,7 +48,7 @@ jobs:
               - '!.changeset/**'
               - '!.kilo/plans/**'
               - '!packages/kilo-jetbrains/**'
-              - '!packages/kilo-vscode/**'
+              - '!packages/oynx-vscode/**'
               - '!packages/oynx-docs/**'
               - '!packages/extensions/zed/**'
               - '!specs/**'
@@ -205,7 +205,7 @@ jobs:
 
       - name: Run Windows worktree cleanup regression
         if: matrix.settings.run && matrix.settings.pty && runner.os == 'Windows'
-        working-directory: packages/kilo-vscode
+        working-directory: packages/oynx-vscode
         run: bun test tests/unit/worktree-manager.test.ts --test-name-pattern "keeps a Windows worktree tracked while a live process locks its directory" --timeout 30000
       # onyx_change end
       # onyx_change start - ensure the Darwin profile cannot suppress its own validation

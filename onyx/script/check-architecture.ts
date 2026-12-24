@@ -8,7 +8,7 @@
  *
  * Rules checked:
  * 1. core-directionality: packages/core, packages/llm, and packages/schema must
- *    never import from packages/opencode (@/*), @kilocode/cli, or packages/kilo-vscode.
+ *    never import from packages/opencode (@/*), @kilocode/cli, or packages/oynx-vscode.
  * 2. kilo-instance-state: No unclassified InstanceState.make singletons in Kilo-owned code
  *    (packages/opencode/src/kilocode, packages/opencode/src/kilo-sessions, packages/kilo-*).
  * 3. kilo-database-constructors: Direct SQLite instantiation (new Database / new DatabaseSync)
@@ -46,7 +46,7 @@ const FORBIDDEN_IMPORT_PATTERNS = [
   { pattern: /from\s+["']@\/.*["']/, reason: "internal opencode alias (@/*) in domain package" },
   { pattern: /from\s+["'].*packages\/opencode.*["']/, reason: "direct packages/opencode import in domain package" },
   { pattern: /from\s+["']@kilocode\/cli(?:[\/].*)?["']/, reason: "@kilocode/cli package import in domain package" },
-  { pattern: /from\s+["'].*packages\/kilo-vscode.*["']/, reason: "packages/kilo-vscode import in domain package" },
+  { pattern: /from\s+["'].*packages\/oynx-vscode.*["']/, reason: "packages/oynx-vscode import in domain package" },
 ]
 
 for (const scope of DOMAIN_SCOPES) {

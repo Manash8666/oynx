@@ -5,7 +5,7 @@ description: "Architecture of the Kilo VS Code extension and Agent Manager"
 
 # VS Code Extension Architecture
 
-The VS Code extension (`packages/kilo-vscode/`) is a client of [Onyx CLI runtime](/docs/contributing/architecture/cli-runtime). It bundles platform CLI binary, starts one shared editor-owned `kilo serve` server on demand, and drives that server through generated SDK HTTP calls plus global SSE.
+The VS Code extension (`packages/oynx-vscode/`) is a client of [Onyx CLI runtime](/docs/contributing/architecture/cli-runtime). It bundles platform CLI binary, starts one shared editor-owned `kilo serve` server on demand, and drives that server through generated SDK HTTP calls plus global SSE.
 
 {% callout type="info" title="Scope" %}
 This page covers extension-host ownership, webview routing, Agent Manager, local terminal paths, recovery, bundled resources, and build outputs. It is not full extension feature inventory.
@@ -156,7 +156,7 @@ Speech-to-text captures audio locally, then sends completed recording through sh
 | Diff Virtual webview | `webview-ui/diff-virtual/index.tsx` | `dist/diff-virtual.js` |
 | Shared Shiki worker | synthetic worker entry | `dist/shiki-worker.js` |
 
-Extension host bundle targets Node/CommonJS. Browser webviews and shared worker use esbuild browser bundles. Run `bun run typecheck`, `bun run lint`, and targeted unit tests from `packages/kilo-vscode/` after changing this area.
+Extension host bundle targets Node/CommonJS. Browser webviews and shared worker use esbuild browser bundles. Run `bun run typecheck`, `bun run lint`, and targeted unit tests from `packages/oynx-vscode/` after changing this area.
 
 ## Source map
 
@@ -164,12 +164,12 @@ Paths below are relative to [`Manash8666/oynx`](https://github.com/Manash8666/oy
 
 | Concern | Source path |
 |---|---|
-| Activation | `packages/kilo-vscode/src/extension.ts` |
-| Editor-owned server child process | `packages/kilo-vscode/src/services/cli-backend/server-manager.ts` |
-| Shared SDK and SSE ownership | `packages/kilo-vscode/src/services/cli-backend/connection-service.ts` |
-| SSE reconnect adapter | `packages/kilo-vscode/src/services/cli-backend/sdk-sse-adapter.ts` |
-| Agent Manager | `packages/kilo-vscode/src/agent-manager/` |
-| Build entries | `packages/kilo-vscode/esbuild.js` |
+| Activation | `packages/oynx-vscode/src/extension.ts` |
+| Editor-owned server child process | `packages/oynx-vscode/src/services/cli-backend/server-manager.ts` |
+| Shared SDK and SSE ownership | `packages/oynx-vscode/src/services/cli-backend/connection-service.ts` |
+| SSE reconnect adapter | `packages/oynx-vscode/src/services/cli-backend/sdk-sse-adapter.ts` |
+| Agent Manager | `packages/oynx-vscode/src/agent-manager/` |
+| Build entries | `packages/oynx-vscode/esbuild.js` |
 
 ## Related pages
 

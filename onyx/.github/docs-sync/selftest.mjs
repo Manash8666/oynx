@@ -3633,7 +3633,7 @@ function case12_surfaceSegmentation() {
     openPrs: [],
     commits: {
       "packages/opencode/": [stubCommit("alice", 1), stubCommit("bob", 5)],
-      "packages/kilo-vscode/": [stubCommit("erin", 1), stubCommit("frank", 3)],
+      "packages/oynx-vscode/": [stubCommit("erin", 1), stubCommit("frank", 3)],
       "packages/oynx-gateway/": [stubCommit("carol", 2), stubCommit("dave", 4)],
     },
     permissions: { alice: "write", bob: "write", erin: "write", frank: "write", carol: "write", dave: "write" },
@@ -4205,7 +4205,7 @@ function case21_twoSurfacesOneUnmapped() {
     openPrs: [],
     commits: {
       "packages/opencode/": [stubCommit("alice", 1), stubCommit("bob", 5)],
-      "packages/kilo-vscode/": [stubCommit("erin", 1), stubCommit("frank", 3)],
+      "packages/oynx-vscode/": [stubCommit("erin", 1), stubCommit("frank", 3)],
     },
     permissions: { alice: "write", bob: "write", erin: "write", frank: "write" },
   })

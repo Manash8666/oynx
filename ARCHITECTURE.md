@@ -6,7 +6,7 @@
 | Root (`./`) | TypeScript, Bun, Vitest, Playwright | Dev server (`onyx-dev-server.ts`), core subsystems (`src/`), offline harness (`scripts/serve-console-local.ts`), E2E & core unit tests (`tests/`) |
 | `website/` | React 19, Vite, Tailwind CSS | Commercial marketing site, interactive demos, SEO/GEO suite, downloadable installers |
 | `onyx/packages/onyx-console` | SolidJS, Vite | Cloud Agent & Desktop IDE web console (tested offline on `127.0.0.1:4173`) |
-| `onyx/packages/kilo-vscode` | TypeScript, VS Code API | IDE extension (target rename: `oynx-vscode` in Phase 0) |
+| `onyx/packages/oynx-vscode` | TypeScript, VS Code API | IDE extension (target rename: `oynx-vscode` in Phase 0) |
 | `onyx/packages/oynx-ui` | SolidJS | Shared chat/tool rendering UI library (target rename: `oynx-ui` in Phase 0) |
 | `onyx/packages/core` | TypeScript, Bun | Agent runtime, memory, AST/LSP, security & compliance engines |
 | `onyx/packages/llm` | TypeScript | Provider adapters, hybrid router, circuit breakers |

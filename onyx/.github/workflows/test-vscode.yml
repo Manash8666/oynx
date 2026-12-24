@@ -6,13 +6,13 @@ on:
       - main
       - dev
     paths:
-      - "packages/kilo-vscode/**"
+      - "packages/oynx-vscode/**"
       - "packages/ui/**"
       - "packages/oynx-ui/**"
       - ".github/workflows/test-vscode.yml"
   pull_request:
     paths:
-      - "packages/kilo-vscode/**"
+      - "packages/oynx-vscode/**"
       - "packages/ui/**"
       - "packages/oynx-ui/**"
       - ".github/workflows/test-vscode.yml"
@@ -35,21 +35,21 @@ jobs:
         uses: ./.github/actions/setup-bun
 
       - name: Run unit tests
-        working-directory: packages/kilo-vscode
+        working-directory: packages/oynx-vscode
         run: bun run test:unit
 
       - name: Check lint (ESLint)
-        working-directory: packages/kilo-vscode
+        working-directory: packages/oynx-vscode
         run: bun run lint
 
       - name: Check formatting (prettier)
-        working-directory: packages/kilo-vscode
+        working-directory: packages/oynx-vscode
         run: bun run format:check
 
       - name: Check for dead code (knip)
-        working-directory: packages/kilo-vscode
+        working-directory: packages/oynx-vscode
         run: bun run knip
 
       - name: Check for onyx_change markers
-        working-directory: packages/kilo-vscode
+        working-directory: packages/oynx-vscode
         run: bun run check-kilocode-change

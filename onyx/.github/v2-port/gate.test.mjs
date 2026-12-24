@@ -127,14 +127,14 @@ test("does not qualify when the marker is only removed", () => {
 })
 
 test("does not qualify a change outside packages/opencode", () => {
-  const v = qualifyDiff(diffFor("packages/kilo-vscode/src/kilocode/thing.ts", ["export const a = 1"]))
+  const v = qualifyDiff(diffFor("packages/oynx-vscode/src/kilocode/thing.ts", ["export const a = 1"]))
   assert.equal(v.qualifies, false)
   assert.match(v.reason, /touches nothing under packages\/opencode\//)
 })
 
 test("does not qualify a mixed diff whose only opencode change is unmarked", () => {
   const text =
-    diffFor("packages/kilo-vscode/src/kilocode/thing.ts", ["export const a = 1"]) +
+    diffFor("packages/oynx-vscode/src/kilocode/thing.ts", ["export const a = 1"]) +
     diffFor("packages/opencode/src/tool/bash.ts", ["const timeout = 5000"])
   assert.equal(qualifyDiff(text).qualifies, false)
 })

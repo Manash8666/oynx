@@ -284,13 +284,13 @@ describe("memory core package", () => {
       await Memory.remember({
         root: t.root,
         key: "設定_é",
-        text: "日本語の設定は packages/kilo-vscode に保存します。",
+        text: "日本語の設定は packages/oynx-vscode に保存します。",
       })
       const shown = await Memory.show({ root: t.root })
 
       expect(id.display).toBe("proyecto_ñ_日本")
       expect(id.folder).toContain("proyecto_ñ_日本-")
-      expect(shown.sources.project).toContain("- 設定_é :: 日本語の設定は packages/kilo-vscode に保存します。")
+      expect(shown.sources.project).toContain("- 設定_é :: 日本語の設定は packages/oynx-vscode に保存します。")
       expect(shown.items).toContain("id=project.md:Facts:設定_é")
     })
   })
@@ -758,7 +758,7 @@ describe("memory core package", () => {
         ops: [
           { action: "add", key: "pruebas_cli", text: "Ejecuta las pruebas CLI desde packages/opencode." },
           { action: "add", key: "memoire", text: "Les corrections de mémoire restent dans corrections.md." },
-          { action: "add", key: "設定", text: "日本語の設定は packages/kilo-vscode に保存します。" },
+          { action: "add", key: "設定", text: "日本語の設定は packages/oynx-vscode に保存します。" },
         ],
       })
 
@@ -1104,7 +1104,7 @@ describe("memory core package", () => {
           "",
           "## Commands",
           "- sdk_regen :: Run SDK regeneration from repo root with ./script/generate.ts.",
-          "- vscode_unit_tests :: Run VS Code memory unit tests from packages/kilo-vscode with bun test tests/unit/memory-command.test.ts.",
+          "- vscode_unit_tests :: Run VS Code memory unit tests from packages/oynx-vscode with bun test tests/unit/memory-command.test.ts.",
           ...Array.from(
             { length: 40 },
             (_, idx) =>

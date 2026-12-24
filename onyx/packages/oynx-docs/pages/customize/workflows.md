@@ -8,7 +8,7 @@ platform: new
 
 Workflows (also called **slash commands** in the new extension) automate repetitive tasks by defining step-by-step instructions for Onyx to execute.
 
-{% image src="/docs/img/screenshot-tests/kilo-vscode/visual-regression/settings/agent-behaviour-workflows-chromium-linux.png" alt="Workflows tab in Onyx" width="420" caption="Workflows tab in Onyx" /%}
+{% image src="/docs/img/screenshot-tests/oynx-vscode/visual-regression/settings/agent-behaviour-workflows-chromium-linux.png" alt="Workflows tab in Onyx" width="420" caption="Workflows tab in Onyx" /%}
 
 ## Creating Workflows
 

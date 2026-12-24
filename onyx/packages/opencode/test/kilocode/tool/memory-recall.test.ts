@@ -133,7 +133,7 @@ describe("kilo_memory_recall", () => {
             file: "environment.md",
             section: "Commands",
             key: "vscode_tests",
-            text: "Run VS Code unit tests from packages/kilo-vscode with bun run test:unit.",
+            text: "Run VS Code unit tests from packages/oynx-vscode with bun run test:unit.",
           },
           {
             action: "add",
@@ -227,7 +227,7 @@ describe("kilo_memory_recall", () => {
             file: "environment.md",
             section: "Commands",
             key: "vscode_tests",
-            text: "Run VS Code unit tests from packages/kilo-vscode with bun run test:unit.",
+            text: "Run VS Code unit tests from packages/oynx-vscode with bun run test:unit.",
           },
         ],
       })

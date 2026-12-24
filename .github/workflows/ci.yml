@@ -110,7 +110,7 @@ jobs:
           bun test src
 
       - name: Typecheck and lint VS Code extension (kilo-vscode)
-        working-directory: onyx/packages/kilo-vscode
+        working-directory: onyx/packages/oynx-vscode
         run: |
           bun run check-types
           bun run lint

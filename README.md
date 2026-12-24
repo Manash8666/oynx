@@ -46,7 +46,7 @@ npm run format:check
 npm run typecheck
 npx tsc -p website/tsconfig.json --noEmit
 (cd onyx/packages/onyx-console && bun run typecheck)
-(cd onyx/packages/kilo-vscode && bun run check-types && bun run lint)
+(cd onyx/packages/oynx-vscode && bun run check-types && bun run lint)
 
 # 5. Run isolated offline tests
 npm run test:unit
@@ -70,7 +70,7 @@ Open the repository in VS Code or GitHub Codespaces and select **Reopen in Conta
 | Root (`./`) | `npm run build` | `npm run typecheck` | `npm run lint` / `npm run format:check` | `npm run test:unit` / `npx playwright test` |
 | Website (`website/`) | `pnpm run build` | `npx tsc -p website/tsconfig.json --noEmit` | Prettier (root config) | `npx playwright test tests/smoke.spec.ts` |
 | Console (`onyx/packages/onyx-console/`) | `bun run build` | `bun run typecheck` | `onyx/.oxlintrc.json` | `bun test src` |
-| VS Code Extension (`onyx/packages/kilo-vscode/`) | `bun run bundle:production` | `bun run check-types` | `bun run lint` | `bun test` |
+| VS Code Extension (`onyx/packages/oynx-vscode/`) | `bun run bundle:production` | `bun run check-types` | `bun run lint` | `bun test` |
 | Core (`onyx/packages/core/`) | — | `bun run typecheck` | `onyx/.oxlintrc.json` | `bun test test/` |
 
 ### Legacy Quickstart

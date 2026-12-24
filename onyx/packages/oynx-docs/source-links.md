@@ -17,13 +17,13 @@
 - <https://app.oynx.si>
   <!-- packages/opencode/src/kilocode/kilo-commands.tsx -->
 - <https://app.oynx.si/config.json>
-  <!-- packages/kilo-vscode/src/kilo-provider/config-file.ts -->
+  <!-- packages/oynx-vscode/src/kilo-provider/config-file.ts -->
   <!-- packages/opencode/src/config/config.ts -->
 - <https://app.oynx.si/credits>
-  <!-- packages/kilo-vscode/src/services/autocomplete/AutocompleteServiceManager.ts -->
-  <!-- packages/kilo-vscode/webview-ui/src/components/profile/ProfileView.tsx -->
+  <!-- packages/oynx-vscode/src/services/autocomplete/AutocompleteServiceManager.ts -->
+  <!-- packages/oynx-vscode/webview-ui/src/components/profile/ProfileView.tsx -->
 - <https://app.oynx.si/profile>
-  <!-- packages/kilo-vscode/webview-ui/src/components/profile/ProfileView.tsx -->
+  <!-- packages/oynx-vscode/webview-ui/src/components/profile/ProfileView.tsx -->
 - <https://app.oynx.si/tui.json>
   <!-- packages/opencode/src/config/tui-migrate.ts -->
 - <https://app.oynx.si/usage>
@@ -37,11 +37,11 @@
 - <https://auth.x.ai/oauth2/token>
   <!-- packages/opencode/src/plugin/xai.ts -->
 - <https://blog.oynx.si/p/kilo-gateway-now-supports-byok-20-providers>
-  <!-- packages/kilo-vscode/webview-ui/src/components/settings/ProviderConnectDialog.tsx -->
+  <!-- packages/oynx-vscode/webview-ui/src/components/settings/ProviderConnectDialog.tsx -->
 - <https://chatgpt.com/explore/plus>
   <!-- packages/opencode/src/provider/error.ts -->
 - <https://cli.github.com/>
-  <!-- packages/kilo-vscode/src/agent-manager/WorktreeManager.ts -->
+  <!-- packages/oynx-vscode/src/agent-manager/WorktreeManager.ts -->
 - <https://cloud-agent-next.kilosessions.ai>
   <!-- packages/opencode/src/kilocode/cloud/origin.ts -->
 - <https://cloud.digitalocean.com/v1/oauth/authorize>
@@ -61,11 +61,11 @@
 - <https://docs.x.ai/docs/guides/reasoning#control-how-hard-the-model-thinks>
   <!-- packages/opencode/src/provider/transform.ts -->
 - <https://git-scm.com>
-  <!-- packages/kilo-vscode/src/agent-manager/git-errors.ts -->
+  <!-- packages/oynx-vscode/src/agent-manager/git-errors.ts -->
 - <https://github.com>
   <!-- packages/opencode/src/kilocode/security/github.ts -->
 - <https://github.com/anthropics/claude-code/issues/31375>
-  <!-- packages/kilo-vscode/src/utils.ts -->
+  <!-- packages/oynx-vscode/src/utils.ts -->
 - <https://github.com/apps/kiloconnect>
   <!-- packages/opencode/src/cli/cmd/github.handler.ts -->
 - <https://github.com/cline/cline/blob/main/evals/diff-edits/diff-apply/diff-06-23-25.ts>
@@ -77,20 +77,20 @@
 - <https://github.com/google-gemini/gemini-cli/blob/main/packages/core/src/utils/editCorrector.ts>
   <!-- packages/opencode/src/tool/edit.ts -->
 - <https://github.com/Kilo-Org/kilo-marketplace>
-  <!-- packages/kilo-vscode/webview-ui/src/components/marketplace/MarketplaceContribute.tsx -->
+  <!-- packages/oynx-vscode/webview-ui/src/components/marketplace/MarketplaceContribute.tsx -->
 - <https://github.com/Manash8666/oynx.git>
-  <!-- packages/kilo-vscode/webview-ui/src/components/settings/AboutKiloCodeTab.tsx -->
+  <!-- packages/oynx-vscode/webview-ui/src/components/settings/AboutKiloCodeTab.tsx -->
   <!-- packages/opencode/src/kilocode/cli/cmd/tui/component/dialog-about.tsx -->
 - <https://github.com/Manash8666/oynx.git/issues>
   <!-- packages/opencode/src/kilocode/cli/cmd/tui/component/dialog-about.tsx -->
 - <https://github.com/Manash8666/oynx.git/issues/6986>
-  <!-- packages/kilo-vscode/src/agent-manager/constants.ts -->
+  <!-- packages/oynx-vscode/src/agent-manager/constants.ts -->
 - <https://github.com/Manash8666/oynx.git/issues/9618>
   <!-- packages/opencode/src/kilocode/encoding.ts -->
 - <https://github.com/Manash8666/oynx.git/issues/9755>
   <!-- packages/opencode/src/kilocode/encoding.ts -->
 - <https://github.com/Manash8666/oynx.git/issues/new/choose>
-  <!-- packages/kilo-vscode/webview-ui/src/components/chat/FeedbackDialog.tsx -->
+  <!-- packages/oynx-vscode/webview-ui/src/components/chat/FeedbackDialog.tsx -->
 - <https://github.com/microsoft/vscode-eslint/archive/refs/heads/main.zip>
   <!-- packages/opencode/src/lsp/server.ts -->
 - <https://github.com/oven-sh/bun/issues/16682>
@@ -115,11 +115,11 @@
 - <https://oynx.si/cli/install>
   <!-- packages/opencode/src/kilocode/installation/index.ts -->
 - <https://oynx.si/discord>
-  <!-- packages/kilo-vscode/webview-ui/src/components/chat/FeedbackDialog.tsx -->
-  <!-- packages/kilo-vscode/webview-ui/src/components/settings/AboutKiloCodeTab.tsx -->
+  <!-- packages/oynx-vscode/webview-ui/src/components/chat/FeedbackDialog.tsx -->
+  <!-- packages/oynx-vscode/webview-ui/src/components/settings/AboutKiloCodeTab.tsx -->
   <!-- packages/opencode/src/kilocode/cli/cmd/tui/component/dialog-about.tsx -->
 - <https://oynx.si/docs>
-  <!-- packages/kilo-vscode/webview-ui/src/hooks/useSlashCommand.ts -->
+  <!-- packages/oynx-vscode/webview-ui/src/hooks/useSlashCommand.ts -->
   <!-- packages/opencode/src/kilocode/cli/cmd/tui/app.tsx -->
   <!-- packages/opencode/src/kilocode/cli/cmd/tui/component/dialog-about.tsx -->
 - <https://oynx.si/docs/ai-providers/cloudflare>
@@ -127,16 +127,16 @@
 - <https://oynx.si/docs/ai-providers/gemini>
   <!-- packages/opencode/src/kilocode/provider/error.ts -->
 - <https://oynx.si/docs/ai-providers#custom-provider>
-  <!-- packages/kilo-vscode/webview-ui/src/components/settings/CustomProviderDialog.tsx -->
+  <!-- packages/oynx-vscode/webview-ui/src/components/settings/CustomProviderDialog.tsx -->
 - <https://oynx.si/docs/automate/agent-manager-workflows>
-  <!-- packages/kilo-vscode/webview-ui/agent-manager/intro/AgentManagerIntro.tsx -->
+  <!-- packages/oynx-vscode/webview-ui/agent-manager/intro/AgentManagerIntro.tsx -->
 - <https://oynx.si/docs/automate/mcp/what-is-mcp>
-  <!-- packages/kilo-vscode/webview-ui/src/components/marketplace/InstallModal.tsx -->
+  <!-- packages/oynx-vscode/webview-ui/src/components/marketplace/InstallModal.tsx -->
 - <https://oynx.si/docs/code-with-ai/platforms/github>
   <!-- packages/opencode/src/cli/cmd/github.handler.ts -->
 - <https://oynx.si/docs/customize/marketplace>
-  <!-- packages/kilo-vscode/webview-ui/src/components/marketplace/InstallModal.tsx -->
-  <!-- packages/kilo-vscode/webview-ui/src/components/marketplace/MarketplaceListView.tsx -->
+  <!-- packages/oynx-vscode/webview-ui/src/components/marketplace/InstallModal.tsx -->
+  <!-- packages/oynx-vscode/webview-ui/src/components/marketplace/MarketplaceListView.tsx -->
 - <https://oynx.si/docs/getting-started/settings>
   <!-- packages/opencode/src/kilocode/config/claude-migration.ts -->
   <!-- packages/opencode/src/kilocode/config/config.ts -->
@@ -145,10 +145,10 @@
 - <https://oynx.si/gateway>
   <!-- packages/opencode/src/kilocode/cli/cmd/tui/component/dialog-provider.tsx -->
 - <https://oynx.si/pricing/kilo-pass>
-  <!-- packages/kilo-vscode/webview-ui/src/components/profile/ProfileView.tsx -->
+  <!-- packages/oynx-vscode/webview-ui/src/components/profile/ProfileView.tsx -->
 - <https://oynx.si/support>
-  <!-- packages/kilo-vscode/webview-ui/src/components/chat/FeedbackDialog.tsx -->
-  <!-- packages/kilo-vscode/webview-ui/src/components/settings/AboutKiloCodeTab.tsx -->
+  <!-- packages/oynx-vscode/webview-ui/src/components/chat/FeedbackDialog.tsx -->
+  <!-- packages/oynx-vscode/webview-ui/src/components/settings/AboutKiloCodeTab.tsx -->
 - <https://kilocode.ai>
   <!-- packages/opencode/src/kilocode/const.ts -->
 - <https://opencode.ai/>
@@ -161,7 +161,7 @@
 - <https://opncd.ai>
   <!-- packages/opencode/src/share/share-next.ts -->
 - <https://reddit.com/r/kilocode>
-  <!-- packages/kilo-vscode/webview-ui/src/components/settings/AboutKiloCodeTab.tsx -->
+  <!-- packages/oynx-vscode/webview-ui/src/components/settings/AboutKiloCodeTab.tsx -->
 - <https://search.parallel.ai/mcp>
   <!-- packages/opencode/src/tool/mcp-websearch.ts -->
 - <https://v5.ai-sdk.dev/providers/ai-sdk-providers/amazon-bedrock>
@@ -201,8 +201,8 @@
 - <https://www.eclipse.org/downloads/download.php?file=/jdtls/snapshots/jdt-language-server-latest.tar.gz>
   <!-- packages/opencode/src/lsp/server.ts -->
 - <https://www.google.com/chrome/>
-  <!-- packages/kilo-vscode/webview-ui/agent-manager/BrowserPanel.tsx -->
-  <!-- packages/kilo-vscode/webview-ui/browser-tab/BrowserTabApp.tsx -->
+  <!-- packages/oynx-vscode/webview-ui/agent-manager/BrowserPanel.tsx -->
+  <!-- packages/oynx-vscode/webview-ui/browser-tab/BrowserTabApp.tsx -->
 - <https://www.googleapis.com/auth/cloud-platform>
   <!-- packages/opencode/src/provider/provider.ts -->
 - <https://www.rfc-editor.org/rfc/rfc8628.html#section-3.5>

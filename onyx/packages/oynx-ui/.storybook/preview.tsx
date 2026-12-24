@@ -10,7 +10,7 @@ const themeDecorator: DecoratorFunction<SolidRenderer> = (Story, context) => {
   const vscodeThemeId = (context.globals["vscodeTheme"] as string) ?? "dark-modern"
 
   const colorScheme = (() => {
-    if (themeId === "kilo-vscode") return applyVscodeTheme(vscodeThemeId)
+    if (themeId === "oynx-vscode") return applyVscodeTheme(vscodeThemeId)
     clearVscodeTheme()
     return (context.globals["colorScheme"] as "light" | "dark") ?? "dark"
   })()
@@ -40,7 +40,7 @@ const preview: Preview = {
         icon: "paintbrush",
         items: [
           { value: "kilo", title: "Kilo" },
-          { value: "kilo-vscode", title: "Kilo VSCode" },
+          { value: "oynx-vscode", title: "Kilo VSCode" },
         ],
         dynamicTitle: true,
       },

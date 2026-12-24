@@ -26,5 +26,5 @@ description = "Exclude build artifacts, lockfiles, and localhost TLS test fixtur
 paths = [
   '''(^|/)(node_modules|dist|build|out|\.vercel|test-results|playwright-report|\.onyx)/''',
   '''(^|/)(pnpm-lock\.yaml|package-lock\.json|bun\.lock)$''',
-  '''^onyx/packages/kilo-vscode/tests/fixtures/browser-network-tls\.ts$''',
+  '''^onyx/packages/oynx-vscode/tests/fixtures/browser-network-tls\.ts$''',
 ]

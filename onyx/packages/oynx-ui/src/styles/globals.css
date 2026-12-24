@@ -135,7 +135,7 @@
 }
 
 /* VS Code theme: use native VS Code scrollbar color tokens */
-html[data-theme="kilo-vscode"] :is(.kilo-scrollbar, [data-scrollable]) {
+html[data-theme="oynx-vscode"] :is(.kilo-scrollbar, [data-scrollable]) {
   scrollbar-color: var(--vscode-scrollbarSlider-background) transparent;
 
   &::-webkit-scrollbar-thumb {
@@ -153,7 +153,7 @@ html[data-theme="kilo-vscode"] :is(.kilo-scrollbar, [data-scrollable]) {
 
 /* ===== VS Code extension: inherit native styling ===== */
 
-html[data-theme="kilo-vscode"] {
+html[data-theme="oynx-vscode"] {
   code {
     background-color: transparent;
     padding: 0;

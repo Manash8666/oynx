@@ -6,12 +6,12 @@
     "editor.defaultFormatter": null
   },
   "files.exclude": {
-    "packages/kilo-vscode/out": false,
-    "packages/kilo-vscode/dist": false
+    "packages/oynx-vscode/out": false,
+    "packages/oynx-vscode/dist": false
   },
   "search.exclude": {
-    "packages/kilo-vscode/out": true,
-    "packages/kilo-vscode/dist": true
+    "packages/oynx-vscode/out": true,
+    "packages/oynx-vscode/dist": true
   },
   "typescript.tsc.autoDetect": "off"
 }

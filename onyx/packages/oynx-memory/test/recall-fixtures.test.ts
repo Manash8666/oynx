@@ -105,7 +105,7 @@ describe("memory recall lexical fixtures", () => {
       await Memory.remember({
         root: t.root,
         key: "設定",
-        text: "日本語の設定は packages/kilo-vscode に保存します。",
+        text: "日本語の設定は packages/oynx-vscode に保存します。",
       })
 
       const result = await MemoryRecall.search({ root: t.root, query: "日本語 設定" })

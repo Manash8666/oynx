@@ -583,7 +583,7 @@ jobs:
       # onyx_change end
       - name: Build VSIX packages
         run: bun script/build.ts
-        working-directory: ./packages/kilo-vscode
+        working-directory: ./packages/oynx-vscode
         env:
           CLI_DIST_DIR: ../../packages/opencode/dist
           KILO_VERSION: ${{ needs.build-cli.outputs.version }}
@@ -594,7 +594,7 @@ jobs:
       - uses: actions/upload-artifact@v7 # onyx_change
         with:
           name: kilo-vscode
-          path: packages/kilo-vscode/out
+          path: packages/oynx-vscode/out
 
   # onyx_change start
   # Run smoke tests against CLI assets uploaded to the draft GitHub release
@@ -679,7 +679,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: kilo-vscode
-          path: packages/kilo-vscode/out
+          path: packages/oynx-vscode/out
 
       - name: Cache apt packages (AUR)
         uses: actions/cache@v5 # onyx_change

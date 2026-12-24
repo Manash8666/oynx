@@ -27,7 +27,7 @@ jobs:
           matched=false
           while IFS= read -r file; do
             case "$file" in
-              packages/oynx-ui/*|packages/ui/*|packages/util/*|packages/sdk/js/*|packages/kilo-vscode/webview-ui/*|packages/kilo-vscode/.storybook/*|packages/kilo-vscode/tests/visual-regression*|packages/kilo-vscode/tests/permission-dock-dropdown*|packages/kilo-vscode/tests/accessibility*|packages/oynx-docs/public/img/screenshot-tests/*|.github/actions/setup-bun/*|.github/workflows/visual-regression.yml)
+              packages/oynx-ui/*|packages/ui/*|packages/util/*|packages/sdk/js/*|packages/oynx-vscode/webview-ui/*|packages/oynx-vscode/.storybook/*|packages/oynx-vscode/tests/visual-regression*|packages/oynx-vscode/tests/permission-dock-dropdown*|packages/oynx-vscode/tests/accessibility*|packages/oynx-docs/public/img/screenshot-tests/*|.github/actions/setup-bun/*|.github/workflows/visual-regression.yml)
                 matched=true
                 break
                 ;;
@@ -270,12 +270,12 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-vscode-${{ hashFiles('packages/kilo-vscode/package.json') }}
+          key: playwright-vscode-${{ hashFiles('packages/oynx-vscode/package.json') }}
 
       - name: Install Playwright browsers
         if: steps.playwright-cache-vscode.outputs.cache-hit != 'true'
         run: bunx playwright install chromium
-        working-directory: packages/kilo-vscode
+        working-directory: packages/oynx-vscode
 
       - name: Install Playwright system deps
         run: |
@@ -285,25 +285,25 @@ jobs:
             'http://azure.archive.ubuntu.com/ubuntu' 2 |
             sudo tee /etc/apt/apt-mirrors.txt
           bunx playwright install-deps chromium
-        working-directory: packages/kilo-vscode
+        working-directory: packages/oynx-vscode
 
       - name: Cache Storybook build
         id: storybook-cache-vscode
         uses: actions/cache@v5
         with:
-          path: packages/kilo-vscode/storybook-static
-          key: storybook-vscode-${{ hashFiles('packages/kilo-vscode/webview-ui/src/**', 'packages/kilo-vscode/.storybook/**', 'packages/oynx-ui/src/**', 'packages/ui/src/**', 'packages/kilo-vscode/package.json') }}
+          path: packages/oynx-vscode/storybook-static
+          key: storybook-vscode-${{ hashFiles('packages/oynx-vscode/webview-ui/src/**', 'packages/oynx-vscode/.storybook/**', 'packages/oynx-ui/src/**', 'packages/ui/src/**', 'packages/oynx-vscode/package.json') }}
 
       - name: Build Storybook
         if: steps.storybook-cache-vscode.outputs.cache-hit != 'true'
         run: bun run build-storybook
-        working-directory: packages/kilo-vscode
+        working-directory: packages/oynx-vscode
         env:
           NODE_OPTIONS: --max-old-space-size=4096
 
       - name: Generate baselines and enforce webview accessibility checks
         run: bun run test:visual:update
-        working-directory: packages/kilo-vscode
+        working-directory: packages/oynx-vscode
         env:
           CI: true
           PLAYWRIGHT_WORKERS: "4"
@@ -316,7 +316,7 @@ jobs:
             const idx = JSON.parse(fs.readFileSync('storybook-static/index.json', 'utf8'));
             const stories = Object.values(idx.entries || idx.stories || {}).filter(s => s.id && !s.id.endsWith('--docs'));
             const expected = new Set(stories.map(s => { const [c,v] = s.id.split('--'); return c + '/' + v + '-chromium-linux.png'; }));
-            const dir = '../oynx-docs/public/img/screenshot-tests/kilo-vscode/visual-regression';
+            const dir = '../oynx-docs/public/img/screenshot-tests/oynx-vscode/visual-regression';
             if (!fs.existsSync(dir)) process.exit(0);
             for (const component of fs.readdirSync(dir)) {
               const cdir = path.join(dir, component);
@@ -327,7 +327,7 @@ jobs:
               }
             }
           "
-        working-directory: packages/kilo-vscode
+        working-directory: packages/oynx-vscode
 
       - name: Remove stale baselines for permission-dock-dropdown tests
         run: |
@@ -345,7 +345,7 @@ jobs:
                 if (file) expected.add(file.replace(/\.png$/, '-chromium-linux.png'));
               }
             }
-            const dir = '../oynx-docs/public/img/screenshot-tests/kilo-vscode/permission-dock-dropdown';
+            const dir = '../oynx-docs/public/img/screenshot-tests/oynx-vscode/permission-dock-dropdown';
             if (!fs.existsSync(dir)) process.exit(0);
             for (const file of fs.readdirSync(dir)) {
               if (file.endsWith('.png') && !expected.has(file)) {
@@ -354,12 +354,12 @@ jobs:
               }
             }
           "
-        working-directory: packages/kilo-vscode
+        working-directory: packages/oynx-vscode
 
       - name: Check for baseline changes (read-only PRs)
         if: needs.check-paths.outputs.can_autocommit != 'true'
         run: |
-          git add packages/oynx-docs/public/img/screenshot-tests/kilo-vscode/
+          git add packages/oynx-docs/public/img/screenshot-tests/oynx-vscode/
           if git diff --cached --quiet; then
             echo "No visual regression detected."
           else
@@ -373,7 +373,7 @@ jobs:
       - name: Fail if baselines still changing after auto-update
         if: needs.check-paths.outputs.can_autocommit == 'true' && steps.check-baseline-commit-vscode.outputs.is_baseline_update == 'true'
         run: |
-          git add packages/oynx-docs/public/img/screenshot-tests/kilo-vscode/
+          git add packages/oynx-docs/public/img/screenshot-tests/oynx-vscode/
           if git diff --cached --quiet; then
             echo "Baselines are stable after auto-update."
           else
@@ -388,7 +388,7 @@ jobs:
         if: needs.check-paths.outputs.can_autocommit == 'true' && steps.check-baseline-commit-vscode.outputs.is_baseline_update != 'true'
         id: baseline-changes-vscode
         run: |
-          git add packages/oynx-docs/public/img/screenshot-tests/kilo-vscode/
+          git add packages/oynx-docs/public/img/screenshot-tests/oynx-vscode/
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
@@ -422,5 +422,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: visual-regression-vscode-results
-          path: packages/kilo-vscode/test-results/
+          path: packages/oynx-vscode/test-results/
           retention-days: 7

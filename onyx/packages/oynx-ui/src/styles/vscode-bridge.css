@@ -6,11 +6,11 @@
  * VS Code theme the user has active. The DesktopTheme JSON provides fallback
  * values; this CSS overrides them at runtime when --vscode-* vars are present.
  *
- * Scoped to html[data-theme="kilo-vscode"] so it only applies when the
+ * Scoped to html[data-theme="oynx-vscode"] so it only applies when the
  * kilo-vscode theme is selected.
  */
 
-html[data-theme="kilo-vscode"] {
+html[data-theme="oynx-vscode"] {
   /* Let VS Code control the color scheme instead of the OS preference */
   color-scheme: normal;
 

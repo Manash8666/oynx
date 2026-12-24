@@ -13,7 +13,7 @@ CI already runs and will report failures directly. Do **not** comment on:
 - `knip` unused exports
 - `onyx_change` marker rules — both directions:
   - Missing markers on shared opencode files (`script/check-opencode-annotations.ts`)
-  - Markers present in kilo-only paths like `packages/kilo-vscode/`, `packages/oynx-ui/`, `packages/opencode/src/kilocode/` (`bun run check-kilocode-change`)
+  - Markers present in kilo-only paths like `packages/oynx-vscode/`, `packages/oynx-ui/`, `packages/opencode/src/kilocode/` (`bun run check-kilocode-change`)
 - Workflow allowlist drift (`script/check-workflows.ts`)
 - Stale `packages/oynx-docs/source-links.md` (`script/extract-source-links.ts`)
 - Markdown table padding (`script/check-md-table-padding.ts`)
@@ -78,7 +78,7 @@ When `Config.Info` in `packages/opencode/src/config/config.ts` gains a new `onyx
 
 ### 7. UI changes
 
-For changes under `packages/kilo-vscode/webview-ui/`:
+For changes under `packages/oynx-vscode/webview-ui/`:
 
 - Significant visual or layout changes should have a Storybook story added under `webview-ui/src/stories/`. Minor tweaks and i18n-only changes don't need one.
 - Don't ask for locally generated baseline PNGs — those must come from Linux CI.

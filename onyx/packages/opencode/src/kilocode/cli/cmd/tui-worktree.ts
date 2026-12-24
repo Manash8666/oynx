@@ -12,7 +12,7 @@ import { errorMessage } from "@/util/error"
 
 const log = Log.create({ service: "kilocode.tui-worktree" })
 
-// Matches packages/kilo-vscode/src/agent-manager/WorktreeManager.ts's placement
+// Matches packages/oynx-vscode/src/agent-manager/WorktreeManager.ts's placement
 // and its ensureGitExclude(), keeping `.kilo/worktrees/` out of `git status`.
 const KILO_WORKTREE_DIR = ".kilo/worktrees"
 

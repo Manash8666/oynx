@@ -37,7 +37,7 @@ jobs:
               - '!.changeset/**'
               - '!.kilo/plans/**'
               - '!packages/opencode/**'
-              - '!packages/kilo-vscode/**'
+              - '!packages/oynx-vscode/**'
               - '!packages/oynx-docs/**'
   # onyx_change end
 

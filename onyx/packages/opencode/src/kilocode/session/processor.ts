@@ -77,7 +77,7 @@ export namespace KiloSessionProcessor {
    * Tag the expanded slash-command template so clients can show the user the
    * command they typed (`/review branch`) instead of the full template, while
    * keeping the template inspectable. Shape matches
-   * `packages/kilo-vscode/src/shared/injected-prompt.ts`.
+   * `packages/oynx-vscode/src/shared/injected-prompt.ts`.
    */
   export function markCommand(
     parts: Array<{ type: string; metadata?: Record<string, unknown> }>,

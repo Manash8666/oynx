@@ -400,7 +400,7 @@ describe("isExempt", () => {
     ["packages/opencode/src/kilocode/deep/nested/file.tsx", true],
     ["packages/opencode/src/kilo-sessions/session.ts", true],
     ["packages/oynx-ui/src/components/icon.tsx", true],
-    ["packages/kilo-vscode/src/extension.ts", true],
+    ["packages/oynx-vscode/src/extension.ts", true],
     ["script/upstream/merge.ts", true],
     ["script/check-opencode-annotations.ts", true],
     ["packages/script/tests/check-opencode-annotations.test.ts", true],
@@ -448,7 +448,7 @@ describe("isChecked", () => {
     ["github/script/release", true],
     ["github/script/publish", true],
     ["packages/oynx-ui/src/components/icon.tsx", false],
-    ["packages/kilo-vscode/src/extension.ts", false],
+    ["packages/oynx-vscode/src/extension.ts", false],
     ["packages/sdk/js/src/index.ts", false],
     ["README.md", false],
   ]

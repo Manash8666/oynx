@@ -6,7 +6,7 @@ description: "Set up your development environment for contributing"
 # Development Environment
 
 {% callout type="info" %}
-**New versions of the VS Code extension and CLI are being developed in [Manash8666/oynx](https://github.com/Manash8666/oynx.git)** (extension at `packages/kilo-vscode`, CLI at `packages/opencode`). For extension and CLI development, please head over to that repository.
+**New versions of the VS Code extension and CLI are being developed in [Manash8666/oynx](https://github.com/Manash8666/oynx.git)** (extension at `packages/oynx-vscode`, CLI at `packages/opencode`). For extension and CLI development, please head over to that repository.
 {% /callout %}
 
 This document will help you set up your development environment and understand how to work with the codebase. Whether you're fixing bugs, adding features, or just exploring the code, this guide will get you started.
@@ -77,7 +77,7 @@ Kilo has bug bounties. To be eligible, make sure your GitHub account is connecte
 The project is organized into several key packages:
 
 - **`packages/opencode/`** - Onyx CLI, agent runtime, local HTTP server, session management, and TUI
-- **`packages/kilo-vscode/`** - VS Code extension, webview UI, Agent Manager, and extension packaging
+- **`packages/oynx-vscode/`** - VS Code extension, webview UI, Agent Manager, and extension packaging
 - **`packages/sdk/js/`** - Generated TypeScript SDK for the local server API
 - **`packages/oynx-docs/`** - Documentation site
 - **`packages/kilo-jetbrains/`** - JetBrains plugin
@@ -166,7 +166,7 @@ When the Extension Development Host opens, check the Onyx output channel and the
 
 ### Building the Extension
 
-From `packages/kilo-vscode/`:
+From `packages/oynx-vscode/`:
 
 ```bash
 bun run compile
@@ -207,7 +207,7 @@ Use the root [TESTING.md](https://github.com/Manash8666/oynx.git/blob/main/TESTI
 
 ### VS Code Extension Checks
 
-From `packages/kilo-vscode/`:
+From `packages/oynx-vscode/`:
 
 ```bash
 bun run typecheck
@@ -260,7 +260,7 @@ Agent limitations, local resource constraints, OOM constraints, or an agent prom
 
 - User-facing changes usually need a changeset. Run `bunx changeset add` or add a file under `.changeset/`.
 - After changing server endpoints, run `./script/generate.ts` from the repo root to regenerate `packages/sdk/js/`.
-- After adding or changing guarded URLs in `packages/kilo-vscode/`, `packages/kilo-vscode/webview-ui/`, or `packages/opencode/src/`, run `bun run script/extract-source-links.ts` from the repo root.
+- After adding or changing guarded URLs in `packages/oynx-vscode/`, `packages/oynx-vscode/webview-ui/`, or `packages/opencode/src/`, run `bun run script/extract-source-links.ts` from the repo root.
 - When editing shared `packages/opencode/` files, keep changes small and mark Kilo-only edits with `// onyx_change` for a single line or `// onyx_change start` / `// onyx_change end` for a block. Do not add these markers inside `kilocode`-named paths.
 
 ## Git Hooks

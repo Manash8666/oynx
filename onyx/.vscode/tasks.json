@@ -25,7 +25,7 @@
       "group": "build",
       "problemMatcher": {
         "owner": "esbuild",
-        "fileLocation": ["relative", "${workspaceFolder}/packages/kilo-vscode"],
+        "fileLocation": ["relative", "${workspaceFolder}/packages/oynx-vscode"],
         "pattern": [
           {
             "regexp": "^✘ \\[ERROR\\] (.+)$",
@@ -50,7 +50,7 @@
         "reveal": "never"
       },
       "options": {
-        "cwd": "${workspaceFolder}/packages/kilo-vscode"
+        "cwd": "${workspaceFolder}/packages/oynx-vscode"
       }
     },
     {
@@ -66,7 +66,7 @@
         "reveal": "never"
       },
       "options": {
-        "cwd": "${workspaceFolder}/packages/kilo-vscode"
+        "cwd": "${workspaceFolder}/packages/oynx-vscode"
       }
     },
     {
@@ -81,7 +81,7 @@
         "reveal": "never"
       },
       "options": {
-        "cwd": "${workspaceFolder}/packages/kilo-vscode"
+        "cwd": "${workspaceFolder}/packages/oynx-vscode"
       },
       "problemMatcher": []
     },
@@ -109,7 +109,7 @@
         "reveal": "silent"
       },
       "options": {
-        "cwd": "${workspaceFolder}/packages/kilo-vscode"
+        "cwd": "${workspaceFolder}/packages/oynx-vscode"
       },
       "dependsOn": ["VSCode - Install"],
       "problemMatcher": ["$tsc", "$eslint-stylish"]
@@ -150,7 +150,7 @@
       },
       "group": "build",
       "options": {
-        "cwd": "${workspaceFolder}/packages/kilo-vscode"
+        "cwd": "${workspaceFolder}/packages/oynx-vscode"
       }
     },
     {
@@ -172,7 +172,7 @@
         "clear": false
       },
       "options": {
-        "cwd": "${workspaceFolder}/packages/kilo-vscode"
+        "cwd": "${workspaceFolder}/packages/oynx-vscode"
       },
       "problemMatcher": []
     },
@@ -190,7 +190,7 @@
         "clear": false
       },
       "options": {
-        "cwd": "${workspaceFolder}/packages/kilo-vscode",
+        "cwd": "${workspaceFolder}/packages/oynx-vscode",
         "env": {
           "VSCODE_EXEC_PATH": "${execPath}"
         }

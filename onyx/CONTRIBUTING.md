@@ -93,7 +93,7 @@ For backend/API validation, see [`TESTING.md`](./TESTING.md). It covers starting
 
 ### VS Code extension checks
 
-From `packages/kilo-vscode/`:
+From `packages/oynx-vscode/`:
 
 ```bash
 bun run typecheck
@@ -122,7 +122,7 @@ For manual docs validation, run the docs site locally, preview the affected page
 
 - User-facing changes usually need a changeset (`bunx changeset add` or a file under `.changeset/`).
 - After changing server endpoints, regenerate the SDK with `./script/generate.ts`.
-- After adding or changing guarded URLs in `packages/kilo-vscode/`, `packages/kilo-vscode/webview-ui/`, or `packages/opencode/src/`, run `bun run script/extract-source-links.ts` from the repo root.
+- After adding or changing guarded URLs in `packages/oynx-vscode/`, `packages/oynx-vscode/webview-ui/`, or `packages/opencode/src/`, run `bun run script/extract-source-links.ts` from the repo root.
 - When editing shared `packages/opencode/` files, keep Kilo changes small and mark Kilo-only edits with `// onyx_change` for a single line or `// onyx_change start` / `// onyx_change end` for a block. Do not add these markers inside `kilocode`-named paths.
 
 ### Developing the VS Code Extension
