@@ -109,7 +109,8 @@ describe("workspace provider", () => {
   test("omits high-risk file contents before persistence", async () => {
     await using tmp = await tmpdir({ git: true })
     const state = join(await mkdtemp(join(osTmpdir(), "session-export-provider-")), "state.json")
-    await writeFile(join(tmp.path, ".env"), "SECRET=AKIAIOSFODNN7EXAMPLE\n")
+    const fakeAwsKey = ["AKIA", "IOSFODNN7EXAMPLE"].join("")
+    await writeFile(join(tmp.path, ".env"), `SECRET=${fakeAwsKey}\n`)
 
     const provider = createWorkspaceProvider({ root: tmp.path, statePath: state })
     const baseline = await provider.baseline()
@@ -120,7 +121,7 @@ describe("workspace provider", () => {
       size: 28,
       omitted: { reason: "high_risk_path" },
     })
-    await expect(Bun.file(state).text()).resolves.not.toContain("AKIAIOSFODNN7EXAMPLE")
+    await expect(Bun.file(state).text()).resolves.not.toContain(fakeAwsKey)
   })
 
   test("does not persist ordinary source contents in snapshot state", async () => {

@@ -106,9 +106,9 @@ export const Docs: React.FC = () => {
 
           <div className="p-5 rounded-xl bg-[#07080a] border border-white/[0.06] font-mono text-xs leading-relaxed text-zinc-300">
             <p className="text-zinc-500 mb-3"># Set environment variables or use 'onyx auth'</p>
-            <p><span className="text-[#38bdf8]">export</span> ANTHROPIC_API_KEY="sk-ant-api03-..."</p>
-            <p><span className="text-[#38bdf8]">export</span> DEEPSEEK_API_KEY="sk-..."</p>
-            <p><span className="text-[#38bdf8]">export</span> OPENAI_API_KEY="sk-proj-..."</p>
+            <p><span className="text-[#38bdf8]">export</span> ANTHROPIC_API_KEY="&lt;YOUR_ANTHROPIC_API_KEY&gt;"</p>
+            <p><span className="text-[#38bdf8]">export</span> DEEPSEEK_API_KEY="&lt;YOUR_DEEPSEEK_API_KEY&gt;"</p>
+            <p><span className="text-[#38bdf8]">export</span> OPENAI_API_KEY="&lt;YOUR_OPENAI_API_KEY&gt;"</p>
             <p className="text-zinc-500 mt-3"># Local Offline Inference with Ollama</p>
             <p><span className="text-[#38bdf8]">export</span> OLLAMA_HOST="http://127.0.0.1:11434"</p>
             <p className="text-[#22c55e] mt-3">✓ Onyx automatically routes inference requests with zero intermediary toll</p>

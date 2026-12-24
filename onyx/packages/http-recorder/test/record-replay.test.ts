@@ -125,6 +125,8 @@ describe("http-recorder", () => {
   })
 
   test("detects secret-looking values without returning the secret", () => {
+    const fakeApiKey = ["sk", "123456789012345678901234"].join("-")
+    const fakeGoogleKey = ["AIzaSy", "DHibiBRvJZLsFnPYPoiTwxY4ztQ55yqCE"].join("")
     expect(
       HttpRecorderInternal.secretFindings({
         version: 1,
@@ -133,9 +135,9 @@ describe("http-recorder", () => {
             transport: "http",
             request: {
               method: "POST",
-              url: "https://example.test/path?key=sk-123456789012345678901234",
+              url: `https://example.test/path?key=${fakeApiKey}`,
               headers: {},
-              body: JSON.stringify({ nested: "AIzaSyDHibiBRvJZLsFnPYPoiTwxY4ztQ55yqCE" }),
+              body: JSON.stringify({ nested: fakeGoogleKey }),
             },
             response: {
               status: 200,
@@ -153,10 +155,11 @@ describe("http-recorder", () => {
   })
 
   test("detects secret-looking values inside metadata", () => {
+    const fakeApiKey = ["sk", "123456789012345678901234"].join("-")
     expect(
       HttpRecorderInternal.secretFindings({
         version: 1,
-        metadata: { token: "sk-123456789012345678901234" },
+        metadata: { token: fakeApiKey },
         interactions: [],
       }),
     ).toEqual([{ path: "metadata.token", reason: "API key" }])
@@ -720,8 +723,9 @@ describe("http-recorder", () => {
   test("mismatch diagnostics show redacted request differences against the expected interaction", async () => {
     await run(
       Effect.gen(function* () {
+        const fakeApiKey = ["sk", "123456789012345678901234"].join("-")
         const exit = yield* Effect.exit(
-          post("https://example.test/echo?api_key=secret-value", { step: 3, token: "sk-123456789012345678901234" }),
+          post("https://example.test/echo?api_key=secret-value", { step: 3, token: fakeApiKey }),
         )
         const message = failureText(exit)
         expect(message).toContain("url:")
@@ -729,7 +733,7 @@ describe("http-recorder", () => {
         expect(message).toContain("body:")
         expect(message).toContain("$.step expected 1, received 3")
         expect(message).toContain('$.token expected undefined, received "[REDACTED]"')
-        expect(message).not.toContain("sk-123456789012345678901234")
+        expect(message).not.toContain(fakeApiKey)
       }),
     )
   })

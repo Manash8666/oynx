@@ -21,9 +21,10 @@ describe('Central OnyxKernel Event Bus & Master Wiring (Integration)', () => {
     let invariantsPassed = false;
     let fileSaved = false;
 
+    const dummyAwsKey = ['AKIA', 'IOSFODNN7EXAMPLE'].join('');
     kernel.subscribe('input:sanitized', (payload) => {
       sanitizedReceived = true;
-      expect(payload.cleanPrompt).not.toContain('AKIAIOSFODNN7EXAMPLE');
+      expect(payload.cleanPrompt).not.toContain(dummyAwsKey);
       expect(payload.cleanPrompt).toContain('{{ONYX_REDACTED_AWS_KEY_');
     });
 
@@ -54,7 +55,7 @@ describe('Central OnyxKernel Event Bus & Master Wiring (Integration)', () => {
 
     // Fire initial raw prompt containing secret
     kernel.publish('input:raw_prompt', {
-      prompt: 'Synthesize auth middleware using AWS_KEY=AKIAIOSFODNN7EXAMPLE',
+      prompt: `Synthesize auth middleware using AWS_KEY=${dummyAwsKey}`,
     });
 
     // Wait microtask for async event propagation

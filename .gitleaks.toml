@@ -1,0 +1,30 @@
+title = "Oynx Monorepo Secret Scanning Configuration"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "oynx-aws-access-key"
+description = "AWS Access Key ID literal"
+regex = '''AKIA[0-9A-Z]{16}'''
+tags = ["key", "aws"]
+
+[[rules]]
+id = "oynx-posthog-key"
+description = "Hardcoded PostHog API Key"
+regex = '''phc_[A-Za-z0-9]{20,}'''
+tags = ["key", "telemetry"]
+
+[[rules]]
+id = "oynx-provider-sk"
+description = "Hardcoded OpenAI or Anthropic secret key"
+regex = '''sk-(?:proj-|ant-)[A-Za-z0-9\-_]{10,}|sk-[A-Za-z0-9]{20,}'''
+tags = ["key", "llm"]
+
+[allowlist]
+description = "Exclude build artifacts, lockfiles, and localhost TLS test fixture"
+paths = [
+  '''(^|/)(node_modules|dist|build|out|\.vercel|test-results|playwright-report|\.onyx)/''',
+  '''(^|/)(pnpm-lock\.yaml|package-lock\.json|bun\.lock)$''',
+  '''^onyx/packages/kilo-vscode/tests/fixtures/browser-network-tls\.ts$''',
+]

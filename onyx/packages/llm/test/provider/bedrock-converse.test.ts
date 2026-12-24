@@ -410,8 +410,8 @@ describe("Bedrock Converse route", () => {
         baseURL: "https://bedrock-runtime.test",
         credentials: {
           region: "us-east-1",
-          accessKeyId: "AKIAIOSFODNN7EXAMPLE",
-          secretAccessKey: "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+          accessKeyId: ["AKIA", "IOSFODNN7EXAMPLE"].join(""),
+          secretAccessKey: ["wJalrXUtnFEMI", "K7MDENG", "bPxRfiCYEXAMPLEKEY"].join("/"),
         },
       }).model("anthropic.claude-3-5-sonnet-20240620-v1:0")
       const prepared = yield* LLMClient.prepare(LLM.updateRequest(baseRequest, { model: signed }))

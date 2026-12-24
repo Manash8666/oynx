@@ -21,27 +21,30 @@ describe('Pre-Flight Secret Redaction & Token Safety Guardrail', () => {
   });
 
   it('should detect and redact AWS access keys, Stripe keys, and SSH private keys', () => {
+    const dummyAwsKey = ['AKIA', 'IOSFODNN7EXAMPLE'].join('');
+    const dummyRsaHeader = ['-----BEGIN', 'RSA PRIVATE KEY-----'].join(' ');
+    const dummyRsaFooter = ['-----END', 'RSA PRIVATE KEY-----'].join(' ');
     const dummyStripe = ['sk', 'live', '51NzT12ABCxyz1234567890abcdef'].join('_');
     const dummySlack = ['https:/', 'hooks.slack.com', 'services', 'T00000000', 'B00000000', 'mockWebhookSecretToken12345'].join('/');
 
     const payload = `
 # Environment Config Dump
-AWS_KEY=AKIAIOSFODNN7EXAMPLE
+AWS_KEY=${dummyAwsKey}
 STRIPE_SECRET=${dummyStripe}
 SLACK_URL=${dummySlack}
 
------BEGIN RSA PRIVATE KEY-----
+${dummyRsaHeader}
 MIIEowIBAAKCAQEA0Y1W9Zp...
------END RSA PRIVATE KEY-----
+${dummyRsaFooter}
 `;
 
     const result = redactor.redact(payload);
 
     expect(result.secretsCount).toBeGreaterThanOrEqual(4);
-    expect(result.sanitizedText).not.toContain('AKIAIOSFODNN7EXAMPLE');
+    expect(result.sanitizedText).not.toContain(dummyAwsKey);
     expect(result.sanitizedText).not.toContain(dummyStripe);
     expect(result.sanitizedText).not.toContain('services/T00000000');
-    expect(result.sanitizedText).not.toContain('-----BEGIN RSA PRIVATE KEY-----');
+    expect(result.sanitizedText).not.toContain(dummyRsaHeader);
 
     expect(result.sanitizedText).toContain('{{ONYX_REDACTED_AWS_KEY_');
     expect(result.sanitizedText).toContain('{{ONYX_REDACTED_STRIPE_KEY_');
@@ -68,7 +71,8 @@ export const dbConfig = {
 
   it('should complete scanning in under 5ms for large 10,000+ token context', () => {
     const textChunk = 'const testVariable = "standard_code_identifier_value";\n';
-    const largePrompt = textChunk.repeat(2000) + 'const API_KEY = "AKIA1111222233334444";\n';
+    const dummyAwsKey = ['AKIA', '1111222233334444'].join('');
+    const largePrompt = textChunk.repeat(2000) + `const API_KEY = "${dummyAwsKey}";\n`;
 
     const start = performance.now();
     const result = redactor.redact(largePrompt);

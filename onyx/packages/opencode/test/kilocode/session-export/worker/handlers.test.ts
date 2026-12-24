@@ -44,7 +44,8 @@ describe("handlers", () => {
   })
 
   test("scrubs sensitive content before writing", async () => {
-    const env = started("01J", { system: ["AKIAIOSFODNN7EXAMPLE"] })
+    const fakeAwsKey = ["AKIA", "IOSFODNN7EXAMPLE"].join("")
+    const env = started("01J", { system: [fakeAwsKey] })
     await handleEvent(env, { storage, chunker, scrubber: new Scrubber(), inlineThresholdBytes: 64 * 1024 })
     const rows = storage.pendingEvents({ now: 1000, limitBytes: 1_000_000 })
     const data = JSON.parse(rows[0].dataJson) as { input: { system: string[] } }

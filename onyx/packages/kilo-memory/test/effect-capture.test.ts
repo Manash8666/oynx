@@ -242,7 +242,7 @@ describe("MemoryCapture (fake ports)", () => {
         events.push(input.payload)
       })
 
-      const secret = "sk-abcdefghijklmnopqrstuvwxyz123456"
+      const secret = ["sk", "abcdefghijklmnopqrstuvwxyz123456"].join("-")
       const result = await run({
         root: t.root,
         session: session(view()),

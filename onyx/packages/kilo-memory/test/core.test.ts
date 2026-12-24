@@ -356,10 +356,11 @@ describe("memory core package", () => {
         ],
       })
       // A secret-like op is skipped (recorded), not thrown, so the sibling clean op still applies.
+      const fakeSecret = ["sk", "abcdefghijklmnopqrstuvwxyz"].join("-")
       const mixed = await Memory.apply({
         root: t.root,
         ops: [
-          { action: "add", key: "bad", text: "api_key=sk-abcdefghijklmnopqrstuvwxyz" },
+          { action: "add", key: "bad", text: `api_key=${fakeSecret}` },
           { action: "add", key: "safe_fact", text: "Memory ops keep applying past a secret op." },
         ],
       })
@@ -367,9 +368,9 @@ describe("memory core package", () => {
 
       expect(mixed.result.added).toBe(1)
       expect(mixed.result.skipped).toContainEqual({ reason: "secret", text: "[redacted]" })
-      expect(JSON.stringify(mixed.result.skipped)).not.toContain("sk-abcdefghijklmnopqrstuvwxyz")
+      expect(JSON.stringify(mixed.result.skipped)).not.toContain(fakeSecret)
       expect(shown.sources.project).toContain("safe_fact")
-      expect(shown.sources.project).not.toContain("sk-abcdefghijklmnopqrstuvwxyz")
+      expect(shown.sources.project).not.toContain(fakeSecret)
       expect(shown.sources.project.match(/repo_tests/g)?.length).toBe(1)
       expect(shown.index).toContain("repo_tests")
     })

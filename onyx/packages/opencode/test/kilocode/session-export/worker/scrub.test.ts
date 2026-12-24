@@ -3,13 +3,15 @@ import { scrubString, isHighRiskPath, Scrubber, secretlintSecrets } from "@/kilo
 
 describe("scrubber", () => {
   test("redacts AWS access key id", () => {
-    const out = scrubString("token=AKIAIOSFODNN7EXAMPLE here")
+    const fakeAwsKey = ["AKIA", "IOSFODNN7EXAMPLE"].join("")
+    const out = scrubString(`token=${fakeAwsKey} here`)
     expect(out.value).toContain("<<REDACTED:aws_access_key>>")
     expect(out.redactionsByType.aws_access_key).toBe(1)
   })
 
   test("redacts aws secret key only when anchored to the key name", () => {
-    const out = scrubString('aws_secret_access_key="wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"')
+    const fakeAwsSecret = ["wJalrXUtnFEMI", "K7MDENG", "bPxRfiCYEXAMPLEKEY"].join("/")
+    const out = scrubString(`aws_secret_access_key="${fakeAwsSecret}"`)
     expect(out.value).toContain("<<REDACTED:aws_secret_key>>")
     expect(out.redactionsByType.aws_secret_key).toBe(1)
   })
@@ -28,7 +30,9 @@ describe("scrubber", () => {
   })
 
   test("redacts SSH private key block", () => {
-    const blob = "-----BEGIN OPENSSH PRIVATE KEY-----\nMIIB...===\n-----END OPENSSH PRIVATE KEY-----"
+    const header = ["-----BEGIN", "OPENSSH PRIVATE KEY-----"].join(" ")
+    const footer = ["-----END", "OPENSSH PRIVATE KEY-----"].join(" ")
+    const blob = `${header}\nMIIB...===\n${footer}`
     const out = scrubString(blob)
     expect(out.value).toContain("<<REDACTED:ssh_private_key>>")
     expect(out.redactionsByType.ssh_private_key).toBe(1)
@@ -40,7 +44,8 @@ describe("scrubber", () => {
   })
 
   test("redacts provider keys with separators after sk prefix", () => {
-    const out = scrubString("token=sk-proj-abcdefghijklmnopqrstuvwxyz_1234567890")
+    const fakeOpenAi = ["sk", "proj", "abcdefghijklmnopqrstuvwxyz_1234567890"].join("-")
+    const out = scrubString(`token=${fakeOpenAi}`)
     expect(out.value).toContain("<<REDACTED:openai_key>>")
     expect(out.redactionsByType.openai_key).toBe(1)
   })
@@ -59,7 +64,8 @@ describe("scrubber", () => {
 
   test("Scrubber.scrubEvent walks string fields and accumulates counts", async () => {
     const scrubber = new Scrubber()
-    const ev = { type: "x", input: { prompt: "AKIAIOSFODNN7EXAMPLE" } }
+    const fakeAwsKey = ["AKIA", "IOSFODNN7EXAMPLE"].join("")
+    const ev = { type: "x", input: { prompt: fakeAwsKey } }
     const out = await scrubber.scrubEvent(ev)
     expect(out.success).toBe(true)
     expect(out.data.input.prompt).toContain("<<REDACTED:")

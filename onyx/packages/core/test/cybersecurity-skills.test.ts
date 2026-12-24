@@ -13,7 +13,8 @@ describe("Cybersecurity Agent Skills (Apache-2.0, MITRE & NIST Mapped)", () => {
   })
 
   test("should flag hardcoded API keys according to MITRE T1552 technique", () => {
-    const insecureCode = `const apiKey = "sk-ant-api03-abcdef123456789012345678901234567890";`
+    const syntheticKey = ["sk-ant", "api03", "abcdef123456789012345678901234567890"].join("-")
+    const insecureCode = `const apiKey = "${syntheticKey}";`
     const audit = CybersecuritySkillsEngine.evaluateCodeSecurity(insecureCode)
 
     expect(audit.isSecure).toBe(false)

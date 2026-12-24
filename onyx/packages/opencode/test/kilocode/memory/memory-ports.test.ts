@@ -227,12 +227,13 @@ describe("memory ports", () => {
         status: "modified" as const,
       },
     ] satisfies Snapshot.FileDiff[]
+    const fakeOpenAiKey = ["sk", "proj", "abcdefghijklmnopqrstuvwxyz1234567890"].join("-")
     const seen: string[] = []
     const messages = [
       user({
         sessionID,
         id: uid,
-        body: "remember the package test command with OPENAI_API_KEY=sk-proj-abcdefghijklmnopqrstuvwxyz1234567890",
+        body: `remember the package test command with OPENAI_API_KEY=${fakeOpenAiKey}`,
       }),
       assistant({
         sessionID,
@@ -260,7 +261,7 @@ describe("memory ports", () => {
             sessionID,
             messageID: shell,
             name: "bash",
-            command: "OPENAI_API_KEY=sk-proj-abcdefghijklmnopqrstuvwxyz1234567890 bun test",
+            command: `OPENAI_API_KEY=${fakeOpenAiKey} bun test`,
           }),
         ],
       }),
@@ -290,8 +291,8 @@ describe("memory ports", () => {
     })
     expect(view?.recent).toContain("Tool kilo_memory_recall completed")
     expect(view?.recent).toContain("command=[redacted]")
-    expect(view?.recent).not.toContain("sk-proj-abcdefghijklmnopqrstuvwxyz1234567890")
-    expect(view?.user).not.toContain("sk-proj-abcdefghijklmnopqrstuvwxyz1234567890")
+    expect(view?.recent).not.toContain(fakeOpenAiKey)
+    expect(view?.user).not.toContain(fakeOpenAiKey)
     expect(seen).toEqual([uid, recall, shell, final])
   })
 

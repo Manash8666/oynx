@@ -129,17 +129,18 @@ describe("memory capture parsing", () => {
   })
 
   test("redacts secrets in salvaged unsupported ops before they reach callers", () => {
+    const secret = ["sk", "abcdefghijklmnopqrstuvwxyz"].join("-")
     const parsed = salvageTyped(
-      `{"operations":[{"op":"not_a_real_op","key":"leak","value":"key is sk-abcdefghijklmnopqrstuvwxyz"}],"skipped":[]}`,
+      `{"operations":[{"op":"not_a_real_op","key":"leak","value":"key is ${secret}"}],"skipped":[]}`,
     )
 
     const salvaged = parsed.skipped.find((item) => item.reason === "unsupported")
     expect(salvaged?.text).toContain("[redacted]")
-    expect(JSON.stringify(parsed.skipped)).not.toContain("sk-abcdefghijklmnopqrstuvwxyz")
+    expect(JSON.stringify(parsed.skipped)).not.toContain(secret)
   })
 
   test("redacts secrets in model-emitted skips before they reach callers", () => {
-    const secret = "sk-abcdefghijklmnopqrstuvwxyz"
+    const secret = ["sk", "abcdefghijklmnopqrstuvwxyz"].join("-")
     const parsed = salvageTyped(
       `{"operations":[],"skipped":[{"reason":"unsupported","text":"model skipped ${secret}"}]}`,
     )
@@ -711,8 +712,8 @@ describe("memory capture parsing", () => {
   })
 
   test("redacts common secret token shapes", () => {
-    const github = "ghp_abcdefghijklmnopqrstuvwxyz1234567890"
-    const google = "AIzaabcdefghijklmnopqrstuvwxyz123456789"
+    const github = ["ghp", "abcdefghijklmnopqrstuvwxyz1234567890"].join("_")
+    const google = ["AIza", "abcdefghijklmnopqrstuvwxyz123456789"].join("")
     const jwt = "eyJabcdefghijklmnopqrstuvwxyz.eyJmnopqrstuvwxyz12345.signaturevalue12345"
     const bearer = "Bearer abcdefghijklmnopqrstuvwxyz123456"
     const text = [
@@ -813,8 +814,8 @@ describe("memory capture parsing", () => {
       "client_secret=super-secret-value",
       "refresh_token=abcdefghijklmnopqrstuvwxyz",
       "refresh_tokens: abcdefghijklmnopqrstuvwxyz",
-      "api_key=sk-abcdefghijklmnopqrstuvwxyz",
-      "api_keys=sk-abcdefghijklmnopqrstuvwxyz",
+      `api_key=${["sk", "abcdefghijklmnopqrstuvwxyz"].join("-")}`,
+      `api_keys=${["sk", "abcdefghijklmnopqrstuvwxyz"].join("-")}`,
       "credentials: abcdefghijklmnopqrstuvwxyz",
     ]
     for (const item of secrets) {

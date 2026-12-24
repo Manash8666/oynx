@@ -5,8 +5,8 @@ import { createHash } from "node:crypto"
 import { readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 
-const POSTHOG_API_KEY = "phc_GK2Pxl0HPj5ZPfwhLRjXrtdz8eD7e9MKnXiFrOqnB6z"
-const POSTHOG_HOST = "https://us.i.posthog.com"
+const POSTHOG_API_KEY = process.env.POSTHOG_API_KEY ?? ""
+const POSTHOG_HOST = process.env.POSTHOG_HOST ?? "https://us.i.posthog.com"
 
 export namespace Client {
   let client: PostHog | null = null
@@ -17,6 +17,10 @@ export namespace Client {
   export function init(dir = "") {
     directory = dir
     pending.clear()
+    if (!POSTHOG_API_KEY) {
+      client = null
+      return
+    }
     client = new PostHog(POSTHOG_API_KEY, {
       host: POSTHOG_HOST,
       disableGeoip: false,

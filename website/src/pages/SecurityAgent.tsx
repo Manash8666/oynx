@@ -74,7 +74,7 @@ export function handleFileRequest(req: Request, res: Response) {
         diff += '+ execFile("gzip", [targetPath]);\n'
       }
 
-      if (lower.includes('akiai') || lower.includes('aws_secret') || lower.includes('ghp_')) {
+      if (lower.includes('<your_aws_access_key_id>') || lower.includes('accesskeyid') || lower.includes('aws_secret') || lower.includes('secretaccesskey')) {
         score += 3.5
         cwes.push({
           cwe: 'CWE-798',
@@ -122,9 +122,9 @@ export function handleFileRequest(req: Request, res: Response) {
       setCode(`// Target: src/services/s3.ts
 export const s3Config = {
   region: "us-east-1",
-  // High Risk: Static credentials in repository
-  accessKeyId: "AKIAIOSFODNN7EXAMPLE",
-  secretAccessKey: "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+  // High Risk: Static credentials in repository (placeholder only)
+  accessKeyId: "<YOUR_AWS_ACCESS_KEY_ID>",
+  secretAccessKey: "<YOUR_AWS_SECRET_ACCESS_KEY>"
 };`)
     } else {
       setCode(`// Target: src/routes/download.ts (Hardened)
@@ -317,6 +317,62 @@ export function handleFileRequest(req: Request, res: Response) {
             <p className="text-xs text-zinc-400 leading-relaxed">
               Audit code on-premises. Because Onyx supports local LLMs and private VPC runners, security evaluations never leak proprietary source code to external servers.
             </p>
+          </div>
+        </div>
+
+        {/* Zero-Trust Local Runtime & Hardening Matrix */}
+        <div className="mt-8 p-6 sm:p-8 rounded-2xl bg-[#0c0e14] border border-white/[0.08] space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/[0.06] pb-4">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#d8ff38]">
+                IDE Runtime Hardening
+              </span>
+              <h2 className="text-xl font-bold text-white mt-1">
+                Zero-Trust Local Server &amp; Sandbox Architecture
+              </h2>
+            </div>
+            <span className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-zinc-300 self-start sm:self-auto">
+              Enforced in Core Runtime
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+            <div className="p-4 rounded-xl bg-black/40 border border-white/[0.06] space-y-1.5">
+              <div className="font-mono text-[#4ade80] font-semibold">Loopback + Anti-DNS Rebinding</div>
+              <p className="text-zinc-400 leading-relaxed">
+                Local daemons bind strictly to 127.0.0.1 and reject unrecognized Host or cross-origin headers before routing any request.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-black/40 border border-white/[0.06] space-y-1.5">
+              <div className="font-mono text-[#4ade80] font-semibold">CSWSH-Proof Ticketed PTYs</div>
+              <p className="text-zinc-400 leading-relaxed">
+                WebSocket terminals verify allowlisted origins, cryptographic session tokens, minimal scrubbed env vars, and idle timeouts.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-black/40 border border-white/[0.06] space-y-1.5">
+              <div className="font-mono text-[#4ade80] font-semibold">Shell-Free Tool Execution</div>
+              <p className="text-zinc-400 leading-relaxed">
+                Agent CLI &amp; terminal runners validate exact command tuples via non-shell process spawning instead of shell string interpolation.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-black/40 border border-white/[0.06] space-y-1.5">
+              <div className="font-mono text-[#4ade80] font-semibold">Worker-Isolated ShadowVm</div>
+              <p className="text-zinc-400 leading-relaxed">
+                Candidate code executes inside isolated worker_threads and stripped V8 VM contexts with enforced memory ceilings and hard timeouts.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-black/40 border border-white/[0.06] space-y-1.5">
+              <div className="font-mono text-[#4ade80] font-semibold">Canonical Path Confinement</div>
+              <p className="text-zinc-400 leading-relaxed">
+                Static routes and agent file reads enforce realpath containment within workspace roots and block dotfiles (.env, .git, keys).
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-black/40 border border-white/[0.06] space-y-1.5">
+              <div className="font-mono text-[#4ade80] font-semibold">Constant-Time Auth &amp; SSRF Guard</div>
+              <p className="text-zinc-400 leading-relaxed">
+                Cryptographic SHA-256 timingSafeEqual session checks paired with private-IP, loopback, and cloud-metadata SSRF blocking on BYOAI endpoints.
+              </p>
+            </div>
           </div>
         </div>
 
