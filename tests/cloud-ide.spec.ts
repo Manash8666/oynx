@@ -7,6 +7,7 @@ test.describe('Onyx Cloud IDE - Autonomous Workbench & Claude UI Integration', (
     await page.route('**/*', (route) => {
       const url = route.request().url()
       if (
+        url.startsWith(CONSOLE_BASE_URL) ||
         url.startsWith('http://127.0.0.1') ||
         url.startsWith('http://localhost') ||
         url.startsWith('data:') ||
