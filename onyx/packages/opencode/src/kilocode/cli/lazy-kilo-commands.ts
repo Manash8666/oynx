@@ -77,3 +77,9 @@ export const UnslopCommand = lazy({
   describe: "audit or auto-refactor UI code and prose using the 4-repo Unslop Craft engine",
   load: async () => (await import("@/kilocode/cli/cmd/unslop")).UnslopCommand,
 })
+
+export const PentagiCommand = lazy({
+  command: "pentagi <target>",
+  describe: "run authorized PentAGI AppSec audit & auto-remediation on local workspace targets",
+  load: async () => (await import("@/kilocode/cli/cmd/pentagi")).PentagiCommand,
+})

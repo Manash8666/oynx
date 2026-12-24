@@ -9,6 +9,7 @@ const CORE_UI_ROUTES = [
   { path: '/dashboard', expectedSelector: 'nav, [role="navigation"], main' },
   { path: '/settings', expectedSelector: 'h1, h2, form' },
   { path: '/what-is-onyx', expectedSelector: '#root, main, section' },
+  { path: '/seo-suite', expectedSelector: 'h1, main' },
 ];
 
 const CORE_API_ENDPOINTS = [
@@ -211,5 +212,15 @@ test.describe('End-to-End Client-to-Backend State Mutation', () => {
 
     // 4. Verify clean output diff view appears with score improvement
     await expect(page.locator('text=Refactored via 9-Pass Craft Engine')).toBeVisible();
+  });
+
+  test('Global SEO & GEO Workbench (/seo-suite) audits oynx.si routes and generates JSON-LD pack', async ({ page }) => {
+    await page.goto('/seo-suite');
+    await expect(page.locator('h1')).toContainText('Global SEO & GEO Workbench');
+    await expect(page.getByText('Technical SEO', { exact: true })).toBeVisible();
+    await expect(page.getByText('AI Search (GEO)', { exact: true })).toBeVisible();
+
+    await page.locator('button:has-text("/security-agent")').first().click();
+    await expect(page.locator('pre').first()).toContainText('https://oynx.si/security-agent');
   });
 });

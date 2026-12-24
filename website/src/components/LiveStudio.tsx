@@ -22,11 +22,12 @@ export class OnyxAuthProvider {
 }`;
 
 import React, { useState, useRef, useEffect } from 'react'
-import { Terminal, Cpu, Sparkles, Shield, Send, CheckCircle2, RotateCcw, Code2, ExternalLink, Bot, Play, Folder, FolderOpen, FileCode, FileText } from 'lucide-react'
+import { Terminal, Cpu, Sparkles, Shield, Send, CheckCircle2, RotateCcw, Code2, ExternalLink, Bot, Play, Folder, FolderOpen, FileCode, FileText, Globe } from 'lucide-react'
 import { UnslopTool } from './UnslopTool'
+import { auditSeoAndGeo } from '../lib/seo-suite'
 
 export const LiveStudio: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'cloud-ide' | 'terminal' | 'unslop' | 'models' | 'canvas' | 'legal'>('cloud-ide')
+  const [activeTab, setActiveTab] = useState<'cloud-ide' | 'terminal' | 'unslop' | 'seo' | 'models' | 'canvas' | 'legal'>('cloud-ide')
   const [mobileStudioView, setMobileStudioView] = useState<'editor' | 'agent'>('editor')
   const [studioRole, setStudioRole] = useState<'generation' | 'qa' | 'code_review' | 'bug_fixing' | 'live_testing'>('qa')
   const [studioLang, setStudioLang] = useState<'typescript' | 'python' | 'rust' | 'go'>('typescript')
@@ -243,6 +244,17 @@ export const LiveStudio: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5" />
             <span>Unslop Tool</span>
             <span className="text-[10px] bg-[#d8ff38]/20 text-[#d8ff38] px-1.5 py-0.5 rounded font-mono font-medium">New</span>
+          </button>
+          <button
+            onClick={() => setActiveTab('seo')}
+            className={`px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg font-mono-code text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition-all shrink-0 ${
+              activeTab === 'seo'
+                ? 'btn-volt'
+                : 'text-zinc-400 hover:text-white'
+            }`}
+          >
+            <Globe className="w-3.5 h-3.5" />
+            <span>SEO &amp; GEO</span>
           </button>
           <button
             onClick={() => setActiveTab('models')}
@@ -621,6 +633,59 @@ export const LiveStudio: React.FC = () => {
           {activeTab === 'unslop' && (
             <UnslopTool />
           )}
+
+          {/* Tab: Global SEO & GEO Workbench (everyinfra/seo-skills) */}
+          {activeTab === 'seo' && (() => {
+            const seoReport = auditSeoAndGeo({
+              title: 'Onyx — Autonomous AI Engineering IDE with AST Verification',
+              description:
+                'Onyx compiles and verifies code through 37 embedded Tree-Sitter grammars before writing to disk. Open-source core with local GPU inference and isolated cloud microVMs.',
+              url: 'https://oynx.si/',
+              h1: 'Autonomous AI Engineering Platform',
+              bodyCopy: '37 Tree-Sitter grammars, 100% customer IP ownership, zero markup BYOAI, PentAGI AppSec.',
+              hasSchemaJsonLd: true,
+              hasLlmsTxt: true,
+              hasHreflang: true,
+              market: 'en-US',
+            })
+            return (
+              <div className="space-y-4">
+                <div className="text-xs font-mono-code text-zinc-400 pb-3 border-b border-white/[0.08] flex flex-wrap justify-between gap-2">
+                  <span>everyinfra/seo-skills (Apache-2.0) · Onyx SEO &amp; GEO Engine</span>
+                  <span className="text-[#4ade80]">Combined Score: {seoReport.combinedScore}/100</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono-code text-xs">
+                  <div className="p-3.5 rounded-xl bg-anthracite-surface border border-white/[0.08]">
+                    <div className="text-zinc-500 text-[11px]">Technical SEO</div>
+                    <div className="text-xl font-bold text-[#4ade80] mt-1">{seoReport.seoScore}/100</div>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-anthracite-surface border border-white/[0.08]">
+                    <div className="text-zinc-500 text-[11px]">AI Search (GEO)</div>
+                    <div className="text-xl font-bold text-[#d8ff38] mt-1">{seoReport.geoScore}/100</div>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-anthracite-surface border border-white/[0.08]">
+                    <div className="text-zinc-500 text-[11px]">Active Checks</div>
+                    <div className="text-xl font-bold text-white mt-1">{seoReport.checks.filter((c) => c.passed).length}/{seoReport.checks.length} Passed</div>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono-code">
+                  {seoReport.checks.slice(0, 6).map((chk) => (
+                    <div key={chk.id} className="p-3 rounded-lg bg-black/40 border border-white/[0.06] flex items-center justify-between gap-2">
+                      <span className="text-zinc-300 truncate">{chk.label}</span>
+                      <span className={chk.passed ? 'text-[#4ade80]' : 'text-amber-400'}>{chk.passed ? 'PASS' : 'WARN'}</span>
+                    </div>
+                  ))}
+                </div>
+                <a
+                  href="/seo-suite"
+                  className="w-full py-3 rounded-xl btn-volt font-mono-code text-xs font-semibold flex items-center justify-center gap-2"
+                >
+                  <span>Open Full Interactive SEO &amp; GEO Workbench</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            )
+          })()}
 
           {/* Tab 2: Models */}
           {activeTab === 'models' && (

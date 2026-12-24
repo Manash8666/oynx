@@ -2,6 +2,8 @@ import { Component, createSignal, createEffect, onMount, onCleanup, For, Show } 
 import "../../styles/desktop-ide.css"
 import { UnslopTool } from "../../components/UnslopTool"
 import { refactorSlop } from "../../lib/unslop"
+import { PentagiAppSecTool } from "../../components/PentagiAppSecTool"
+import { autoRemediatePentagi } from "../../lib/pentagi-appsec"
 
 interface ProjectFile {
   path: string
@@ -121,9 +123,9 @@ export const DesktopIdeRoute: Component = () => {
 
   // Layout Panels Visibility
   const [leftSidebarVisible, setLeftSidebarVisible] = createSignal(true)
-  const [activeActivityTab, setActiveActivityTab] = createSignal<"explorer" | "search" | "git" | "debug" | "extensions" | "ast" | "unslop">("explorer")
+  const [activeActivityTab, setActiveActivityTab] = createSignal<"explorer" | "search" | "git" | "debug" | "extensions" | "ast" | "unslop" | "pentagi">("explorer")
   const [bottomPanelVisible, setBottomPanelVisible] = createSignal(true)
-  const [bottomTab, setBottomTab] = createSignal<"terminal" | "problems" | "output" | "debug" | "ports" | "unslop">("terminal")
+  const [bottomTab, setBottomTab] = createSignal<"terminal" | "problems" | "output" | "debug" | "ports" | "unslop" | "pentagi">("terminal")
   const [copilotVisible, setCopilotVisible] = createSignal(true)
 
   // Interactive Command Palette Modal
@@ -343,6 +345,19 @@ export const DesktopIdeRoute: Component = () => {
       setBottomTab("unslop")
       setBottomPanelVisible(true)
       setTerminalLogs(prev => [...prev, `[unslop:refactor] Applied ${res.diffsApplied} craft passes to ${activeFilePath()} (${res.initialScore} -> ${res.finalScore}/100)`])
+    }},
+    { id: "cmd-pentagi-audit", title: "PentAGI: Run Authorized Workspace AppSec Audit", category: "Security", shortcut: "Ctrl+Shift+B", action: () => {
+      setBottomTab("pentagi")
+      setBottomPanelVisible(true)
+      setTerminalLogs(prev => [...prev, `[pentagi:appsec] Audited ${activeFilePath()} across OWASP/CWE rules (Local Scope Only)`])
+    }},
+    { id: "cmd-pentagi-fix", title: "PentAGI: Auto-Remediate Security Findings", category: "Security", shortcut: "Ctrl+Alt+B", action: () => {
+      const res = autoRemediatePentagi(editorContent(), activeFilePath())
+      setEditorContent(res.patchedCode)
+      setFiles(prev => prev.map(f => f.path === activeFilePath() ? { ...f, content: res.patchedCode, modified: true } : f))
+      setBottomTab("pentagi")
+      setBottomPanelVisible(true)
+      setTerminalLogs(prev => [...prev, `[pentagi:patch] Applied ${res.remediationsApplied} security remediation(s) (${res.initialScore} -> ${res.finalScore}/100)`])
     }}
   ]
 
@@ -432,6 +447,13 @@ export const DesktopIdeRoute: Component = () => {
       if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'u') {
         e.preventDefault()
         commandList.find(c => c.id === 'cmd-unslop-fix')?.action()
+        return
+      }
+
+      // Ctrl+Shift+B: PentAGI Authorized AppSec Audit
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'b') {
+        e.preventDefault()
+        commandList.find(c => c.id === 'cmd-pentagi-audit')?.action()
         return
       }
 
@@ -632,6 +654,22 @@ export const DesktopIdeRoute: Component = () => {
             >
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#d8ff38" stroke-width="1.8">
                 <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class={`onyx-activity-btn ${activeActivityTab() === 'pentagi' && leftSidebarVisible() ? 'active' : ''}`}
+              onClick={() => {
+                setActiveActivityTab('pentagi')
+                setLeftSidebarVisible(true)
+                setBottomTab('pentagi')
+                setBottomPanelVisible(true)
+              }}
+              title="PentAGI Authorized AppSec Audit (Ctrl+Shift+B)"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4ade80" stroke-width="1.8">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
               </svg>
             </button>
           </div>
@@ -940,6 +978,13 @@ export const DesktopIdeRoute: Component = () => {
                   >
                     <span>Unslop Craft</span>
                   </button>
+                  <button
+                    type="button"
+                    class={`onyx-bottom-tab ${bottomTab() === 'pentagi' ? 'active' : ''}`}
+                    onClick={() => setBottomTab('pentagi')}
+                  >
+                    <span>PentAGI AppSec</span>
+                  </button>
                 </div>
 
                 <div class="onyx-bottom-actions">
@@ -1006,6 +1051,19 @@ export const DesktopIdeRoute: Component = () => {
                       setEditorContent(cleanCode)
                       setFiles(prev => prev.map(f => f.path === activeFilePath() ? { ...f, content: cleanCode, modified: true } : f))
                       setTerminalLogs(prev => [...prev, `[unslop] Refactored ${activeFilePath()} cleanly`])
+                    }}
+                  />
+                </Show>
+
+                <Show when={bottomTab() === 'pentagi'}>
+                  <PentagiAppSecTool
+                    compact={true}
+                    activeFileName={() => activeFilePath()}
+                    activeFileCode={() => editorContent()}
+                    onApplyToEditor={(patchedCode) => {
+                      setEditorContent(patchedCode)
+                      setFiles(prev => prev.map(f => f.path === activeFilePath() ? { ...f, content: patchedCode, modified: true } : f))
+                      setTerminalLogs(prev => [...prev, `[pentagi:appsec] Applied authorized security remediation to ${activeFilePath()}`])
                     }}
                   />
                 </Show>

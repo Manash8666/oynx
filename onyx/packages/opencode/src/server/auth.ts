@@ -3,6 +3,7 @@ export * as ServerAuth from "./auth"
 import { ConfigService } from "@/effect/config-service"
 import { Flag } from "@opencode-ai/core/flag/flag"
 import { Config as EffectConfig, Context, Option, Redacted } from "effect"
+import { createHash, timingSafeEqual } from "node:crypto"
 
 export type Credentials = {
   password?: string
@@ -25,11 +26,17 @@ export function required(config: Info) {
   return Option.isSome(config.password) && config.password.value !== ""
 }
 
+function constantTimeEqual(a: string, b: string): boolean {
+  const hashA = createHash("sha256").update(a, "utf8").digest()
+  const hashB = createHash("sha256").update(b, "utf8").digest()
+  return timingSafeEqual(hashA, hashB)
+}
+
 export function authorized(credentials: DecodedCredentials, config: Info) {
   return (
     Option.isSome(config.password) &&
-    credentials.username === config.username &&
-    Redacted.value(credentials.password) === config.password.value
+    constantTimeEqual(credentials.username, config.username) &&
+    constantTimeEqual(Redacted.value(credentials.password), config.password.value)
   )
 }
 

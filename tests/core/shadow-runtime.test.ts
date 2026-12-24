@@ -42,4 +42,16 @@ console.log(theme);
     expect(delta.scopeHeap).toBeDefined();
     expect(delta.tokenEstimate).toBeLessThan(400); // Strict <400 tokens invariant
   });
+
+  it('should block prototype escape attempts to access host process or env', async () => {
+    const escapeAttempt = `
+const hostProc = ({}).constructor.constructor('return typeof process !== "undefined" ? process : null')();
+if (hostProc) {
+  console.log("ESCAPED:" + Object.keys(hostProc.env || {}).length);
+}
+`;
+    const res = await vm.executeScript(escapeAttempt);
+    expect(res.success).toBe(false);
+    expect(res.stdout).not.toContain('ESCAPED:');
+  });
 });

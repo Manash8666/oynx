@@ -81,7 +81,7 @@ export namespace KiloCli {
     const { KiloLog } = await import("@/kilocode/log")
     await KiloLog.init()
 
-    const gateway = await import("@kilocode/kilo-gateway")
+    const gateway = await import("@oynx/gateway")
     if (!process.env[gateway.ENV_FEATURE])
       process.env[gateway.ENV_FEATURE] = process.argv.includes("serve") ? "unknown" : "cli"
     if (!process.env[gateway.ENV_VERSION]) process.env[gateway.ENV_VERSION] = InstallationVersion

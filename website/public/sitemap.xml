@@ -67,8 +67,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://oynx.si/colibri</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://oynx.si/seo-suite</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://oynx.si/pricing</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>

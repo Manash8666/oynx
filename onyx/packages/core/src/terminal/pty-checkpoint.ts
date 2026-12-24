@@ -1,3 +1,5 @@
+import { randomUUID } from "crypto"
+
 export interface ProcessGuardianEntry {
   readonly processId: number
   readonly command: string
@@ -35,6 +37,11 @@ export class PtyTerminalProcessGuardian {
   public terminateProcess(pid: number): boolean {
     const entry = this.activeProcesses.get(pid)
     if (!entry) return false
+    try {
+      process.kill(pid, "SIGTERM")
+    } catch {
+      // Process may already have exited
+    }
     this.activeProcesses.set(pid, { ...entry, status: "TERMINATED" })
     return true
   }
@@ -43,6 +50,11 @@ export class PtyTerminalProcessGuardian {
     let killed = 0
     for (const [pid, entry] of this.activeProcesses.entries()) {
       if (entry.status === "RUNNING") {
+        try {
+          process.kill(pid, "SIGTERM")
+        } catch {
+          // Process may already have exited
+        }
         this.activeProcesses.set(pid, { ...entry, status: "ABORTED" })
         killed++
       }
@@ -51,8 +63,10 @@ export class PtyTerminalProcessGuardian {
   }
 
   public stripAnsi(text: string): string {
-    // Strips ANSI escape sequences from terminal PTY outputs
-    return text.replace(/\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])/g, "")
+    // Strip CSI, OSC, and C0 escape sequences to prevent terminal escape injection
+    return text
+      .replace(/\x1B\][^\x07\x1B]*(?:\x07|\x1B\\)/g, "")
+      .replace(/\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])/g, "")
   }
 
   public getActiveCount(): number {
@@ -62,12 +76,17 @@ export class PtyTerminalProcessGuardian {
 
 export class AtomicGitCheckpointManager {
   private checkpoints: Map<string, CheckpointRecord> = new Map()
+  private readonly maxCheckpoints = 50
 
   /**
    * Captures an instant, zero-overhead checkpoint of files before agent modification.
    */
   public createCheckpoint(taskId: string, files: { path: string; content: string }[]): CheckpointRecord {
-    const id = `chk-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`
+    const id = `chk-${randomUUID()}`
+    if (this.checkpoints.size >= this.maxCheckpoints) {
+      const oldestKey = this.checkpoints.keys().next().value
+      if (oldestKey) this.checkpoints.delete(oldestKey)
+    }
     const record: CheckpointRecord = {
       checkpointId: id,
       taskId,

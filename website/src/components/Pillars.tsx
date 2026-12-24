@@ -32,7 +32,7 @@ export const Pillars: React.FC = () => {
       badge: 'Syntax guard',
       badgeClass: 'text-[#4ade80] bg-[#141720] border-white/[0.08]',
       icon: <ShieldCheck className="w-5 h-5 text-[#4ade80]" />,
-      specs: ['In-process 37-language Tree-Sitter parser', 'Line-level virtual hunk diff decorations', 'Secret scanner with Shannon entropy checks'],
+      specs: ['In-process 37-language Tree-Sitter parser', 'Constant-time auth & SSRF endpoint validation', 'Secret scanner with Shannon entropy checks'],
     },
     {
       number: '03',
@@ -46,13 +46,13 @@ export const Pillars: React.FC = () => {
     },
     {
       number: '04',
-      title: 'PTY terminal and shadow worktrees',
-      subtitle: 'Process supervision and rollback',
-      description: 'Supervised terminal session with interactive prompt traps and background shadow worktree isolation. Revert changes with one-click checkpoints.',
-      badge: 'Shadow worktrees',
+      title: 'Zero-trust runtime and shadow worktrees',
+      subtitle: 'Loopback isolation, PTY & VM boundary',
+      description: 'Binds strictly to 127.0.0.1 with Host/Origin anti-rebinding checks, CSWSH-proof WebSocket PTYs, worker-isolated ShadowVm threads, and root-confined workspace paths.',
+      badge: 'Zero-trust runtime',
       badgeClass: 'text-[#d8ff38] bg-[#141720] border-white/[0.08]',
       icon: <Undo2 className="w-5 h-5 text-[#d8ff38]" />,
-      specs: ['Interactive PTY terminal supervisor', 'Automatic git shadow worktree isolation', 'Deterministic SQLite state rollback'],
+      specs: ['Strict Host/Origin checks + ticketed PTY shell', 'Worker-isolated V8 ShadowVm with CPU/RAM limits', 'Shell-free argv execution & workspace path confinement'],
     },
     {
       number: '05',

@@ -31,11 +31,17 @@ import { LoginPage } from './pages/LoginPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { ColibriPage } from './pages/ColibriPage'
+import { SeoSuitePage } from './pages/SeoSuitePage'
+import { applyRouteSeoHead } from './lib/seo-suite'
 
 export const App: React.FC = () => {
   const [currentPath, setCurrentPath] = useState<string>(
     typeof window !== 'undefined' ? window.location.pathname.toLowerCase() : '/'
   )
+
+  useEffect(() => {
+    applyRouteSeoHead(currentPath)
+  }, [currentPath])
 
   useEffect(() => {
     const handleLocationChange = () => {
@@ -84,6 +90,7 @@ export const App: React.FC = () => {
     if (currentPath.startsWith('/dashboard')) return <DashboardPage />
     if (currentPath.startsWith('/settings')) return <SettingsPage />
     if (currentPath.startsWith('/colibri')) return <ColibriPage />
+    if (currentPath.startsWith('/seo-suite')) return <SeoSuitePage />
     if (currentPath.startsWith('/cloud-agent')) {
       if (typeof window !== 'undefined') window.location.href = 'https://app.oynx.si/cloud-agent'
       return null

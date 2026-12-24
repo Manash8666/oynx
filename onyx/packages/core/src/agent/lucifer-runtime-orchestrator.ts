@@ -7,12 +7,17 @@
  * run_command, git_diff), and Tree-Sitter AST Repo Map context.
  */
 
-import { execSync } from "child_process"
-import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from "fs"
-import { join, resolve, relative, extname } from "path"
+import { execSync, spawnSync } from "child_process"
+import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from "fs"
+import { join, resolve, relative, extname, sep } from "path"
 import { TreeSitterRepoMap } from "./tree-sitter-repo-map"
 import { OmniMcpGateway } from "./omni-mcp-gateway"
 import { ColibriLuciferEngine } from "./colibri-lucifer-engine"
+import {
+  buildSampleProjectSynthesis,
+  isSampleProjectPrompt,
+  type GeneratedProjectFile
+} from "../../../onyx-console/src/lib/sample-project"
 
 export interface DiffLine {
   type: "add" | "del" | "same"
@@ -87,6 +92,7 @@ export interface AgentInteractionResponse {
     additions?: number
     deletions?: number
   }
+  generatedFiles?: GeneratedProjectFile[]
   suggestions: Array<{
     label: string
     prompt?: string
@@ -322,10 +328,24 @@ export class LuciferRuntimeOrchestrator {
     try {
       switch (toolName) {
         case "read_file": {
-          const fullPath = resolve(this.workspaceRoot, args.path)
-          if (!existsSync(fullPath)) throw new Error(`File not found: ${args.path}`)
-          const content = readFileSync(fullPath, "utf-8")
-          result = { content, length: content.length, path: args.path }
+          const requestedPath = typeof args.path === "string" ? args.path.trim() : ""
+          if (!requestedPath) throw new Error("File path is required")
+          const rootReal = realpathSync(this.workspaceRoot)
+          const resolved = resolve(rootReal, requestedPath)
+          if (resolved !== rootReal && !resolved.startsWith(rootReal + sep)) {
+            throw new Error("ACCESS_DENIED: Path escapes workspace root")
+          }
+          const lowerRel = relative(rootReal, resolved).replace(/\\/g, "/").toLowerCase()
+          if (/(^|\/)(\.env|\.git\/|id_rsa)|(\.pem|\.key)$/i.test(lowerRel)) {
+            throw new Error("ACCESS_DENIED: Sensitive credential files cannot be read")
+          }
+          if (!existsSync(resolved)) throw new Error(`File not found: ${args.path}`)
+          const targetReal = realpathSync(resolved)
+          if (targetReal !== rootReal && !targetReal.startsWith(rootReal + sep)) {
+            throw new Error("ACCESS_DENIED: Symlink target escapes workspace root")
+          }
+          const content = readFileSync(targetReal, "utf-8")
+          result = { content, length: content.length, path: lowerRel }
           break
         }
 
@@ -347,15 +367,25 @@ export class LuciferRuntimeOrchestrator {
         }
 
         case "run_command": {
-          const safeCommands = ["git status", "git diff", "bun test", "npm test", "git log -n 5"]
-          const cmd = (args.command || "").trim()
-          const isAllowed = safeCommands.some(prefix => cmd.startsWith(prefix)) || cmd.startsWith("echo")
-
-          if (!isAllowed) {
-            result = { error: `Command '${cmd}' requires explicit approval in manual mode.` }
+          // Strict exact command tuple dispatch without shell interpolation
+          const SAFE_COMMAND_TUPLES: Record<string, [string, string[]]> = {
+            "git status": ["git", ["status", "--short"]],
+            "git diff": ["git", ["diff", "--stat"]],
+            "git log -n 5": ["git", ["log", "-n", "5", "--oneline"]],
+            "bun test": ["bun", ["test"]],
+          }
+          const cmd = (typeof args.command === "string" ? args.command : "").trim()
+          const tuple = SAFE_COMMAND_TUPLES[cmd]
+          if (!tuple) {
+            result = { error: `Command '${cmd}' is not on the non-shell execution allowlist.` }
           } else {
-            const out = execSync(cmd, { cwd: this.workspaceRoot, encoding: "utf-8", timeout: 8000 })
-            result = { stdout: out }
+            const proc = spawnSync(tuple[0], tuple[1], {
+              cwd: this.workspaceRoot,
+              encoding: "utf-8",
+              shell: false,
+              timeout: 8000,
+            })
+            result = { stdout: proc.stdout || "", stderr: proc.stderr || "", exitCode: proc.status ?? 1 }
           }
           break
         }
@@ -435,6 +465,7 @@ export class LuciferRuntimeOrchestrator {
       additions?: number
       deletions?: number
     } | undefined
+    let generatedFiles: GeneratedProjectFile[] | undefined
     let suggestions: Array<{ label: string; prompt?: string; action?: string }> = []
 
     if (isGreeting || isStatus) {
@@ -466,6 +497,24 @@ What are we working on right now? We can generate code, synthesize QA test suite
         { label: "🩹 Fix Active Bug", prompt: `Isolate and fix defect in active file` },
         { label: "🔄 Live Test & Heal", prompt: `Execute live test suite and self-heal any failures` }
       ]
+    } else if (role === "generation" && isSampleProjectPrompt(prompt)) {
+      const synth = buildSampleProjectSynthesis(
+        prompt,
+        tokenBudgetSpec.allocatedTokens,
+        tokenBudgetSpec.targetFramework,
+        tokenBudgetSpec.validationGuards
+      )
+      const diffResult = this.computeStructuredDiff("", synth.suggestedPatch.code)
+      suggestedPatch = {
+        ...synth.suggestedPatch,
+        structuredDiff: diffResult.diffLines,
+        additions: diffResult.additions,
+        deletions: 0
+      }
+      generatedFiles = synth.generatedFiles
+      reply = synth.reply
+      thought = synth.thought
+      suggestions = synth.suggestions
     } else if (isRepoMap) {
       const mapCall = this.executeTool("repo_map", { maxTokens: 1200 })
       toolCalls.push({ tool: "repo_map", args: { maxTokens: 1200 }, result: mapCall.result, durationMs: mapCall.durationMs })
@@ -909,6 +958,7 @@ You can review the inline diff in the **Monaco Diff Lens** below and click **Acc
       workspaceStatus: status,
       tokenBudgetSpec,
       suggestedPatch,
+      generatedFiles,
       suggestions
     }
   }
@@ -930,7 +980,7 @@ You can review the inline diff in the **Monaco Diff Lens** below and click **Acc
       try { entries = readdirSync(dir) } catch { return }
 
       for (const entry of entries) {
-        if (skipDirs.has(entry) || results.length >= maxResults) continue
+        if (skipDirs.has(entry) || /^\.env/i.test(entry) || /\.(pem|key)$/i.test(entry) || results.length >= maxResults) continue
         const full = join(dir, entry)
         try {
           const st = statSync(full)

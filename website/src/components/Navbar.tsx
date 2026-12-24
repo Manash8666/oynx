@@ -184,6 +184,7 @@ export const Navbar: React.FC = () => {
                         <a href="/code-reviewer" onClick={(e) => navigateTo('/code-reviewer', e)} className="hover:text-white transition-colors cursor-pointer">Code Reviewer</a>
                         <a href="/docs" onClick={(e) => navigateTo('/docs', e)} className="hover:text-white transition-colors cursor-pointer">VS Code Ext</a>
                         <a href="/security-agent" onClick={(e) => navigateTo('/security-agent', e)} className="hover:text-white transition-colors cursor-pointer">Security Agent</a>
+                        <a href="/seo-suite" onClick={(e) => navigateTo('/seo-suite', e)} className="hover:text-[#d8ff38] transition-colors cursor-pointer">SEO &amp; GEO Suite</a>
                         <a href="/docs" onClick={(e) => navigateTo('/docs', e)} className="hover:text-white transition-colors cursor-pointer">JetBrains Plugin</a>
                         <a href="/docs" onClick={(e) => navigateTo('/docs', e)} className="hover:text-white transition-colors cursor-pointer">CLI Manual</a>
                         <a href="https://app.oynx.si/cloud-agent" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors flex items-center gap-1">

@@ -14,7 +14,17 @@ export interface RenderedFrame {
   readonly viewportHeight: number
   readonly theme: "dark" | "light"
   readonly cspHeader: string
+  readonly sandboxAttribute: string
   readonly estimatedRenderBudgetMs: number
+}
+
+function escapeHtmlText(raw: string): string {
+  return raw
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;")
 }
 
 export class VisualStudioPreviewRenderer {
@@ -52,15 +62,16 @@ export class VisualStudioPreviewRenderer {
          </script>`
       : ""
 
-    const csp = "default-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com https://fonts.gstatic.com data:;"
+    const csp = "default-src 'none'; script-src https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: https:; connect-src 'none'; form-action 'none';"
+    const safeTitle = escapeHtmlText(options?.title ?? "Onyx Visual Studio Sandbox")
 
     const htmlDocument = `<!DOCTYPE html>
-<html lang="en" class="${theme}">
+<html lang="en" class="${theme === "light" ? "light" : "dark"}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="${csp}">
-  <title>${options?.title ?? "Onyx Visual Studio Sandbox"}</title>
+  <title>${safeTitle}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -83,6 +94,7 @@ export class VisualStudioPreviewRenderer {
       viewportHeight: height,
       theme,
       cspHeader: csp,
+      sandboxAttribute: "allow-scripts",
       estimatedRenderBudgetMs: 16, // 60fps target
     }
   }

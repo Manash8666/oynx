@@ -99,6 +99,21 @@ export const Battlecard: React.FC = () => {
       isHighlight: true,
     },
     {
+      name: 'Zero-Trust Localhost Runtime (DNS Rebinding, CSWSH & SSRF Guards)',
+      onyx: '127.0.0.1 + Host/Origin Allowlists + Ticketed PTY',
+      cursor: false,
+      windsurf: false,
+      copilot: false,
+      isHighlight: true,
+    },
+    {
+      name: 'Isolated Sandbox & Shell-Free Tool Execution',
+      onyx: 'Worker-Isolated V8 ShadowVm + Strict Argv Allowlist',
+      cursor: false,
+      windsurf: false,
+      copilot: false,
+    },
+    {
       name: 'In-Process Compiler Guard (Typecheck before write)',
       onyx: true,
       cursor: false,
