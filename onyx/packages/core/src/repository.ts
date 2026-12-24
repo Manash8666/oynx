@@ -1,6 +1,7 @@
 import path from "path"
 import { fileURLToPath } from "url"
 import { Schema } from "effect"
+import { readOynxEnv } from "./oynx/env"
 
 type BaseReference = {
   readonly host: string
@@ -172,7 +173,7 @@ function withSlash(input: string) {
 }
 
 function githubRemote(pathname: string) {
-  const base = process.env.KILO_REPO_CLONE_GITHUB_BASE_URL
+  const base = readOynxEnv("OYNX_REPO_CLONE_GITHUB_BASE_URL", "KILO_REPO_CLONE_GITHUB_BASE_URL")
   if (!base) return `https://github.com/${pathname}.git`
   return new URL(`${pathname}.git`, withSlash(base)).href
 }

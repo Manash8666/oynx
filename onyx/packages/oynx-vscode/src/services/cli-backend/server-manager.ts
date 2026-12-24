@@ -4,6 +4,7 @@ import * as crypto from "crypto"
 import * as fs from "fs"
 import * as path from "path"
 import * as vscode from "vscode"
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import { resolveLocalBwrapEnv, resolveTreeSitterEnv } from "./cli-resources"
 import { t } from "./i18n"
 import { ensureServerCwd, scanServerPort } from "./server-utils"
@@ -113,7 +114,7 @@ export class ServerManager {
       const localCli =
         this.context.extensionMode === vscode.ExtensionMode.Development ||
         fs.existsSync(path.join(this.context.extensionPath, "bin", ".cli-version"))
-      const bwrapEnv = process.env.KILO_BWRAP_PATH ? {} : resolveLocalBwrapEnv(this.context.extensionPath, localCli)
+      const bwrapEnv = readOynxEnv("OYNX_BWRAP_PATH", "KILO_BWRAP_PATH") ? {} : resolveLocalBwrapEnv(this.context.extensionPath, localCli)
       // TLS / corporate-proxy support:
       //   - Default NODE_USE_SYSTEM_CA=1 so the bundled Bun CLI trusts the OS
       //     trust store (Windows cert store, macOS keychain, Linux /etc/ssl).

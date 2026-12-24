@@ -4,6 +4,7 @@ import * as os from "os"
 import * as path from "path"
 import type { ChildProcess } from "child_process"
 import { exec, spawn } from "../util/process"
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 
 type Input = {
   requestId: string
@@ -307,7 +308,7 @@ async function resolveFFmpeg(): Promise<string> {
 
 async function findFFmpeg(): Promise<string> {
   const paths = [
-    process.env.KILO_FFMPEG_PATH,
+    readOynxEnv("OYNX_FFMPEG_PATH", "KILO_FFMPEG_PATH"),
     process.env.FFMPEG_PATH,
     bundledPath(),
     ...platformPaths(),
@@ -354,7 +355,7 @@ function platformPaths(): string[] {
 async function inputArgSets(bin: string): Promise<Args[]> {
   if (process.platform === "darwin") return [{ input: ["-f", "avfoundation", "-i", ":default"] }]
   if (process.platform === "linux") {
-    const device = process.env.KILO_FFMPEG_AUDIO_DEVICE
+    const device = readOynxEnv("OYNX_FFMPEG_AUDIO_DEVICE", "KILO_FFMPEG_AUDIO_DEVICE")
     if (device)
       return [
         { pipe: ["--target", device, "--format", "s16", "--rate", "16000", "--channels", "1", "-"], input: [] },
@@ -372,7 +373,7 @@ async function inputArgSets(bin: string): Promise<Args[]> {
 }
 
 async function windowsInputArgSets(bin: string): Promise<Args[]> {
-  const configured = process.env.KILO_FFMPEG_AUDIO_DEVICE
+  const configured = readOynxEnv("OYNX_FFMPEG_AUDIO_DEVICE", "KILO_FFMPEG_AUDIO_DEVICE")
   if (configured) return [{ input: ["-f", "dshow", "-i", `audio=${configured}`] }]
 
   const devices = await listDshowAudioDevices(bin)

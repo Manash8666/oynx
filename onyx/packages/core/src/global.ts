@@ -5,6 +5,7 @@ import os from "os"
 import { Context, Effect, Layer } from "effect"
 import { Flock } from "./util/flock"
 import { markNoIndex } from "./oynx/spotlight" // onyx_change
+import { readOynxEnv } from "./oynx/env"
 import { ensureRealDir, resolveState } from "./oynx/global" // onyx_change
 import { Flag } from "./flag/flag"
 import { makeGlobalNode } from "./effect/app-node"
@@ -29,7 +30,7 @@ const tmp = path.join(os.tmpdir(), app)
 
 const paths = {
   get home() {
-    return (process.env.KILO_TEST_HOME ?? os.homedir()).trim() // onyx_change — defensive trim, see above
+    return (readOynxEnv("OYNX_TEST_HOME", "KILO_TEST_HOME") ?? os.homedir()).trim() // onyx_change — defensive trim, see above
   },
   data,
   bin: path.join(cache, "bin"),

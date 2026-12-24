@@ -6,6 +6,7 @@ import { HttpClient, HttpClientRequest } from "effect/unstable/http"
 import { makeLocationNode } from "../effect/app-node"
 import { LayerNodePlatform } from "../effect/app-node-platform"
 import { truthy } from "../flag/flag"
+import { readOynxEnv } from "../oynx/env"
 import { InstallationVersion } from "../installation/version"
 import { PositiveInt } from "../schema"
 import { PermissionV2 } from "../permission"
@@ -72,10 +73,10 @@ export class ConfigService extends Context.Service<ConfigService, Config>()("@op
 /** Isolates the retained product environment contract from the generic tool implementation. */
 export const defaultConfigLayer = Layer.sync(ConfigService, () =>
   ConfigService.of({
-    provider:
-      process.env.KILO_WEBSEARCH_PROVIDER === "exa" || process.env.KILO_WEBSEARCH_PROVIDER === "parallel"
-        ? process.env.KILO_WEBSEARCH_PROVIDER
-        : undefined,
+    provider: (() => {
+      const value = readOynxEnv("OYNX_WEBSEARCH_PROVIDER", "KILO_WEBSEARCH_PROVIDER")
+      return value === "exa" || value === "parallel" ? value : undefined
+    })(),
     enableExa: truthy("KILO_EXPERIMENTAL") || truthy("KILO_ENABLE_EXA") || truthy("KILO_EXPERIMENTAL_EXA"),
     enableParallel: truthy("KILO_ENABLE_PARALLEL") || truthy("KILO_EXPERIMENTAL_PARALLEL"),
     exaApiKey: process.env.EXA_API_KEY,

@@ -1,6 +1,7 @@
 import { existsSync } from "fs"
 import * as os from "os"
 import * as path from "path"
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 
 export type Scope = "global" | "local"
 
@@ -67,8 +68,9 @@ export function globalFiles() {
     if (!existsSync(base)) return []
     return FILES.map((file) => row(path.join(base, file), SOURCES[dir])).filter((item) => item.exists)
   })
-  const env = process.env.KILO_CONFIG ? [row(process.env.KILO_CONFIG, "sourceEnvFile")] : []
-  const extra = process.env.KILO_CONFIG_DIR
+  const configFile = readOynxEnv("OYNX_CONFIG", "KILO_CONFIG")
+  const env = configFile ? [row(configFile, "sourceEnvFile")] : []
+  const extra = readOynxEnv("OYNX_CONFIG_DIR", "KILO_CONFIG_DIR")
   const dir = extra
     ? ensure(
         FILES.map((file) => row(path.join(extra, file), "sourceEnvDir")).filter((item) => item.exists),
@@ -76,7 +78,7 @@ export function globalFiles() {
         "sourceEnvDir",
       )
     : []
-  const virtual: Entry[] = process.env.KILO_CONFIG_CONTENT
+  const virtual: Entry[] = readOynxEnv("OYNX_CONFIG_CONTENT", "KILO_CONFIG_CONTENT")
     ? [
         {
           name: "KILO_CONFIG_CONTENT",
@@ -92,7 +94,7 @@ export function globalFiles() {
 }
 
 export function localFiles(root: string) {
-  const enabled = !process.env.KILO_DISABLE_PROJECT_CONFIG
+  const enabled = !readOynxEnv("OYNX_DISABLE_PROJECT_CONFIG", "KILO_DISABLE_PROJECT_CONFIG")
   const dirs = [path.join(root, ".kilo"), root, path.join(root, ".kilocode"), path.join(root, ".opencode")]
   const list = dirs.flatMap((dir) => FILES.map((file) => row(path.join(dir, file), localSource(root, dir), enabled)))
   return ensure(

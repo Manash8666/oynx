@@ -14,6 +14,7 @@ import { FSUtil } from "./fs-util"
 import { Global } from "./global"
 import { DataMigrationTable } from "./data-migration.sql"
 import path from "path"
+import { readOynxEnv } from "./oynx/env"
 import { parse as parseKiloAccounts } from "./oynx/credential-migration"
 import { isBusy } from "./oynx/sqlite-error"
 import { NonNegativeInt } from "./schema"
@@ -242,7 +243,7 @@ export const layer = Layer.effect(
     }
 
     // onyx_change start - process-local workspace credentials override host storage without being persisted
-    const content = process.env.KILO_AUTH_CONTENT
+    const content = readOynxEnv("OYNX_AUTH_CONTENT", "KILO_AUTH_CONTENT")
     const injected = yield* content === undefined
       ? Effect.succeed(new Map<Integration.ID, Info>())
       : Effect.try({
