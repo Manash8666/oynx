@@ -31,7 +31,7 @@ jobs:
               - '**'
               - '!.changeset/**'
               - '!.kilo/plans/**'
-              - '!packages/kilo-jetbrains/**'
+              - '!packages/oynx-jetbrains/**'
             jetbrains:
               - '**'
               - '!.changeset/**'
@@ -55,7 +55,7 @@ jobs:
 
       # onyx_change start
       - name: Run TypeScript typecheck
-        run: bun turbo typecheck --filter='!@kilocode/kilo-jetbrains'
+        run: bun turbo typecheck --filter='!@oynx/jetbrains'
 
       - name: Build Onyx Console
         run: bun turbo build --filter=@onyx/console
@@ -87,7 +87,7 @@ jobs:
 
       - name: Run JetBrains typecheck
         run: ./gradlew typecheck
-        working-directory: packages/kilo-jetbrains
+        working-directory: packages/oynx-jetbrains
 
   required:
     name: typecheck

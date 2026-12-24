@@ -74,7 +74,7 @@ jobs:
 
       - name: Run JetBrains unit tests
         run: bun script/test-ci.ts
-        working-directory: packages/kilo-jetbrains
+        working-directory: packages/oynx-jetbrains
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -82,7 +82,7 @@ jobs:
         if: always()
         uses: mikepenz/action-junit-report@bccf2e31636835cf0874589931c4116687171386 # v6.4.0
         with:
-          report_paths: packages/kilo-jetbrains/.artifacts/unit/junit.xml
+          report_paths: packages/oynx-jetbrains/.artifacts/unit/junit.xml
           check_name: "unit results (jetbrains)"
           detailed_summary: true
           include_time_in_summary: true
@@ -96,7 +96,7 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 7
-          path: packages/kilo-jetbrains/.artifacts/unit/junit.xml
+          path: packages/oynx-jetbrains/.artifacts/unit/junit.xml
 
   required:
     name: result

@@ -146,7 +146,7 @@ kilo run --auto "run tests and fix any failures"
 
 ### 贡献
 
-欢迎开发者、写作者以及所有人参与贡献。请先阅读 [Contributing Guide](/CONTRIBUTING.md)，了解环境设置、编码标准以及如何创建 Pull Request。VS Code 扩展和 CLI 的发布流程请参阅 [RELEASING.md](../RELEASING.md)，JetBrains 插件请参阅 [packages/kilo-jetbrains/RELEASING.md](../packages/kilo-jetbrains/RELEASING.md)。
+欢迎开发者、写作者以及所有人参与贡献。请先阅读 [Contributing Guide](/CONTRIBUTING.md)，了解环境设置、编码标准以及如何创建 Pull Request。VS Code 扩展和 CLI 的发布流程请参阅 [RELEASING.md](../RELEASING.md)，JetBrains 插件请参阅 [packages/oynx-jetbrains/RELEASING.md](../packages/oynx-jetbrains/RELEASING.md)。
 
 参与前请阅读我们的 [Code of Conduct](/CODE_OF_CONDUCT.md)。
 

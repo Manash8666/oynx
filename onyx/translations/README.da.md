@@ -146,7 +146,7 @@ For konfiguration og alt andet, se [dokumentationen](https://oynx.si/docs).
 
 ### Bidrag
 
-Bidrag er velkomne fra udviklere, forfattere og alle andre. Start med [Contributing Guide](/CONTRIBUTING.md) for miljøopsætning, kodestandarder og hvordan du åbner en pull request. Se [RELEASING.md](../RELEASING.md) for releaseprocessen for VS Code-udvidelsen og CLI'en, og [packages/kilo-jetbrains/RELEASING.md](../packages/kilo-jetbrains/RELEASING.md) for JetBrains-pluginet.
+Bidrag er velkomne fra udviklere, forfattere og alle andre. Start med [Contributing Guide](/CONTRIBUTING.md) for miljøopsætning, kodestandarder og hvordan du åbner en pull request. Se [RELEASING.md](../RELEASING.md) for releaseprocessen for VS Code-udvidelsen og CLI'en, og [packages/oynx-jetbrains/RELEASING.md](../packages/oynx-jetbrains/RELEASING.md) for JetBrains-pluginet.
 
 Læs venligst vores [Code of Conduct](/CODE_OF_CONDUCT.md), før du deltager.
 

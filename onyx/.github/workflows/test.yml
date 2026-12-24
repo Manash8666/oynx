@@ -47,7 +47,7 @@ jobs:
               - '**'
               - '!.changeset/**'
               - '!.kilo/plans/**'
-              - '!packages/kilo-jetbrains/**'
+              - '!packages/oynx-jetbrains/**'
               - '!packages/oynx-vscode/**'
               - '!packages/oynx-docs/**'
               - '!packages/extensions/zed/**'
@@ -184,7 +184,7 @@ jobs:
 
       - name: Run non-CLI unit tests
         if: matrix.settings.run && matrix.settings.packages
-        run: bun turbo test:ci --output-logs=errors-only --log-order=grouped --log-prefix=task --filter='!@kilocode/cli' --filter='!@kilocode/kilo-jetbrains'
+        run: bun turbo test:ci --output-logs=errors-only --log-order=grouped --log-prefix=task --filter='!@kilocode/cli' --filter='!@oynx/jetbrains'
         env:
           KILO_EXPERIMENTAL_DISABLE_FILEWATCHER: "true" # onyx_change - non-CLI tests use the watcher-free unit-test profile
 

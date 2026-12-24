@@ -76,7 +76,7 @@ updates:
           - "patch"
 
   - package-ecosystem: "gradle"
-    directory: "/packages/kilo-jetbrains"
+    directory: "/packages/oynx-jetbrains"
     schedule:
       interval: "weekly"
     cooldown:

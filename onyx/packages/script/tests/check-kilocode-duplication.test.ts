@@ -161,8 +161,8 @@ test(
         "packages/kilo-example/src/copy.d.ts": source,
         "packages/oynx-i18n/src/en.ts": source,
         "packages/oynx-docs/src/copy.ts": source,
-        "packages/kilo-jetbrains/src/first.ts": source,
-        "packages/kilo-jetbrains/src/second.tsx": source,
+        "packages/oynx-jetbrains/src/first.ts": source,
+        "packages/oynx-jetbrains/src/second.tsx": source,
         "packages/oynx-vscode/src/services/autocomplete/continuedev/copy.ts": source,
       },
       async (root) => {

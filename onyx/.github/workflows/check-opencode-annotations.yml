@@ -24,7 +24,7 @@ on:
       - "script/**"
       - "package.json"
       - "bun.lock"
-      - "!packages/kilo-jetbrains/**"
+      - "!packages/oynx-jetbrains/**"
   workflow_dispatch:
 
 jobs:

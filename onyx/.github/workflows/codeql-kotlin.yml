@@ -5,12 +5,12 @@ on:
   push:
     branches: ["main"]
     paths:
-      - "packages/kilo-jetbrains/**"
+      - "packages/oynx-jetbrains/**"
       - ".github/workflows/codeql-kotlin.yml"
   pull_request:
     branches: ["main"]
     paths:
-      - "packages/kilo-jetbrains/**"
+      - "packages/oynx-jetbrains/**"
       - ".github/workflows/codeql-kotlin.yml"
   schedule:
     - cron: "29 10 * * 5"
@@ -65,7 +65,7 @@ jobs:
       - name: Build Java/Kotlin
         shell: bash
         run: ./gradlew typecheck --rerun-tasks --no-build-cache
-        working-directory: packages/kilo-jetbrains
+        working-directory: packages/oynx-jetbrains
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
@@ -74,7 +74,7 @@ jobs:
       # evaluation and takes the runner down with it.
       - name: Stop Gradle and Kotlin daemons
         shell: bash
-        working-directory: packages/kilo-jetbrains
+        working-directory: packages/oynx-jetbrains
         run: |
           ./gradlew --stop || echo "gradlew --stop failed; continuing"
           pkill -f KotlinCompileDaemon || echo "no Kotlin compile daemon to stop"

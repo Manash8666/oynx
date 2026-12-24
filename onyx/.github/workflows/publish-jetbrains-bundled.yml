@@ -85,8 +85,8 @@ jobs:
 
       - name: Save reviewed release metadata
         run: |
-          cp packages/kilo-jetbrains/CHANGELOG.md "$RUNNER_TEMP/jetbrains-CHANGELOG.md"
-          cp packages/kilo-jetbrains/gradle.properties "$RUNNER_TEMP/jetbrains-gradle.properties"
+          cp packages/oynx-jetbrains/CHANGELOG.md "$RUNNER_TEMP/jetbrains-CHANGELOG.md"
+          cp packages/oynx-jetbrains/gradle.properties "$RUNNER_TEMP/jetbrains-gradle.properties"
 
       - name: Checkout release tag
         uses: actions/checkout@v6
@@ -96,8 +96,8 @@ jobs:
 
       - name: Restore reviewed release metadata
         run: |
-          cp "$RUNNER_TEMP/jetbrains-CHANGELOG.md" packages/kilo-jetbrains/CHANGELOG.md
-          cp "$RUNNER_TEMP/jetbrains-gradle.properties" packages/kilo-jetbrains/gradle.properties
+          cp "$RUNNER_TEMP/jetbrains-CHANGELOG.md" packages/oynx-jetbrains/CHANGELOG.md
+          cp "$RUNNER_TEMP/jetbrains-gradle.properties" packages/oynx-jetbrains/gradle.properties
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -154,7 +154,7 @@ jobs:
           JETBRAINS_PRIVATE_KEY: ${{ secrets.JETBRAINS_PRIVATE_KEY }}
 
       - name: Build signed bundled plugin
-        working-directory: packages/kilo-jetbrains
+        working-directory: packages/oynx-jetbrains
         run: |
           args=(
             -Pproduction=true
@@ -177,14 +177,14 @@ jobs:
       - name: Resolve bundled archive
         id: archive
         run: |
-          mapfile -t signed < <(compgen -G "packages/kilo-jetbrains/build/distributions/*-signed.zip")
+          mapfile -t signed < <(compgen -G "packages/oynx-jetbrains/build/distributions/*-signed.zip")
           if [[ "${#signed[@]}" -ne 1 ]]; then
             echo "Expected exactly one signed bundled JetBrains plugin ZIP, found ${#signed[@]}." >&2
             printf '%s\n' "${signed[@]}" >&2
             exit 1
           fi
           asset="kilo-code-${VERSION}-bundled.zip"
-          dest="packages/kilo-jetbrains/build/release/$asset"
+          dest="packages/oynx-jetbrains/build/release/$asset"
           mkdir -p "$(dirname "$dest")"
           cp "${signed[0]}" "$dest"
           echo "asset=$asset" >> "$GITHUB_OUTPUT"
@@ -204,7 +204,7 @@ jobs:
       - name: Restore published JetBrains SBOM manifest
         run: |
           set -euo pipefail
-          dir=packages/kilo-jetbrains/build/release
+          dir=packages/oynx-jetbrains/build/release
           mkdir -p "$dir"
           assets="$(gh release view "$TAG" --json assets --jq '.assets[].name' --repo "$GITHUB_REPOSITORY")"
           if ! grep -qx jetbrains-sbom-evidence.json <<<"$assets"; then
@@ -227,7 +227,7 @@ jobs:
       - name: Generate bundled plugin SBOM
         id: sbom
         run: |
-          bun packages/kilo-jetbrains/script/sbom.ts \
+          bun packages/oynx-jetbrains/script/sbom.ts \
             --zip "$ARCHIVE" \
             --variant bundled \
             --version "$VERSION" \
@@ -259,7 +259,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.validate.outputs.tag }}
           ARCHIVE: ${{ steps.archive.outputs.path }}
-          EVIDENCE: ${{ steps.sbom.outputs.sidecar }} packages/kilo-jetbrains/build/release/jetbrains-sbom-evidence.json packages/kilo-jetbrains/build/release/kilo-jetbrains-SHA256SUMS
+          EVIDENCE: ${{ steps.sbom.outputs.sidecar }} packages/oynx-jetbrains/build/release/jetbrains-sbom-evidence.json packages/oynx-jetbrains/build/release/kilo-jetbrains-SHA256SUMS
 
       - name: Resolve bundled asset URL
         id: asset
@@ -363,10 +363,10 @@ jobs:
         with:
           name: kilo-jetbrains-bundled-${{ needs.validate.outputs.version }}
           path: |
-            packages/kilo-jetbrains/build/release/*.zip
-            packages/kilo-jetbrains/build/release/*.cdx.json
-            packages/kilo-jetbrains/build/release/jetbrains-sbom-evidence.json
-            packages/kilo-jetbrains/build/release/kilo-jetbrains-SHA256SUMS
+            packages/oynx-jetbrains/build/release/*.zip
+            packages/oynx-jetbrains/build/release/*.cdx.json
+            packages/oynx-jetbrains/build/release/jetbrains-sbom-evidence.json
+            packages/oynx-jetbrains/build/release/kilo-jetbrains-SHA256SUMS
             pages/jetbrains/updatePlugins.xml
           if-no-files-found: ignore
 

@@ -233,10 +233,6 @@
         "@typescript/native-preview": "catalog:",
       },
     },
-    "packages/kilo-jetbrains": {
-      "name": "@kilocode/kilo-jetbrains",
-      "version": "7.8.15",
-    },
     "packages/llm": {
       "name": "@opencode-ai/llm",
       "version": "7.8.22",
@@ -553,6 +549,10 @@
         "@typescript/native-preview": "catalog:",
         "typescript": "catalog:",
       },
+    },
+    "packages/oynx-jetbrains": {
+      "name": "@oynx/jetbrains",
+      "version": "7.8.15",
     },
     "packages/oynx-memory": {
       "name": "@oynx/memory",
@@ -1704,8 +1704,6 @@
 
     "@jsdevtools/ono": ["@jsdevtools/ono@7.1.3", "", {}, "sha512-4JQNk+3mVzK3xh2rqd6RB4J46qUR19azEHBneZyTZM+c456qOrbbM/5xcR8huNCCcbVt7+UmizG6GuUvPvKUYg=="],
 
-    "@kilocode/kilo-jetbrains": ["@kilocode/kilo-jetbrains@workspace:packages/kilo-jetbrains"],
-
     "@kilocode/plugin": ["@kilocode/plugin@workspace:packages/plugin"],
 
     "@kilocode/plugin-atomic-chat": ["@kilocode/plugin-atomic-chat@workspace:packages/plugin-atomic-chat"],
@@ -2143,6 +2141,8 @@
     "@oynx/i18n": ["@oynx/i18n@workspace:packages/oynx-i18n"],
 
     "@oynx/indexing": ["@oynx/indexing@workspace:packages/oynx-indexing"],
+
+    "@oynx/jetbrains": ["@oynx/jetbrains@workspace:packages/oynx-jetbrains"],
 
     "@oynx/memory": ["@oynx/memory@workspace:packages/oynx-memory"],
 

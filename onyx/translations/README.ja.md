@@ -146,7 +146,7 @@ kilo run --auto "run tests and fix any failures"
 
 ### コントリビューション
 
-開発者、ライター、その他すべての方からのコントリビューションを歓迎します。環境設定、コーディング標準、pull request の作成方法については [Contributing Guide](/CONTRIBUTING.md) から始めてください。VS Code 拡張機能と CLI のリリース手順は [RELEASING.md](../RELEASING.md)、JetBrains プラグインについては [packages/kilo-jetbrains/RELEASING.md](../packages/kilo-jetbrains/RELEASING.md) を参照してください。
+開発者、ライター、その他すべての方からのコントリビューションを歓迎します。環境設定、コーディング標準、pull request の作成方法については [Contributing Guide](/CONTRIBUTING.md) から始めてください。VS Code 拡張機能と CLI のリリース手順は [RELEASING.md](../RELEASING.md)、JetBrains プラグインについては [packages/oynx-jetbrains/RELEASING.md](../packages/oynx-jetbrains/RELEASING.md) を参照してください。
 
 参加する前に [Code of Conduct](/CODE_OF_CONDUCT.md) を確認してください。
 

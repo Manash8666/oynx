@@ -146,7 +146,7 @@ kilo run --auto "run tests and fix any failures"
 
 ### Участь
 
-Ми вітаємо внески від розробників, авторів і всіх охочих. Почніть з [Contributing Guide](/CONTRIBUTING.md), щоб налаштувати середовище, ознайомитися зі стандартами коду та дізнатися, як відкрити pull request. Див. [RELEASING.md](../RELEASING.md) для процесу релізу розширення VS Code і CLI, а також [packages/kilo-jetbrains/RELEASING.md](../packages/kilo-jetbrains/RELEASING.md) для плагіна JetBrains.
+Ми вітаємо внески від розробників, авторів і всіх охочих. Почніть з [Contributing Guide](/CONTRIBUTING.md), щоб налаштувати середовище, ознайомитися зі стандартами коду та дізнатися, як відкрити pull request. Див. [RELEASING.md](../RELEASING.md) для процесу релізу розширення VS Code і CLI, а також [packages/oynx-jetbrains/RELEASING.md](../packages/oynx-jetbrains/RELEASING.md) для плагіна JetBrains.
 
 Перед участю прочитайте наш [Code of Conduct](/CODE_OF_CONDUCT.md).
 

@@ -8,7 +8,7 @@ import { apply } from "./kilocode/changeset-version" // onyx_change
 console.log("=== publishing ===\n")
 
 // onyx_change start - keep JetBrains CLI pin reviewable outside CLI release commits
-const jetbrainsPkg = fileURLToPath(new URL("../packages/kilo-jetbrains/package.json", import.meta.url))
+const jetbrainsPkg = fileURLToPath(new URL("../packages/oynx-jetbrains/package.json", import.meta.url))
 const jetbrainsPin = await Bun.file(jetbrainsPkg).text()
 // onyx_change end
 

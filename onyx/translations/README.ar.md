@@ -148,7 +148,7 @@ kilo run --auto "run tests and fix any failures"
 
 ### المساهمة
 
-نرحب بمساهمات المطورين والكتّاب والجميع. ابدأ بـ [Contributing Guide](/CONTRIBUTING.md) لإعداد البيئة ومعايير الكود وكيفية فتح pull request. راجع [RELEASING.md](../RELEASING.md) لعملية إصدار إضافة VS Code وCLI، و[packages/kilo-jetbrains/RELEASING.md](../packages/kilo-jetbrains/RELEASING.md) لإضافة JetBrains.
+نرحب بمساهمات المطورين والكتّاب والجميع. ابدأ بـ [Contributing Guide](/CONTRIBUTING.md) لإعداد البيئة ومعايير الكود وكيفية فتح pull request. راجع [RELEASING.md](../RELEASING.md) لعملية إصدار إضافة VS Code وCLI، و[packages/oynx-jetbrains/RELEASING.md](../packages/oynx-jetbrains/RELEASING.md) لإضافة JetBrains.
 
 يرجى قراءة [Code of Conduct](/CODE_OF_CONDUCT.md) قبل المشاركة.
 

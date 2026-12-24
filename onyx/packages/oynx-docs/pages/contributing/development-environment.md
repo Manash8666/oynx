@@ -18,7 +18,7 @@ Before you begin, make sure you have the following installed:
 1. **Git** - For version control
 2. **Bun `1.4.4`** - The exact official npm package is required for installing dependencies and running scripts
 3. **Visual Studio Code** - Our recommended IDE for development
-4. **Java 21** - Required only when running JetBrains plugin checks or repo-level checks that include `@kilocode/kilo-jetbrains`
+4. **Java 21** - Required only when running JetBrains plugin checks or repo-level checks that include `@oynx/jetbrains`
 
 ## Getting Started
 
@@ -80,7 +80,7 @@ The project is organized into several key packages:
 - **`packages/oynx-vscode/`** - VS Code extension, webview UI, Agent Manager, and extension packaging
 - **`packages/sdk/js/`** - Generated TypeScript SDK for the local server API
 - **`packages/oynx-docs/`** - Documentation site
-- **`packages/kilo-jetbrains/`** - JetBrains plugin
+- **`packages/oynx-jetbrains/`** - JetBrains plugin
 
 ## Development Workflow
 

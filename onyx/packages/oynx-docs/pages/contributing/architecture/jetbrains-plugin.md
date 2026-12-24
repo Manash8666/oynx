@@ -5,7 +5,7 @@ description: "Architecture of the Kilo JetBrains split-mode plugin"
 
 # JetBrains Plugin Architecture
 
-The JetBrains plugin (`packages/kilo-jetbrains/`) is a split-mode Swing client of [Onyx CLI runtime](/docs/contributing/architecture/cli-runtime). Frontend module renders IDE UI. Backend module owns project-local logic and one bundled `kilo serve` server. Shared module defines cross-process RPC contracts and serializable payloads.
+The JetBrains plugin (`packages/oynx-jetbrains/`) is a split-mode Swing client of [Onyx CLI runtime](/docs/contributing/architecture/cli-runtime). Frontend module renders IDE UI. Backend module owns project-local logic and one bundled `kilo serve` server. Shared module defines cross-process RPC contracts and serializable payloads.
 
 {% callout type="info" title="Scope" %}
 This page describes repository-defined plugin architecture and development checks. It does not claim Marketplace rollout state or remote-host deployment configuration.
@@ -126,7 +126,7 @@ Split mode changes path and UI assumptions:
 
 JetBrains Kotlin toolchain is Java 21. Gradle commands report missing or incompatible Java clearly; check Java only when diagnosing that failure mode.
 
-| Check | Command from `packages/kilo-jetbrains/` |
+| Check | Command from `packages/oynx-jetbrains/` |
 |---|---|
 | Typecheck | `./gradlew typecheck` |
 | Tests | `./gradlew test` |
@@ -140,7 +140,7 @@ Run `Plugin DevKit | Code | Frontend and Backend API Usage` inspection when movi
 
 ## Icon skill
 
-For plugin icon creation, modification, or review, use the `icon-jetbrains` skill at `.kilo/skills/icon-jetbrains/SKILL.md` together with `packages/kilo-jetbrains/AGENTS.md`. The skill covers IntelliJ New UI SVG roles, sizing, palette, dark variants, and icon validation guidance.
+For plugin icon creation, modification, or review, use the `icon-jetbrains` skill at `.kilo/skills/icon-jetbrains/SKILL.md` together with `packages/oynx-jetbrains/AGENTS.md`. The skill covers IntelliJ New UI SVG roles, sizing, palette, dark variants, and icon validation guidance.
 
 ## Source map
 
@@ -148,13 +148,13 @@ Paths below are relative to [`Manash8666/oynx`](https://github.com/Manash8666/oy
 
 | Concern | Source path |
 |---|---|
-| Split modules | `packages/kilo-jetbrains/settings.gradle.kts` and module XML descriptors |
-| Contributor constraints | `packages/kilo-jetbrains/AGENTS.md` and the `jetbrains-ui`/`jetbrains-session`/`jetbrains-arch`/`jetbrains-dev` skills under `.kilo/skills/` |
-| CLI lifecycle | `packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/cli/KiloBackendCliManager.kt` |
-| Connection recovery | `packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/app/KiloBackendConnectionService.kt` |
-| Workspace cache | `packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/workspace/KiloBackendWorkspaceManager.kt` |
-| Kotlin client generation | `packages/kilo-jetbrains/backend/build.gradle.kts` |
-| RPC contracts | `packages/kilo-jetbrains/shared/src/main/kotlin/ai/kilocode/rpc/` |
+| Split modules | `packages/oynx-jetbrains/settings.gradle.kts` and module XML descriptors |
+| Contributor constraints | `packages/oynx-jetbrains/AGENTS.md` and the `jetbrains-ui`/`jetbrains-session`/`jetbrains-arch`/`jetbrains-dev` skills under `.kilo/skills/` |
+| CLI lifecycle | `packages/oynx-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/cli/KiloBackendCliManager.kt` |
+| Connection recovery | `packages/oynx-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/app/KiloBackendConnectionService.kt` |
+| Workspace cache | `packages/oynx-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/workspace/KiloBackendWorkspaceManager.kt` |
+| Kotlin client generation | `packages/oynx-jetbrains/backend/build.gradle.kts` |
+| RPC contracts | `packages/oynx-jetbrains/shared/src/main/kotlin/ai/kilocode/rpc/` |
 
 ## Related pages
 

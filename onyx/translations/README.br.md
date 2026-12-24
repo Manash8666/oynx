@@ -146,7 +146,7 @@ Para configuração e todo o resto, consulte a [documentação](https://oynx.si/
 
 ### Contribuindo
 
-Contribuições são bem-vindas de desenvolvedores, escritores e qualquer pessoa. Comece pelo [Contributing Guide](/CONTRIBUTING.md) para configurar o ambiente, conhecer os padrões de código e abrir um pull request. Consulte [RELEASING.md](../RELEASING.md) para o processo de release da extensão VS Code e da CLI, e [packages/kilo-jetbrains/RELEASING.md](../packages/kilo-jetbrains/RELEASING.md) para o plugin JetBrains.
+Contribuições são bem-vindas de desenvolvedores, escritores e qualquer pessoa. Comece pelo [Contributing Guide](/CONTRIBUTING.md) para configurar o ambiente, conhecer os padrões de código e abrir um pull request. Consulte [RELEASING.md](../RELEASING.md) para o processo de release da extensão VS Code e da CLI, e [packages/oynx-jetbrains/RELEASING.md](../packages/oynx-jetbrains/RELEASING.md) para o plugin JetBrains.
 
 Leia nosso [Code of Conduct](/CODE_OF_CONDUCT.md) antes de participar.
 
