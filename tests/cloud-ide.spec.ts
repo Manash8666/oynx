@@ -1,8 +1,25 @@
 import { test, expect } from '@playwright/test'
 
-const CONSOLE_BASE_URL = process.env.CONSOLE_TEST_URL || 'https://app.oynx.si'
+const CONSOLE_BASE_URL = process.env.CONSOLE_TEST_URL || 'http://127.0.0.1:4173'
 
 test.describe('Onyx Cloud IDE - Autonomous Workbench & Claude UI Integration', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.route('**/*', (route) => {
+      const url = route.request().url()
+      if (
+        url.startsWith('http://127.0.0.1') ||
+        url.startsWith('http://localhost') ||
+        url.startsWith('data:') ||
+        url.startsWith('blob:')
+      ) {
+        return route.continue()
+      }
+      if (url.includes('/api/')) {
+        return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, offline: true }) })
+      }
+      return route.fulfill({ status: 200, contentType: 'text/plain', body: '' })
+    })
+  })
 
   test('Cloud IDE Hub renders "Back at it, Lucifer", prompt container, model and permission selectors', async ({ page }) => {
     await page.goto(`${CONSOLE_BASE_URL}/cloud-agent`, { waitUntil: 'networkidle' })
@@ -364,5 +381,74 @@ test.describe('Onyx Cloud IDE - Autonomous Workbench & Claude UI Integration', (
 
     await unslopPanel.locator('button:has-text("Auto-Unslop Code")').click()
     await expect(unslopPanel).toContainText('Refactored via 9-Pass Craft Engine')
+  })
+
+  test('Sample Project workflow builds 4-file SaaS Expense & Auth Rate-Limiter with AI codegen, tests, and Live Preview', async ({ page }) => {
+    await page.goto(`${CONSOLE_BASE_URL}/cloud-agent`, { waitUntil: 'networkidle' })
+
+    // Switch to Code Workspace -> Blank starter project
+    await page.locator('.cloud-ide-mode-btn:has-text("Code Workspace")').click()
+    await page.locator('.ide-explorer-col button:has-text("Blank")').click()
+    await expect(page.locator('.ide-explorer-col')).toContainText('index.ts')
+
+    // Prompt Agent Lucifer to synthesize full 4-file Sample Project
+    const promptInput = page.locator('.ide-agent-input')
+    await promptInput.fill('Build a SaaS Expense & Auth Rate-Limiter sample project with tests')
+    await page.locator('.ide-agent-prompt-bar button[type="submit"]').click()
+
+    const applyAllBtn = page.locator('.ide-agent-chat-list .onyx-apply-all-files-btn').first()
+    await expect(applyAllBtn).toBeVisible({ timeout: 15000 })
+    await applyAllBtn.click()
+
+    // Verify all 4 generated files appear in Explorer
+    const explorer = page.locator('.ide-explorer-col')
+    await expect(explorer).toContainText('src/lib/rateLimiter.ts')
+    await expect(explorer).toContainText('src/lib/expenseStore.ts')
+    await expect(explorer).toContainText('src/components/ExpenseGuardApp.tsx')
+    await expect(explorer).toContainText('tests/expense-guard.test.ts')
+
+    // Run project tests from integrated terminal
+    await page.locator('.ide-bottom-tab-btn:has-text("Terminal")').click()
+    const termInput = page.locator('.ide-terminal-input')
+    await termInput.fill('test')
+    await termInput.press('Enter')
+    await expect(page.locator('.ide-terminal-output')).toContainText(/PASS|2 passed/i, { timeout: 15000 })
+
+    // Switch to Live Preview and interact with generated Auth Rate-Limiter & Expense Ledger
+    await page.locator('.ide-bottom-tab-btn:has-text("Live Preview")').click()
+    const preview = page.locator('.onyx-live-preview-pane')
+    await expect(preview).toBeVisible()
+    await expect(preview).toContainText('Auth Rate-Limiter Guard')
+
+    const authBtn = preview.locator('.onyx-preview-auth-probe')
+    for (let i = 0; i < 6; i++) {
+      await authBtn.click()
+    }
+    await expect(preview).toContainText('HTTP 429')
+
+    await preview.locator('.onyx-preview-exp-title').fill('Client AI Pilot')
+    await preview.locator('.onyx-preview-exp-amount').fill('395')
+    await preview.locator('.onyx-preview-exp-submit').click()
+    await expect(preview).toContainText('Client AI Pilot')
+    await expect(preview).toContainText('$1000.00')
+  })
+
+  test('PentAGI Authorized AppSec engine audits and remediates workspace findings in Cloud IDE', async ({ page }) => {
+    await page.goto(`${CONSOLE_BASE_URL}/cloud-agent`, { waitUntil: 'networkidle' })
+
+    const pentagiCard = page.locator('.claude-quick-card:has-text("PentAGI Authorized AppSec")')
+    await expect(pentagiCard).toBeVisible()
+    await pentagiCard.click()
+
+    const panel = page.locator('.pentagi-appsec-panel')
+    await expect(panel).toBeVisible()
+    await expect(panel).toContainText('PentAGI Authorized AppSec Suite')
+    await expect(panel).toContainText('Scope: Local Workspace Only')
+
+    await page.locator('.ide-code-textarea').fill('const hdr = { "Access-Control-Allow-Origin": "*" }\n')
+    await expect(panel).toContainText('CWE-346')
+
+    await panel.locator('.pentagi-remediate-btn').click()
+    await expect(panel).toContainText('100/100')
   })
 })

@@ -1,11 +1,23 @@
 import { test, expect } from '@playwright/test'
 
-const CONSOLE_BASE_URL = process.env.CONSOLE_TEST_URL || 'https://app.oynx.si'
+const CONSOLE_BASE_URL = process.env.CONSOLE_TEST_URL || 'http://127.0.0.1:4173'
 
 test.describe('Onyx Desktop IDE UI · Luxury Obsidian & Electric Volt Experience', () => {
 
   test.beforeEach(async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
+    await page.route('**/*', (route) => {
+      const url = route.request().url()
+      if (
+        url.startsWith('http://127.0.0.1') ||
+        url.startsWith('http://localhost') ||
+        url.startsWith('data:') ||
+        url.startsWith('blob:')
+      ) {
+        return route.continue()
+      }
+      return route.fulfill({ status: 200, contentType: 'text/plain', body: '' })
+    })
   })
 
   test('Desktop Titlebar renders High-DPI menu, command palette center, and layout toggles', async ({ page }) => {
@@ -149,5 +161,23 @@ test.describe('Onyx Desktop IDE UI · Luxury Obsidian & Electric Volt Experience
     await page.locator('.onyx-titlebar-center').click()
     await page.fill('.onyx-palette-input', 'Unslop')
     await expect(page.locator('.onyx-palette-item').first()).toContainText('Audit Active File')
+  })
+
+  test('Desktop IDE includes PentAGI Authorized AppSec tab and Command Palette actions', async ({ page }) => {
+    await page.goto(`${CONSOLE_BASE_URL}/desktop-ide`, { waitUntil: 'networkidle' })
+
+    const pentagiTab = page.locator('.onyx-bottom-tab:has-text("PentAGI AppSec")')
+    await expect(pentagiTab).toBeVisible()
+    await pentagiTab.click()
+
+    const panel = page.locator('.pentagi-appsec-panel')
+    await expect(panel).toBeVisible()
+    await expect(panel).toContainText('PentAGI Authorized AppSec Suite')
+    await expect(panel).toContainText('Planner')
+    await expect(panel).toContainText('Auditor')
+
+    await page.locator('.onyx-titlebar-center').click()
+    await page.fill('.onyx-palette-input', 'PentAGI')
+    await expect(page.locator('.onyx-palette-item').first()).toContainText('PentAGI: Run Authorized Workspace AppSec Audit')
   })
 })
