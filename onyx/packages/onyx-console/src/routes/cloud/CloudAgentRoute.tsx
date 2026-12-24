@@ -2072,11 +2072,12 @@ startxref
 
     try {
       const isLocal = typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
-      const backendUrl = isLocal ? "http://localhost:3000" : ""
+      const backendUrl = isLocal ? `http://${window.location.hostname}:3000` : ""
       
       const res = await fetch(`${backendUrl}/api/v1/agent/interact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(4000),
         body: JSON.stringify({
           prompt: userObjective,
           activeFilePath: activeFilePath(),

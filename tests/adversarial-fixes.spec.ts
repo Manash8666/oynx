@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 test.describe('Adversarial Codebase Fixes & Upgrades (Google Antigravity Verification)', () => {
-  const BASE_URL = 'http://localhost:3000'
+  const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:3000'
 
   test('POST /api/v1/contact logs enterprise lead and returns reference ID', async ({ request }) => {
     const res = await request.post(`${BASE_URL}/api/v1/contact`, {

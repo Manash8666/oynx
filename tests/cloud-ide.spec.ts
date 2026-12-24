@@ -6,6 +6,13 @@ test.describe("Onyx Cloud IDE - Autonomous Workbench & Claude UI Integration", (
   test.beforeEach(async ({ page }) => {
     await page.route("**/*", (route) => {
       const url = route.request().url()
+      if (url.includes(":3000/api/v1/agent/interact")) {
+        return route.fulfill({
+          status: 503,
+          contentType: "application/json",
+          body: JSON.stringify({ ok: false, offline: true }),
+        })
+      }
       if (
         url.startsWith(CONSOLE_BASE_URL) ||
         url.startsWith("http://127.0.0.1") ||

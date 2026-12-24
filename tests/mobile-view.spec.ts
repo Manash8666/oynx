@@ -12,7 +12,7 @@ test.describe('Mobile Viewport & OpenGraph Asset Verification', () => {
 
   test('OpenGraph retina card is 1200x630, optimized, and replaces vaporwave meme', async ({ request }) => {
     // 1. Verify index.html references the v5 version-bumped professional banner
-    const res = await request.get('http://localhost:3000/');
+    const res = await request.get('/');
     const html = await res.text();
     expect(html).toContain('https://oynx.si/og.png?v=5');
     expect(html).toContain('property="og:image:width" content="1200"');
@@ -32,7 +32,7 @@ test.describe('Mobile Viewport & OpenGraph Asset Verification', () => {
   });
 
   test('Home page on 375px mobile viewport has zero horizontal scroll overflow', async ({ page }) => {
-    await page.goto('http://localhost:3000/', { waitUntil: 'networkidle' });
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
 
     const overflow = await page.evaluate(() => {
       return document.documentElement.scrollWidth <= document.documentElement.clientWidth;
@@ -58,7 +58,7 @@ test.describe('Mobile Viewport & OpenGraph Asset Verification', () => {
   });
 
   test('LiveStudio on mobile allows switching between Code Editor and Agent Lucifer', async ({ page }) => {
-    await page.goto('http://localhost:3000/#studio', { waitUntil: 'networkidle' });
+    await page.goto('/#studio', { waitUntil: 'domcontentloaded' });
 
     // Verify segmented control is visible on mobile inside studio
     const editorBtn = page.locator('#studio button:has-text("Code Editor")');
@@ -83,7 +83,7 @@ test.describe('Mobile Viewport & OpenGraph Asset Verification', () => {
   });
 
   test('Battlecard comparison table has sticky left Capability column', async ({ page }) => {
-    await page.goto('http://localhost:3000/#comparison', { waitUntil: 'networkidle' });
+    await page.goto('/#comparison', { waitUntil: 'domcontentloaded' });
 
     const capabilityHeader = page.locator('#comparison th:has-text("Capability")');
     await expect(capabilityHeader).toHaveClass(/sticky/);
@@ -92,7 +92,7 @@ test.describe('Mobile Viewport & OpenGraph Asset Verification', () => {
 
   test('VPC, Code Reviewer, and Security Agent subpages fit within 375px mobile screen', async ({ page }) => {
     for (const route of ['/vpc', '/code-reviewer', '/security-agent']) {
-      await page.goto(`http://localhost:3000${route}`, { waitUntil: 'networkidle' });
+      await page.goto(`${route}`, { waitUntil: 'domcontentloaded' });
       const noOverflow = await page.evaluate(() => {
         return document.documentElement.scrollWidth <= document.documentElement.clientWidth;
       });
