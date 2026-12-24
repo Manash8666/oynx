@@ -83,166 +83,35 @@ import { createAutoScroll } from "../hooks/create-auto-scroll"
 import { escapeHtml } from "../util/escape-html"
 import { buildHighlightedTextSegments, type HighlightSegment } from "./message-highlight"
 
-// Windows CLI tools (e.g. winget) use \r to overwrite progress bars in-place.
-// Without this, every progress frame renders as a separate visual line.
-function processCarriageReturns(input: string): string {
-  // Normalize \r\n to \n first so CRLF line endings aren't treated as overwrites
-  const normalized = input.replace(/\r\n/g, "\n")
-  return normalized
-    .split("\n")
-    .map((line) => {
-      if (!line.includes("\r")) return line
-      const parts = line.split("\r")
-      // A trailing \r produces an empty last segment — preserve the previous visible frame
-      const last = parts[parts.length - 1]
-      if (last !== "") return last
-      for (let i = parts.length - 2; i >= 0; i--) {
-        if (parts[i] !== "") return parts[i]
-      }
-      return ""
-    })
-    .join("\n")
-}
-
-interface Diagnostic {
-  range: {
-    start: { line: number; character: number }
-    end: { line: number; character: number }
-  }
-  message: string
-  severity?: number
-}
-
-type TodoView = {
-  mode?: "full" | "compact"
-  todos?: TodoItem[]
-  hiddenBefore?: number
-  hiddenAfter?: number
-}
-
-type TodoItem = Todo & {
-  changed?: boolean
-  done?: boolean
-  started?: boolean
-}
-
-function getDiagnostics(
-  diagnosticsByFile: Record<string, Diagnostic[]> | undefined,
-  filePath: string | undefined,
-): Diagnostic[] {
-  if (!diagnosticsByFile || !filePath) return []
-  const diagnostics = diagnosticsByFile[filePath] ?? []
-  return diagnostics.filter((d) => d.severity === 1).slice(0, 3)
-}
-
-/**
- * The host streams a provisional diff count while a write, edit, or
- * apply_patch runs, so the header counts up before the final diff exists. It
- * can differ from the final metadata and is replaced by it at completion.
- */
-function streamedChanges(
-  metadata: Record<string, any>,
-  pending: boolean,
-): { additions: number; deletions: number } | undefined {
-  if (!pending) return undefined
-  const changes = metadata?.streamChanges
-  if (!changes || typeof changes.additions !== "number" || typeof changes.deletions !== "number") return undefined
-  return changes
-}
-
-function DiagnosticsDisplay(props: { diagnostics: Diagnostic[] }): JSX.Element {
-  const i18n = useI18n()
-  return (
-    <Show when={props.diagnostics.length > 0}>
-      <div data-component="diagnostics">
-        <For each={props.diagnostics}>
-          {(diagnostic) => (
-            <div data-slot="diagnostic">
-              <span data-slot="diagnostic-label">{i18n.t("ui.messagePart.diagnostic.error")}</span>
-              <span data-slot="diagnostic-location">
-                [{diagnostic.range.start.line + 1}:{diagnostic.range.start.character + 1}]
-              </span>
-              <span data-slot="diagnostic-message">{diagnostic.message}</span>
-            </div>
-          )}
-        </For>
-      </div>
-    </Show>
-  )
-}
-
-export interface MessageFeedbackControls {
-  enabled?: boolean
-  rating?: "up" | "down"
-  onRate?: (rating: "up" | "down" | null) => void
-}
-
-export interface MessagePartProps {
-  part: PartType
-  message: MessageType
-  hideDetails?: boolean
-  defaultOpen?: boolean
-  /** True when this part contains the transcript search's current match —
-   * forces a collapsed tool/reasoning block open so the user can see the
-   * highlighted match without manually expanding it first. */
-  forceOpen?: boolean
-  /** How reasoning blocks render: expanded (open body), preview (capped
-   * scrolling viewport), or headline (header only until opened). */
-  reasoningDisplay?: ReasoningDisplay
-  /** True when the stream has moved past this reasoning part. Encrypted
-   * reasoning items hold every summary's `time.end` until the whole item
-   * finishes, so the caller settles finished summaries from the part order. */
-  settled?: boolean
-  showAssistantCopyPartID?: string | null
-  showTurnDiffSummary?: boolean
-  turnDiffSummary?: () => JSX.Element
-  animate?: boolean
-  working?: boolean
-  feedback?: MessageFeedbackControls
-  throughput?: JSX.Element
-  /** Finish time and duration for the turn, rendered inline in the assistant
-   * copy/feedback action row rather than on its own line. */
-  turnMeta?: JSX.Element
-  readonly?: boolean
-}
-
-export type PartComponent = Component<MessagePartProps>
+import type {
+  Diagnostic,
+  MessageFeedbackControls,
+  MessagePartProps,
+  PartComponent,
+  TodoItem,
+  TodoView,
+  ToolInfo,
+} from "./message-parts/types"
+export type { MessageFeedbackControls, MessagePartProps, PartComponent, ToolInfo }
+import {
+  agentTitle,
+  CONTEXT_GROUP_TOOLS,
+  getDiagnostics,
+  HIDDEN_TOOLS,
+  list,
+  processCarriageReturns,
+  relativizeProjectPath,
+  streamedChanges,
+  urls,
+} from "./message-parts/utils"
+export { relativizeProjectPath }
+import { DiagnosticsDisplay } from "./message-parts/diagnostics"
 
 export const PART_MAPPING: Record<string, PartComponent | undefined> = {}
-
-export function relativizeProjectPath(path: string, directory?: string) {
-  if (!path) return ""
-  if (!directory) return path
-  if (directory === "/") return path
-  if (directory === "\\") return path
-
-  // Windows workspaces arrive with mixed separators (e.g. `C:\Sources/`), so compare with `/` only
-  const target = path.replaceAll("\\", "/")
-  const root = directory.replaceAll("\\", "/")
-  const trim = (value: string) => value.replace(/\/+$/, "")
-  if (trim(target) === trim(root)) return ""
-
-  const prefix = root.endsWith("/") ? root : root + "/"
-  if (!target.startsWith(prefix)) return path
-  return path.slice(directory.length)
-}
 
 function getDirectory(path: string | undefined) {
   const data = useData()
   return relativizeProjectPath(_getDirectory(path), data.directory)
-}
-
-import type { IconProps } from "./icon"
-
-export type ToolInfo = {
-  icon: IconProps["name"]
-  title: string
-  subtitle?: string
-}
-
-function agentTitle(i18n: UiI18n, type?: string) {
-  if (!type) return i18n.t("ui.tool.agent.default")
-  return i18n.t("ui.tool.agent", { type })
 }
 
 export function getToolInfo(tool: string, input: any = {}): ToolInfo {
@@ -356,25 +225,7 @@ export function getToolInfo(tool: string, input: any = {}): ToolInfo {
   }
 }
 
-function urls(text: string | undefined) {
-  if (!text) return []
-  const seen = new Set<string>()
-  return [...text.matchAll(/https?:\/\/[^\s<>"'`)\]]+/g)]
-    .map((item) => item[0].replace(/[),.;:!?]+$/g, ""))
-    .filter((item) => {
-      if (seen.has(item)) return false
-      seen.add(item)
-      return true
-    })
-}
 
-const CONTEXT_GROUP_TOOLS = new Set(["read", "glob", "grep", "list"])
-const HIDDEN_TOOLS = new Set(["todowrite", "todoread"])
-
-function list<T>(value: T[] | undefined | null, fallback: T[]) {
-  if (Array.isArray(value)) return value
-  return fallback
-}
 
 function createGroupOpenState() {
   const [state, setState] = createStore<Record<string, boolean>>({})
