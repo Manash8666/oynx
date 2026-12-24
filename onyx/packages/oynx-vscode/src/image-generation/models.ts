@@ -1,5 +1,5 @@
 import type { KiloConnectionService } from "../services/cli-backend/connection-service"
-import { getErrorMessage } from "../kilo-provider-utils"
+import { getErrorMessage } from "../oynx-provider-utils"
 
 const PATH = "/kilo/models/images"
 

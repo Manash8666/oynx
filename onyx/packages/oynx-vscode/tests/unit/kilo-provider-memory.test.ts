@@ -1,7 +1,7 @@
 import { describe, expect, it, spyOn } from "bun:test"
 import type { KiloClient } from "@kilocode/sdk/v2/client"
 import * as vscode from "vscode"
-import { OynxProviderMemory } from "../../src/kilo-provider/memory"
+import { OynxProviderMemory } from "../../src/oynx-provider/memory"
 
 function subject(client: KiloClient | undefined) {
   const posts: unknown[] = []

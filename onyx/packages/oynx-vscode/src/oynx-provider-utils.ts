@@ -2,17 +2,17 @@ import type { Session, Agent, Event, ProviderListResponse } from "@kilocode/sdk/
 import type { SyncPayload } from "./services/cli-backend/sdk-sse-adapter"
 import { prettifyError } from "zod/v4"
 import type { CloudSessionMessage, IndexingStatus } from "./services/cli-backend/types"
-import type { PartBatch, PartUpdate } from "./kilo-provider/session-stream-scheduler"
+import type { PartBatch, PartUpdate } from "./oynx-provider/session-stream-scheduler"
 import type { PartRemove } from "./shared/stream-messages"
 import {
   createSessionPageState,
   mergeSessions,
   type SessionPage,
   type SessionPageState,
-} from "./kilo-provider/session-page"
+} from "./oynx-provider/session-page"
 import * as path from "path"
 
-export { SessionStreamScheduler } from "./kilo-provider/session-stream-scheduler"
+export { SessionStreamScheduler } from "./oynx-provider/session-stream-scheduler"
 
 type SyncEventMessageUpdated = Extract<SyncPayload, { name: "message.updated.1" }>
 type SyncEventMessageRemoved = Extract<SyncPayload, { name: "message.removed.1" }>

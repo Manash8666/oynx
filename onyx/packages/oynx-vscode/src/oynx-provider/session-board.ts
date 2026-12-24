@@ -1,6 +1,6 @@
 import type { KiloClient, Session } from "@kilocode/sdk/v2/client"
 import type { ProjectRouteService } from "../agent-manager/project/route"
-import { getErrorMessage, sameDirectory } from "../kilo-provider-utils"
+import { getErrorMessage, sameDirectory } from "../oynx-provider-utils"
 import type {
   RequestSessionBoardMessage,
   ResetSessionBoardMessage,

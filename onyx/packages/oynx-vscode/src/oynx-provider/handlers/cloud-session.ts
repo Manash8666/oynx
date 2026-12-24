@@ -7,7 +7,7 @@
 
 import type { KiloClient, Session, TextPartInput, FilePartInput } from "@kilocode/sdk/v2/client"
 import type { CloudSessionData, EditorContext } from "../../services/cli-backend/types"
-import { getErrorMessage, sessionToWebview, mapCloudSessionMessageToWebviewMessage } from "../../kilo-provider-utils"
+import { getErrorMessage, sessionToWebview, mapCloudSessionMessageToWebviewMessage } from "../../oynx-provider-utils"
 import type { MessageFile } from "../message-files"
 import { type ReviewMessageData } from "../../shared/review-comments"
 import { feedbackMetadata, type BrowserFeedbackData } from "../../shared/browser-feedback"

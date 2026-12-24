@@ -1,7 +1,7 @@
 import type { KiloClient } from "@kilocode/sdk/v2/client"
 import type { ConnectionState } from "../services/cli-backend/connection-service"
 import type { SSEPayload } from "../services/cli-backend/sdk-sse-adapter"
-import { sameDirectory } from "../kilo-provider-utils"
+import { sameDirectory } from "../oynx-provider-utils"
 import type { LocalStats, WorktreeStats } from "./GitStatsPoller"
 import type { PRStatus } from "./types"
 import type { ManagedSession, WorktreeStateManager } from "./WorktreeStateManager"

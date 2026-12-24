@@ -1,5 +1,5 @@
 import type { KiloClient, SessionStatus } from "@kilocode/sdk/v2/client"
-import { sameDirectory } from "../kilo-provider-utils"
+import { sameDirectory } from "../oynx-provider-utils"
 
 export class SessionAbort {
   private active = new Map<string, Set<string>>()

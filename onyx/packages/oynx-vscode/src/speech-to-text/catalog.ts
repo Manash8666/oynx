@@ -1,5 +1,5 @@
 import type { KiloConnectionService } from "../services/cli-backend/connection-service"
-import { getErrorMessage } from "../kilo-provider-utils"
+import { getErrorMessage } from "../oynx-provider-utils"
 import { type SpeechToTextModelDef } from "./models"
 import { hasCustomSource, sourceHeaders, sourceUrl, type SpeechToTextSource } from "./source"
 

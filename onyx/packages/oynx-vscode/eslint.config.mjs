@@ -85,7 +85,7 @@ export default [
   },
   {
     files: [
-      "src/kilo-provider-utils.ts",
+      "src/oynx-provider-utils.ts",
       "src/services/autocomplete/continuedev/core/autocomplete/postprocessing/index.ts",
     ],
     rules: { complexity: ["error", 27] },

@@ -4,7 +4,7 @@ import {
   buildShortcutHintsSettingMessage,
   shortcutHints,
   watchShortcutHintsConfig,
-} from "../../src/kilo-provider/shortcut-hints-settings"
+} from "../../src/oynx-provider/shortcut-hints-settings"
 
 type Stub = {
   getConfiguration: (section?: string) => {

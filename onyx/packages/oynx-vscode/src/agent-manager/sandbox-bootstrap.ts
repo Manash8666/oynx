@@ -1,5 +1,5 @@
 import type { KiloClient } from "@kilocode/sdk/v2/client"
-import { sameDirectory } from "../kilo-provider-utils"
+import { sameDirectory } from "../oynx-provider-utils"
 
 type State = {
   directory: string

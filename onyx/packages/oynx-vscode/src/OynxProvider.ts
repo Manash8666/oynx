@@ -20,9 +20,9 @@ import { FileIgnoreController } from "./services/autocomplete/shims/FileIgnoreCo
 import { ChatTextAreaAutocomplete } from "./services/autocomplete/chat-autocomplete/ChatTextAreaAutocomplete"
 import { notebookUri } from "./services/autocomplete/continuedev/core/autocomplete/notebook"
 import { buildWebviewHtml, getWebviewFontSize, isCursorHost } from "./utils"
-import { saveImage } from "./kilo-provider/save-image"
-import { handleEditorAction } from "./kilo-provider/editor-actions"
-import { exportTranscript } from "./kilo-provider/export-transcript"
+import { saveImage } from "./oynx-provider/save-image"
+import { handleEditorAction } from "./oynx-provider/editor-actions"
+import { exportTranscript } from "./oynx-provider/export-transcript"
 import {
   TelemetryProxy,
   type TelemetryPropertiesProvider,
@@ -49,10 +49,10 @@ import {
   SessionStreamScheduler,
   buildSettingPath,
   type SessionRefreshContext,
-} from "./kilo-provider-utils"
+} from "./oynx-provider-utils"
 import { GitOps } from "./agent-manager/GitOps"
 import { GitStatsPoller, type LocalStats } from "./agent-manager/GitStatsPoller"
-import { removeMcp } from "./kilo-provider/remove-config-item"
+import { removeMcp } from "./oynx-provider/remove-config-item"
 import { MarketplaceService } from "./services/marketplace"
 import type { RemoteStatusService } from "./services/RemoteStatusService"
 import { resolveProjectDirectory } from "./project-directory"
@@ -65,62 +65,62 @@ import {
 } from "./services/browser-automation/chrome-setting"
 import { removeAgent } from "./services/agent-removal"
 import { normalize, type SSEPayload, type SyncPayload, type WirePayload } from "./services/cli-backend/sdk-sse-adapter"
-import { slimInfo, slimPart, slimParts } from "./kilo-provider/slim-metadata"
-import { ToolInputStream } from "./kilo-provider/tool-input-stream"
-import { handleSidebarWorktreeMessage } from "./kilo-provider/sidebar-worktree"
-import { parseMessageFiles, type MessageFile } from "./kilo-provider/message-files"
-import { renameSession } from "./kilo-provider/rename-session"
-import { handleFileSearch, type SearchRoot } from "./kilo-provider/file-search"
-import { handleSessionSearch } from "./kilo-provider/session-search"
-import { handleFilePicker } from "./kilo-provider/file-picker"
-import { watchFontSizeConfig } from "./kilo-provider/font-size"
+import { slimInfo, slimPart, slimParts } from "./oynx-provider/slim-metadata"
+import { ToolInputStream } from "./oynx-provider/tool-input-stream"
+import { handleSidebarWorktreeMessage } from "./oynx-provider/sidebar-worktree"
+import { parseMessageFiles, type MessageFile } from "./oynx-provider/message-files"
+import { renameSession } from "./oynx-provider/rename-session"
+import { handleFileSearch, type SearchRoot } from "./oynx-provider/file-search"
+import { handleSessionSearch } from "./oynx-provider/session-search"
+import { handleFilePicker } from "./oynx-provider/file-picker"
+import { watchFontSizeConfig } from "./oynx-provider/font-size"
 import { getTerminalContents } from "./services/terminal/context"
-import { disposeGitChangesTarget } from "./kilo-provider/git-changes-target"
-import { interceptMessage } from "./kilo-provider/git-changes-request"
-import { matchFollowup, recordFollowup, type Followup } from "./kilo-provider/followup-session"
-import { clearCommandsCache, loadCommands } from "./kilo-provider/commands"
-import { fetchMessagePage, MESSAGE_PAGE_LIMIT } from "./kilo-provider/message-page"
-import { createSessionPageState, fetchSessionPage } from "./kilo-provider/session-page"
-import { editPaths } from "./kilo-provider/session-edits"
+import { disposeGitChangesTarget } from "./oynx-provider/git-changes-target"
+import { interceptMessage } from "./oynx-provider/git-changes-request"
+import { matchFollowup, recordFollowup, type Followup } from "./oynx-provider/followup-session"
+import { clearCommandsCache, loadCommands } from "./oynx-provider/commands"
+import { fetchMessagePage, MESSAGE_PAGE_LIMIT } from "./oynx-provider/message-page"
+import { createSessionPageState, fetchSessionPage } from "./oynx-provider/session-page"
+import { editPaths } from "./oynx-provider/session-edits"
 import {
   dismissNotification,
   fetchAndSendNotifications as fetchNotifications,
   resetReadNotifications,
   type NotificationsContext,
   type NotificationsMessage,
-} from "./kilo-provider/notifications"
-import { childID } from "./kilo-provider/task-session"
-import { VisibleTaskStreams } from "./kilo-provider/visible-task-streams"
-import { handleNetworkEvent, clearNetworkWaits } from "./kilo-provider/network"
-import { SessionAbort } from "./kilo-provider/abort"
+} from "./oynx-provider/notifications"
+import { childID } from "./oynx-provider/task-session"
+import { VisibleTaskStreams } from "./oynx-provider/visible-task-streams"
+import { handleNetworkEvent, clearNetworkWaits } from "./oynx-provider/network"
+import { SessionAbort } from "./oynx-provider/abort"
 import {
   buildAutocompleteSettingsMessage,
   validAutocompleteSetting,
   watchAutocompleteConfig,
 } from "./services/autocomplete/settings"
-import { routeEarlyMessage } from "./kilo-provider/early-message"
-import * as Board from "./kilo-provider/session-board"
-import { handleModelUsageMessage } from "./kilo-provider/model-usage"
-import { handleForkSession } from "./kilo-provider/fork-session"
-import { openConfig } from "./kilo-provider/open-config"
+import { routeEarlyMessage } from "./oynx-provider/early-message"
+import * as Board from "./oynx-provider/session-board"
+import { handleModelUsageMessage } from "./oynx-provider/model-usage"
+import { handleForkSession } from "./oynx-provider/fork-session"
+import { openConfig } from "./oynx-provider/open-config"
 import {
   getWorkStylePayload,
   handleWorkStyleMessage,
   isWorkStyleSetting,
   watchWorkStyleConfig,
-} from "./kilo-provider/work-style"
-import * as McpOAuth from "./kilo-provider/mcp-oauth"
+} from "./oynx-provider/work-style"
+import * as McpOAuth from "./oynx-provider/mcp-oauth"
 import { mcpAuth } from "./services/mcp-auth"
 import { mcpRemoval } from "./services/mcp-removal"
 import { marketplaceBundles } from "./services/marketplace/bundles"
 import { retryable, backoff, MAX_RETRIES } from "./util/retry"
-import { hasGit } from "./kilo-provider/git-status"
+import { hasGit } from "./oynx-provider/git-status"
 import {
   handleRequestMigrationData,
   handleStartMigration,
   type MigrationContext,
   type MigrationSource,
-} from "./kilo-provider/handlers/migration"
+} from "./oynx-provider/handlers/migration"
 import type { MigrationSelections } from "./legacy-migration/legacy-types"
 import {
   handleLogin,
@@ -128,31 +128,31 @@ import {
   handleSetOrganization,
   handleRefreshProfile,
   type AuthContext,
-} from "./kilo-provider/handlers/auth"
+} from "./oynx-provider/handlers/auth"
 import {
   handleRequestCloudSessions,
   handleRequestCloudSessionData,
   handleImportAndSend,
   type CloudSessionContext,
-} from "./kilo-provider/handlers/cloud-session"
+} from "./oynx-provider/handlers/cloud-session"
 import {
   handlePermissionResponse,
   fetchAndSendPendingPermissions,
   type PermissionContext,
-} from "./kilo-provider/handlers/permission-handler"
+} from "./oynx-provider/handlers/permission-handler"
 import {
   handleQuestionReply,
   handleQuestionReject,
   fetchAndSendPendingQuestions,
-} from "./kilo-provider/handlers/question"
-import { fetchAndSendPendingSuggestions } from "./kilo-provider/handlers/suggestion"
-import { nativeTitle } from "./kilo-provider/native-tab-title"
+} from "./oynx-provider/handlers/question"
+import { fetchAndSendPendingSuggestions } from "./oynx-provider/handlers/suggestion"
+import { nativeTitle } from "./oynx-provider/native-tab-title"
 import { isActivity, type Activity } from "../webview-ui/src/utils/session-activity"
 import type { PRReviewCommentData, ReviewMessageData } from "./shared/review-comments"
 import { feedbackMetadata, parseFeedback, type BrowserFeedbackData } from "./shared/browser-feedback"
 import { mergeInjected } from "./shared/injected-prompt"
-import { completesWithoutStatus, goalControl } from "./kilo-provider/command-completion"
-import { OynxProviderMemory } from "./kilo-provider/memory"
+import { completesWithoutStatus, goalControl } from "./oynx-provider/command-completion"
+import { OynxProviderMemory } from "./oynx-provider/memory"
 
 import {
   buildActionContext,
@@ -168,15 +168,15 @@ import {
   resolveStoredKey,
 } from "./provider-actions"
 import type { StoredProviderKey } from "./provider-actions"
-import { createCatalogRetry } from "./kilo-provider/catalog-retry"
+import { createCatalogRetry } from "./oynx-provider/catalog-retry"
 import { AnacondaDesktopBridge } from "./anaconda-desktop/bridge"
 import { fetchOpenAIModels, FetchModelsError } from "./shared/fetch-models"
 import type { Agent } from "@kilocode/sdk/v2/client"
 import { configFeatures, serverFeatures } from "./features"
-import { fetchSnapshot } from "./kilo-provider/config-snapshot"
-import { createAutoApproveBridge } from "./kilo-provider/auto-approve"
-import type { OynxProviderOptions } from "./kilo-provider/options"
-import { watchRestore } from "./kilo-provider/prompt-focus"
+import { fetchSnapshot } from "./oynx-provider/config-snapshot"
+import { createAutoApproveBridge } from "./oynx-provider/auto-approve"
+import type { OynxProviderOptions } from "./oynx-provider/options"
+import { watchRestore } from "./oynx-provider/prompt-focus"
 import type { ProjectRef, SessionRef, WorktreeRef } from "./agent-manager/project/route"
 import { indexingConsentStore, registeredProjects } from "./indexing-consent"
 import { fetchKiloEmbeddingModelCatalog } from "@oynx/gateway"
@@ -190,36 +190,36 @@ import {
   type SpeechToTextConfig,
   type SpeechToTextSource,
 } from "./speech-to-text/source"
-import { stopSessionProcesses } from "./kilo-provider/background-process"
+import { stopSessionProcesses } from "./oynx-provider/background-process"
 import { sandboxDefault, sandboxSessionMetadata } from "./shared/sandbox-session"
 import { REVERT_ERROR_CODE } from "./shared/revert-error"
 import {
   buildIndexingSettingsMessage,
   validIndexingSetting,
   watchIndexingConfig,
-} from "./kilo-provider/indexing-settings"
+} from "./oynx-provider/indexing-settings"
 import {
   ConfigBindings,
   type ConfigBinding,
   type ConfigProject,
   type ConfigTarget,
-} from "./kilo-provider/config-bindings"
+} from "./oynx-provider/config-bindings"
 import { canonicalizePath, projectIdFor, samePath } from "./agent-manager/project/paths"
-import { buildTimelineSettingMessage, validChatSetting, watchChatConfig } from "./kilo-provider/chat-settings"
+import { buildTimelineSettingMessage, validChatSetting, watchChatConfig } from "./oynx-provider/chat-settings"
 import { retention } from "./services/task-cleanup/retention"
 import { failure } from "./services/task-cleanup/failure"
-import { buildThroughputSettingMessage, watchThroughputConfig } from "./kilo-provider/throughput-settings"
+import { buildThroughputSettingMessage, watchThroughputConfig } from "./oynx-provider/throughput-settings"
 import {
   buildAutoApprovalReasonSettingMessage,
   watchAutoApprovalReasonConfig,
-} from "./kilo-provider/auto-approval-reason-settings"
-import { buildPushFixesSettingMessage, pushFixes, watchPushFixesConfig } from "./kilo-provider/push-fixes-settings"
+} from "./oynx-provider/auto-approval-reason-settings"
+import { buildPushFixesSettingMessage, pushFixes, watchPushFixesConfig } from "./oynx-provider/push-fixes-settings"
 import {
   buildShortcutHintsSettingMessage,
   shortcutHints,
   watchShortcutHintsConfig,
-} from "./kilo-provider/shortcut-hints-settings"
-import { buildShortcutContextMessage, watchShortcutContext } from "./kilo-provider/shortcut-context"
+} from "./oynx-provider/shortcut-hints-settings"
+import { buildShortcutContextMessage, watchShortcutContext } from "./oynx-provider/shortcut-context"
 
 import type {
   ConfigSnapshot,
@@ -234,14 +234,14 @@ import type {
   SendWebviewMessage,
   TypedWebviewMessage,
   WebviewMessage,
-} from "./kilo-provider/provider-types"
+} from "./oynx-provider/provider-types"
 import {
   ACTIVITY_EVENTS,
   MCP_MESSAGE_TYPES,
   SESSION_SCOPED_PART_EVENTS,
   SPEECH_CONFIG_MESSAGES,
   isSessionScopedPartEvent,
-} from "./kilo-provider/provider-constants"
+} from "./oynx-provider/provider-constants"
 import {
   feedbackMessage,
   isLegacySyncEvent,
@@ -249,7 +249,7 @@ import {
   sandboxClient,
   unwrapSyncEvent,
   withGlobalSpeechToTextMessage,
-} from "./kilo-provider/provider-event-normalizer"
+} from "./oynx-provider/provider-event-normalizer"
 export { unwrapSyncEvent }
 
 let maxCost = 0
@@ -641,7 +641,7 @@ export class OynxProvider implements vscode.WebviewViewProvider, TelemetryProper
   }
 
   // Strip metadata unused by the webview to keep session switches fast.
-  // Logic in kilo-provider/slim-metadata.ts.
+  // Logic in oynx-provider/slim-metadata.ts.
   private slimInfo<T>(info: T): T {
     if (!this.slimEditMetadata) return info
     return slimInfo(info)
@@ -3537,7 +3537,7 @@ export class OynxProvider implements vscode.WebviewViewProvider, TelemetryProper
     await fetchNotifications(this.notificationsContext())
   }
 
-  // Cloud session methods extracted to kilo-provider/handlers/cloud-session.ts
+  // Cloud session methods extracted to oynx-provider/handlers/cloud-session.ts
 
   private async handleDismissNotification(notificationId: string): Promise<void> {
     await dismissNotification(this.notificationsContext(), notificationId)
@@ -4889,7 +4889,7 @@ export class OynxProvider implements vscode.WebviewViewProvider, TelemetryProper
     }
   }
 
-  // Permission + question handlers extracted to kilo-provider/handlers/permission.ts and question.ts
+  // Permission + question handlers extracted to oynx-provider/handlers/permission.ts and question.ts
 
   private get permissionCtx(): PermissionContext {
     return {
@@ -4930,7 +4930,7 @@ export class OynxProvider implements vscode.WebviewViewProvider, TelemetryProper
     }
   }
 
-  // Cloud session handlers extracted to kilo-provider/handlers/cloud-session.ts
+  // Cloud session handlers extracted to oynx-provider/handlers/cloud-session.ts
 
   private get cloudSessionCtx(): CloudSessionContext {
     const self = this
@@ -4954,7 +4954,7 @@ export class OynxProvider implements vscode.WebviewViewProvider, TelemetryProper
     }
   }
 
-  // Auth handlers extracted to kilo-provider/handlers/auth.ts
+  // Auth handlers extracted to oynx-provider/handlers/auth.ts
 
   private get authCtx(): AuthContext {
     return {

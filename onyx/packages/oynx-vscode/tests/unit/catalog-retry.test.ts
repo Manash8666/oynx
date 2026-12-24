@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test"
-import { createCatalogRetry } from "../../src/kilo-provider/catalog-retry"
+import { createCatalogRetry } from "../../src/oynx-provider/catalog-retry"
 
 function setup() {
   const pending: Array<{ run: () => void; ms: number; cancelled: boolean }> = []

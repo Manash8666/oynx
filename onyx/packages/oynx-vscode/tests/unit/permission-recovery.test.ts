@@ -7,7 +7,7 @@ import {
   replyOnce,
   type RecoverablePermission,
   type PermissionContext,
-} from "../../src/kilo-provider/handlers/permission-handler"
+} from "../../src/oynx-provider/handlers/permission-handler"
 import { KiloConnectionService } from "../../src/services/cli-backend/connection-service"
 
 /** Transient transport failures carry no HTTP status and are safe to retry. */

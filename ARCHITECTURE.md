@@ -16,7 +16,7 @@
 ## Module Decomposition Rules
 1. **File size guideline:** Keep new source modules under **400–500 LOC** with a single clear responsibility.
 2. **God-file refactoring pattern (facade + submodules):**
-   - `KiloProvider.ts` (target: `OynxProvider.ts`) extracts types (`kilo-provider/provider-types.ts`), event/message sets (`kilo-provider/provider-constants.ts`), and pure event normalizers (`kilo-provider/provider-event-normalizer.ts`), keeping the provider class as a facade.
+   - `KiloProvider.ts` (target: `OynxProvider.ts`) extracts types (`oynx-provider/provider-types.ts`), event/message sets (`oynx-provider/provider-constants.ts`), and pure event normalizers (`oynx-provider/provider-event-normalizer.ts`), keeping the provider class as a facade.
    - `message-part.tsx` extracts shared types (`message-parts/types.ts`), pure utilities (`message-parts/utils.ts`), and part renderers (`message-parts/diagnostics.tsx`, with additional per-part renderers migrated incrementally).
 3. **No global suppressions:** Do not add file-wide `eslint-disable` or `@ts-nocheck` comments to silence CI gates.
 

@@ -41,9 +41,9 @@ import { markWorkspace } from "./util/spotlight"
 import { createNotebookBridge } from "./services/notebook"
 import { createGitExecutable } from "./util/git-executable"
 import { isCursorHost } from "./utils"
-import { sameDirectory } from "./kilo-provider-utils"
+import { sameDirectory } from "./oynx-provider-utils"
 import { mcpAuth } from "./services/mcp-auth"
-import { showAuthUrl } from "./kilo-provider/mcp-oauth"
+import { showAuthUrl } from "./oynx-provider/mcp-oauth"
 
 let agentManager: AgentManagerProvider | undefined
 let caffeination: CaffeinationService | undefined

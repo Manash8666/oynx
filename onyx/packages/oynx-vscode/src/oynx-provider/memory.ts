@@ -3,7 +3,7 @@ import { isMemoryOperation, type MemoryOperation } from "@oynx/memory/commands"
 import { MemorySchema } from "@oynx/memory/schema"
 import type { KiloClient, Session } from "@kilocode/sdk/v2/client"
 import { retry } from "../services/cli-backend/retry"
-import { getErrorMessage } from "../kilo-provider-utils"
+import { getErrorMessage } from "../oynx-provider-utils"
 
 type MemorySourceFile = MemorySchema.Source
 type MemoryApi = KiloClient["memory"]

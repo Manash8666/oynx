@@ -384,7 +384,7 @@ describe("OynxProvider — remote focus lifecycle", () => {
 })
 
 describe("OynxProvider — continueInWorktree error fallback", () => {
-  const helper = fs.readFileSync(path.join(ROOT, "src/kilo-provider/continue-worktree.ts"), "utf-8")
+  const helper = fs.readFileSync(path.join(ROOT, "src/oynx-provider/continue-worktree.ts"), "utf-8")
 
   it("sends error progress when handler is missing", () => {
     expect(helper, "must send error status back to webview").toContain('"error"')

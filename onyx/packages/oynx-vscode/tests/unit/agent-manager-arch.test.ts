@@ -1043,7 +1043,7 @@ describe("Agent Manager Webview — non-git sessionsLoaded fix", () => {
 
 describe("OynxProvider — pending session refresh on reconnect", () => {
   const provider = fs.readFileSync(KILO_PROVIDER_FILE, "utf-8")
-  const utils = fs.readFileSync(path.join(ROOT, "src/kilo-provider-utils.ts"), "utf-8")
+  const utils = fs.readFileSync(path.join(ROOT, "src/oynx-provider-utils.ts"), "utf-8")
 
   /**
    * Regression: when the Agent Manager opens its panel, initializeState()
@@ -1053,13 +1053,13 @@ describe("OynxProvider — pending session refresh on reconnect", () => {
    * The worktree would show up in the sidebar but display "No sessions open".
    *
    * The fix uses a pendingSessionRefresh flag: loadSessions() (in
-   * kilo-provider-utils) sets it when httpClient is unavailable, and
+   * oynx-provider-utils) sets it when httpClient is unavailable, and
    * both initializeConnection() and the "connected" state handler flush
    * the pending refresh.
    */
   it("loadSessions sets pendingSessionRefresh when client is null", () => {
     const start = utils.indexOf("async function loadPage")
-    expect(start, "loadPage must exist in kilo-provider-utils").toBeGreaterThan(-1)
+    expect(start, "loadPage must exist in oynx-provider-utils").toBeGreaterThan(-1)
     const snippet = utils.slice(start, start + 700)
     expect(snippet, "must set pendingSessionRefresh when client missing").toContain("ctx.pendingSessionRefresh = true")
     expect(snippet, "must avoid noisy errors while still connecting").toContain('ctx.connectionState !== "connecting"')

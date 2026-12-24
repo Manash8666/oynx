@@ -6,7 +6,7 @@
  */
 
 import type { KiloClient } from "@kilocode/sdk/v2/client"
-import { getErrorMessage } from "../../kilo-provider-utils"
+import { getErrorMessage } from "../../oynx-provider-utils"
 
 export interface AuthContext {
   readonly client: KiloClient | null

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test"
 import type { Config } from "@kilocode/sdk/v2/client"
-import type { AuthContext } from "../../src/kilo-provider/handlers/auth"
-import { createCatalogRetry } from "../../src/kilo-provider/catalog-retry"
+import type { AuthContext } from "../../src/oynx-provider/handlers/auth"
+import { createCatalogRetry } from "../../src/oynx-provider/catalog-retry"
 
 const { OynxProvider } = await import("../../src/OynxProvider")
 

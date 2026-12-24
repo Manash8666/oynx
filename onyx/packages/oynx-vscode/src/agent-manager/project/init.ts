@@ -14,7 +14,7 @@ import { trackOrphanSizes } from "../orphans/sizing"
 import type { ProjectContext, ProjectInitResult } from "./context"
 import type { Session } from "@kilocode/sdk/v2/client"
 import type { ProjectRef, SessionRef, WorktreeRef } from "./route"
-import { sessionToWebview } from "../../kilo-provider-utils"
+import { sessionToWebview } from "../../oynx-provider-utils"
 
 export type { ProjectSessionView } from "./session-view"
 import type { ProjectSessionView } from "./session-view"

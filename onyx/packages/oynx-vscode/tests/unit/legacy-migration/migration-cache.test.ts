@@ -6,7 +6,7 @@ import {
   type MigrationCache,
   type MigrationCacheEntry,
   type MigrationContext,
-} from "../../../src/kilo-provider/handlers/migration"
+} from "../../../src/oynx-provider/handlers/migration"
 
 function makeContext(cache: MigrationCache, sent: unknown[] = []): MigrationContext {
   return {

@@ -1,4 +1,4 @@
-import { getErrorMessage } from "../kilo-provider-utils"
+import { getErrorMessage } from "../oynx-provider-utils"
 import type { KiloConnectionService } from "./cli-backend"
 import type { RemoveResult } from "./marketplace/types"
 

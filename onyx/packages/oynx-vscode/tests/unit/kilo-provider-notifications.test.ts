@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test"
-import { dismissNotification, fetchAndSendNotifications } from "../../src/kilo-provider/notifications"
+import { dismissNotification, fetchAndSendNotifications } from "../../src/oynx-provider/notifications"
 
 const KEY = "kilo.dismissedNotificationIds"
 

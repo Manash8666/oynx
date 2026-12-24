@@ -4,8 +4,8 @@ import {
   loadMoreSessions,
   flushPendingSessionRefresh,
   type SessionRefreshContext,
-} from "../../src/kilo-provider-utils"
-import { createSessionPageState } from "../../src/kilo-provider/session-page"
+} from "../../src/oynx-provider-utils"
+import { createSessionPageState } from "../../src/oynx-provider/session-page"
 
 // vscode mock is provided by the shared preload (tests/setup/vscode-mock.ts)
 const { OynxProvider } = await import("../../src/OynxProvider")

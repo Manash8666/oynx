@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test"
-import { ConfigBindings, type ConfigBinding, type ConfigProject } from "../../src/kilo-provider/config-bindings"
+import { ConfigBindings, type ConfigBinding, type ConfigProject } from "../../src/oynx-provider/config-bindings"
 
 const { OynxProvider } = await import("../../src/OynxProvider")
 

@@ -17,7 +17,7 @@ import {
 } from "../../../src/shared/browser-feedback"
 import type { ReviewCommentEntry, ReviewMessageData } from "../../../src/shared/review-comments"
 import { partInjected } from "../../../src/shared/injected-prompt"
-import { childID } from "../../../src/kilo-provider/task-session"
+import { childID } from "../../../src/oynx-provider/task-session"
 
 export { childID }
 

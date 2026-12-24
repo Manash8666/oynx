@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test"
 import * as path from "path"
 import * as vscode from "vscode"
-import { handleFileSearch, splitRoots } from "../../src/kilo-provider/file-search"
+import { handleFileSearch, splitRoots } from "../../src/oynx-provider/file-search"
 
 type Query = { query: string; directory: string; type: "file" | "directory"; limit: number }
 

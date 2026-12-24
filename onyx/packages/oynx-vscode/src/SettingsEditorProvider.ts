@@ -3,7 +3,7 @@ import { OynxProvider } from "./OynxProvider"
 import { resolvePanelProjectDirectory } from "./project-directory"
 import type { KiloConnectionService } from "./services/cli-backend"
 import type { RemoteStatusService } from "./services/RemoteStatusService"
-import type { AgentManagerSettingsHandler } from "./kilo-provider/options"
+import type { AgentManagerSettingsHandler } from "./oynx-provider/options"
 
 type PanelView = "settings" | "profile" | "indexing"
 

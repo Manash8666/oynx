@@ -5,7 +5,7 @@ import {
   indexingButtonVisible,
   indexingTone,
 } from "../../webview-ui/src/context/indexing-utils"
-import { mapSSEEventToWebviewMessage } from "../../src/kilo-provider-utils"
+import { mapSSEEventToWebviewMessage } from "../../src/oynx-provider-utils"
 import { configFeatures } from "../../src/features"
 import type { EventIndexingStatus, IndexingStatus } from "@kilocode/sdk/v2/client"
 

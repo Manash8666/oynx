@@ -9,7 +9,7 @@ Paths below are relative to this package. Start with the relevant implementation
 | Area | Entry points |
 |---|---|
 | CLI connection and process lifecycle | [connection-service.ts](src/services/cli-backend/connection-service.ts), [server-manager.ts](src/services/cli-backend/server-manager.ts) |
-| Host/webview messages | [host handlers](src/kilo-provider/), [message contracts](webview-ui/src/types/messages/) |
+| Host/webview messages | [host handlers](src/oynx-provider/), [message contracts](webview-ui/src/types/messages/) |
 | Agent Manager and project routing | [host](src/agent-manager/), [project routing/settings](src/agent-manager/project/), [webview](webview-ui/agent-manager/) |
 | Webview composition and styles | [provider-shell.tsx](webview-ui/src/context/provider-shell.tsx), [styles](webview-ui/src/styles/) |
 | Tests | [unit tests](tests/unit/), [visual regression](tests/visual-regression.spec.ts) |
@@ -150,7 +150,7 @@ When adding a new feature that requires data from the CLI backend to be displaye
 
 1. **Types** (`src/services/cli-backend/types.ts`): Add response types for the backend data
 2. **SDK Client** (`src/services/cli-backend/connection-service.ts`): Use the existing SDK client to retrieve the data
-3. **Host Handler** (`src/kilo-provider/` or the existing handler in `src/KiloProvider.ts`): Handle the corresponding webview request using the existing cached message pattern
+3. **Host Handler** (`src/oynx-provider/` or the existing handler in `src/KiloProvider.ts`): Handle the corresponding webview request using the existing cached message pattern
 4. **Message Types** (`webview-ui/src/types/messages/`): Add `*LoadedMessage` (extension→webview) and `Request*Message` (webview→extension) types to the `ExtensionMessage` / `WebviewMessage` unions
 5. **Context** (`webview-ui/src/context/`): Subscribe to the loaded message **outside** `onMount` (to catch early pushes before mount), add retry logic for the request message, expose state via context
 6. **Component** (`webview-ui/src/components/`): Consume context, render UI

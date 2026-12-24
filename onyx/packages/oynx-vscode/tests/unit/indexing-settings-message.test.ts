@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "bun:test"
 import * as vscode from "vscode"
-import { buildIndexingSettingsMessage, validIndexingSetting } from "../../src/kilo-provider/indexing-settings"
+import { buildIndexingSettingsMessage, validIndexingSetting } from "../../src/oynx-provider/indexing-settings"
 
 type Stub = {
   getConfiguration: (section?: string) => {

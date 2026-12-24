@@ -1,6 +1,6 @@
 import * as fs from "fs"
 import type { KiloClient, SessionStatus } from "@kilocode/sdk/v2/client"
-import { sameDirectory } from "../kilo-provider-utils"
+import { sameDirectory } from "../oynx-provider-utils"
 import { isRunningStatus } from "../session-status"
 import type { LocalStats, WorktreeStats } from "./GitStatsPoller"
 import type { PRStatus } from "./types"
