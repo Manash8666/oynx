@@ -57,7 +57,8 @@ import { MarketplaceService } from "./services/marketplace"
 import type { RemoteStatusService } from "./services/RemoteStatusService"
 import { resolveProjectDirectory } from "./project-directory"
 import { seedSessionStatuses, seedSessionWakeups, clientSessionStatus } from "./session-status"
-import { normalizeEnhancePromptErrorMessage } from "./enhance-prompt-error"
+import { handleEnhancePromptMessage } from "./oynx-provider/handlers/enhance-prompt"
+import { handleModelPreferencesMessage } from "./oynx-provider/handlers/model-preferences"
 import { retry } from "./services/cli-backend/retry"
 import {
   integratedBrowserLinkDestination,
@@ -158,8 +159,6 @@ import {
   buildActionContext,
   computeDefaultSelection,
   fetchProviderData,
-  validateRecents,
-  validateFavorites,
   connectProvider as connectProviderAction,
   authorizeProviderOAuth as authorizeOAuthAction,
   completeProviderOAuth as completeOAuthAction,
@@ -1183,6 +1182,18 @@ export class OynxProvider implements vscode.WebviewViewProvider, TelemetryProper
       if (await this.handleProfileDataMessage(message)) return
       if (this.handleMigrationMessage(message)) return
       if (this.handleNotificationSettingsMessage(message)) return
+      if (
+        await handleModelPreferencesMessage(
+          {
+            extensionContext: this.extensionContext,
+            postMessage: (msg) => this.postMessage(msg),
+            notifyFavoritesChanged: (favorites) => this.connectionService.notifyFavoritesChanged(favorites),
+          },
+          message,
+        )
+      ) {
+        return
+      }
       switch (message.type) {
         case "requestWorkspaceScope":
           this.sendWorkspaceScope()
@@ -1548,62 +1559,12 @@ export class OynxProvider implements vscode.WebviewViewProvider, TelemetryProper
         case "telemetry":
           TelemetryProxy.capture(message.event, message.properties)
           break
-        case "persistVariant": {
-          const stored = this.extensionContext?.globalState.get<Record<string, string>>("variantSelections") ?? {}
-          stored[message.key] = message.value
-          await this.extensionContext?.globalState.update("variantSelections", stored)
+        case "enhancePrompt":
+          handleEnhancePromptMessage(
+            { client: this.client, postMessage: (msg) => this.postMessage(msg) },
+            message,
+          )
           break
-        }
-        case "requestVariants": {
-          const variants = this.extensionContext?.globalState.get<Record<string, string>>("variantSelections") ?? {}
-          this.postMessage({ type: "variantsLoaded", variants })
-          break
-        }
-        case "persistRecents":
-          await this.extensionContext?.globalState.update("recentModels", validateRecents(message.recents))
-          break
-        case "requestRecents": {
-          const recents = validateRecents(this.extensionContext?.globalState.get("recentModels"))
-          this.postMessage({ type: "recentsLoaded", recents })
-          break
-        }
-        case "toggleFavorite": {
-          await this.toggleFavorite(message)
-          break
-        }
-        case "requestFavorites": {
-          const favorites = validateFavorites(this.extensionContext?.globalState.get("favoriteModels"))
-          this.postMessage({ type: "favoritesLoaded", favorites })
-          break
-        }
-        case "enhancePrompt": {
-          const sdkClient = this.client
-          if (!sdkClient) {
-            this.postMessage({
-              type: "enhancePromptError",
-              error: "Not connected to CLI backend",
-              requestId: message.requestId,
-            })
-            break
-          }
-          void sdkClient.enhancePrompt
-            .enhance({ text: message.text }, { throwOnError: true })
-            .then(({ data }) => {
-              this.postMessage({ type: "enhancePromptResult", text: data.text, requestId: message.requestId })
-            })
-            .catch((err: unknown) => {
-              const raw = getErrorMessage(err) || "Failed to enhance prompt"
-              const msg = normalizeEnhancePromptErrorMessage(raw)
-              console.error("[Kilo New] OynxProvider: Failed to enhance prompt:", err)
-              vscode.window.showErrorMessage(`Enhance prompt failed: ${msg}`)
-              this.postMessage({
-                type: "enhancePromptError",
-                error: msg,
-                requestId: message.requestId,
-              })
-            })
-          break
-        }
       }
     })
     this.webviewMessageDisposable = watchFontSizeConfig((msg) => this.postMessage(msg), this.webviewMessageDisposable)
@@ -1818,24 +1779,6 @@ export class OynxProvider implements vscode.WebviewViewProvider, TelemetryProper
         return false
     }
     return true
-  }
-
-  private async toggleFavorite(message: {
-    action: "add" | "remove"
-    providerID: string
-    modelID: string
-  }): Promise<void> {
-    const current = validateFavorites(this.extensionContext?.globalState.get("favoriteModels"))
-    const key = `${message.providerID}/${message.modelID}`
-    const exists = current.some((f) => `${f.providerID}/${f.modelID}` === key)
-    const favorites =
-      message.action === "add" && !exists
-        ? [...current, { providerID: message.providerID, modelID: message.modelID }]
-        : message.action === "remove" && exists
-          ? current.filter((f) => `${f.providerID}/${f.modelID}` !== key)
-          : current
-    await this.extensionContext?.globalState.update("favoriteModels", favorites)
-    this.connectionService.notifyFavoritesChanged(favorites)
   }
 
   /**
