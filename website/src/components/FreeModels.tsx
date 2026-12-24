@@ -50,7 +50,7 @@ export const FreeModels: React.FC = () => {
       verifiedBenchmark: 'Multimodal Vision-Code & Diagram Reasoning',
       benchmarkScore: '1M Context Window',
       curlExample: `curl -X POST https://api.onyx.dev/v1/chat/completions \\
-  -H "Authorization: Bearer onyx_free_guest" \\
+  -H "Authorization: Bearer <YOUR_API_KEY>" \\
   -d '{"model": "nemotron-3.5-super-vl", "messages": [{"role": "user", "content": "Refactor this AST parser"}]}'`,
     },
     {
@@ -72,7 +72,7 @@ export const FreeModels: React.FC = () => {
       verifiedBenchmark: '256 Routed Experts + 1 Shared Expert',
       benchmarkScore: '512k Context Window',
       curlExample: `curl -X POST https://api.onyx.dev/v1/chat/completions \\
-  -H "Authorization: Bearer onyx_free_guest" \\
+  -H "Authorization: Bearer <YOUR_API_KEY>" \\
   -d '{"model": "dots3-note-preview", "messages": [{"role": "user", "content": "Generate architecture spec"}]}'`,
     },
     {
@@ -94,7 +94,7 @@ export const FreeModels: React.FC = () => {
       verifiedBenchmark: 'Poolside Agentic SWE Benchmark',
       benchmarkScore: '1M Extreme Context',
       curlExample: `curl -X POST https://api.onyx.dev/v1/chat/completions \\
-  -H "Authorization: Bearer onyx_free_guest" \\
+  -H "Authorization: Bearer <YOUR_API_KEY>" \\
   -d '{"model": "laguna-s-2.1", "messages": [{"role": "user", "content": "Review entire 1M context workspace"}]}'`,
     },
     {
@@ -116,7 +116,7 @@ export const FreeModels: React.FC = () => {
       verifiedBenchmark: 'Enterprise Frontier Agent & Tool-Calling',
       benchmarkScore: 'A55B Throughput',
       curlExample: `curl -X POST https://api.onyx.dev/v1/chat/completions \\
-  -H "Authorization: Bearer onyx_free_guest" \\
+  -H "Authorization: Bearer <YOUR_API_KEY>" \\
   -d '{"model": "nemotron-3-ultra", "messages": [{"role": "user", "content": "Execute compiler sanity check"}]}'`,
     },
     {
@@ -139,7 +139,7 @@ export const FreeModels: React.FC = () => {
       verifiedBenchmark: 'SWE-bench Verified: 49.2% • MATH-500: 97.3%',
       benchmarkScore: 'AIME 2024: 79.8%',
       curlExample: `curl -X POST https://api.onyx.dev/v1/chat/completions \\
-  -H "Authorization: Bearer onyx_free_guest" \\
+  -H "Authorization: Bearer <YOUR_API_KEY>" \\
   -d '{"model": "deepseek-r1", "messages": [{"role": "user", "content": "Solve multi-threaded memory race condition"}]}'`,
       ollamaCommand: 'ollama run deepseek-r1:32b',
     },
