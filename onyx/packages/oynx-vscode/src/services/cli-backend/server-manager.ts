@@ -98,7 +98,7 @@ export class ServerManager {
     const extraEnv = await this.env?.()
     return new Promise((resolve, reject) => {
       console.log("[Kilo New] ServerManager: 🎬 Spawning CLI process:", cliPath, ["serve", "--port", "0"])
-      const cfg = vscode.workspace.getConfiguration("kilo-code.new")
+      const cfg = vscode.workspace.getConfiguration("oynx-code.new")
       const claudeCompat = cfg.get<boolean>("claudeCodeCompat", false)
       const claudeMigration = resolveClaudeMigrationEnv(
         { ...process.env, ...(extraEnv ?? {}) },

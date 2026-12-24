@@ -14,7 +14,7 @@ function clamp(size: number) {
 }
 
 export function getWebviewFontSize(): number {
-  const raw = vscode.workspace.getConfiguration("kilo-code.new").get<number>("fontSize", 13)
+  const raw = vscode.workspace.getConfiguration("oynx-code.new").get<number>("fontSize", 13)
   return clamp(raw)
 }
 

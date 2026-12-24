@@ -81,7 +81,7 @@ export class DiffVirtualProvider implements vscode.Disposable {
       this.post({
         type: "ready",
         vscodeLanguage: vscode.env.language,
-        languageOverride: vscode.workspace.getConfiguration("kilo-code.new").get<string>("language"),
+        languageOverride: vscode.workspace.getConfiguration("oynx-code.new").get<string>("language"),
         fontSize: getWebviewFontSize(),
         workspaceDirectory: getWorkspaceRoot(),
       })

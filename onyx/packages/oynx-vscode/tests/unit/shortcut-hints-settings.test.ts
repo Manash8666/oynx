@@ -20,7 +20,7 @@ const original = {
 
 function stubConfig(state: Map<string, unknown>) {
   ;(vscode.workspace as unknown as Stub).getConfiguration = (section?: string) => {
-    if (section !== "kilo-code.new") {
+    if (section !== "oynx-code.new") {
       return { get: <T>(_key: string, fallback?: T) => fallback }
     }
     return {

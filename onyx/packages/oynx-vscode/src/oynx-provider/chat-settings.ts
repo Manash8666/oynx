@@ -19,7 +19,7 @@ export function buildChatSettingsMessage() {
 }
 
 export function buildTimelineSettingMessage() {
-  const config = vscode.workspace.getConfiguration("kilo-code.new")
+  const config = vscode.workspace.getConfiguration("oynx-code.new")
   return {
     type: "timelineSettingLoaded" as const,
     visible: config.get<boolean>("showTaskTimeline", true),

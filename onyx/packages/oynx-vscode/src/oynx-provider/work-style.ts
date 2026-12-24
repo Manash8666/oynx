@@ -6,7 +6,7 @@ import { handleWorkStyleApplyMessage } from "./work-style-apply-handler"
 export const WORK_STYLE_SETTING_KEYS = ["showTaskTimeline", "showAutoApprovalReason"] as const
 
 function getConfig() {
-  return vscode.workspace.getConfiguration("kilo-code.new")
+  return vscode.workspace.getConfiguration("oynx-code.new")
 }
 
 function isWorkStyleConfigured(): boolean {

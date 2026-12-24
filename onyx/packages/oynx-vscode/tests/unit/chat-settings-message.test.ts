@@ -101,7 +101,7 @@ describe("timeline settings", () => {
   it.each([undefined, false, true])("returns the saved visibility %s", (visible) => {
     const state = new Map<string, unknown>()
     if (visible !== undefined) state.set("showTaskTimeline", visible)
-    stubConfig(state, "kilo-code.new")
+    stubConfig(state, "oynx-code.new")
 
     expect(buildTimelineSettingMessage()).toEqual({
       type: "timelineSettingLoaded",
@@ -111,7 +111,7 @@ describe("timeline settings", () => {
 
   it("synchronizes open viewers and stops sending after disposal", () => {
     const state = new Map<string, unknown>()
-    stubConfig(state, "kilo-code.new")
+    stubConfig(state, "oynx-code.new")
     const listeners = new Set<(event: vscode.ConfigurationChangeEvent) => void>()
     const workspace = vscode.workspace as unknown as Stub
     workspace.onDidChangeConfiguration = (listener) => {

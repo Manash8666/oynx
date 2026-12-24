@@ -4,7 +4,7 @@ type Post = (msg: unknown) => void
 
 /** Whether the prompt and empty Agent Manager sessions show keyboard shortcut hints. */
 export function shortcutHints(): boolean {
-  return vscode.workspace.getConfiguration("kilo-code.new").get<boolean>("showShortcutHints", true)
+  return vscode.workspace.getConfiguration("oynx-code.new").get<boolean>("showShortcutHints", true)
 }
 
 export function buildShortcutHintsSettingMessage() {
