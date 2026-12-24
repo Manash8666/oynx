@@ -431,6 +431,16 @@
         "category": "Onyx"
       },
       {
+        "command": "kilo-code.new.pentagiAudit",
+        "title": "PentAGI: Audit Active File for OWASP & CWE Security Findings",
+        "category": "Onyx"
+      },
+      {
+        "command": "kilo-code.new.pentagiFix",
+        "title": "PentAGI: Auto-Remediate Security Findings in Active File",
+        "category": "Onyx"
+      },
+      {
         "command": "kilo-code.new.fixCode",
         "title": "Fix Code",
         "category": "Onyx"
