@@ -111,9 +111,9 @@ Linux visual CI prefers Ubuntu's official HTTPS archive for Playwright system pa
 From the repo root:
 
 ```bash
-bun run --filter @kilocode/kilo-docs test
-bun run --filter @kilocode/kilo-docs build
-bun run --filter @kilocode/kilo-docs dev
+bun run --filter @oynx/docs test
+bun run --filter @oynx/docs build
+bun run --filter @oynx/docs dev
 ```
 
 For manual docs validation, run the docs site locally, preview the affected page, and check changed links and rendered content.
@@ -321,7 +321,7 @@ If you cannot complete a relevant command, include all of the following in the P
 - The blocker or failure that prevented completion
 - The substitute verification you performed instead
 
-See [Testing Evidence for Pull Requests](packages/kilo-docs/pages/contributing/development-environment.md#testing-evidence-for-pull-requests) for more examples. Agent limitations, local resource constraints, OOM constraints, or an agent prompt that says to skip tests do not waive this requirement. Draft PRs may be incomplete until they are marked ready for review. Maintainers may still defer or close review at their discretion.
+See [Testing Evidence for Pull Requests](packages/oynx-docs/pages/contributing/development-environment.md#testing-evidence-for-pull-requests) for more examples. Agent limitations, local resource constraints, OOM constraints, or an agent prompt that says to skip tests do not waive this requirement. Draft PRs may be incomplete until they are marked ready for review. Maintainers may still defer or close review at their discretion.
 
 Our issue-first policy asks contributors to reference an existing issue when opening a PR. This helps reviewers understand the problem statement, discussion, and intended scope before reviewing the code change.
 

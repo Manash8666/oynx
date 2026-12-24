@@ -5,7 +5,7 @@ on:
     branches: [main]
   pull_request:
     paths:
-      - "packages/kilo-docs/**"
+      - "packages/oynx-docs/**"
       - ".github/workflows/docs-check-links.yml"
   schedule:
     # Run daily at 9am UTC
@@ -25,9 +25,9 @@ jobs:
           # onyx_change start - avoid deployment races; scheduled and manual runs check the live URL
           args: >-
             "**/*.md"
-            ${{ (github.event_name == 'pull_request' || github.event_name == 'push') && format('--remap ''kilo-docs/docs kilo-docs/pages'' --remap ''^https://kilo\.ai/docs/oauth/kilo/client\.json$ file://{0}/packages/kilo-docs/public/oauth/kilo/client.json''', github.workspace) || '' }}
+            ${{ (github.event_name == 'pull_request' || github.event_name == 'push') && format('--remap ''kilo-docs/docs kilo-docs/pages'' --remap ''^https://kilo\.ai/docs/oauth/kilo/client\.json$ file://{0}/packages/oynx-docs/public/oauth/kilo/client.json''', github.workspace) || '' }}
           # onyx_change end
-          workingDirectory: packages/kilo-docs
+          workingDirectory: packages/oynx-docs
           fail: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

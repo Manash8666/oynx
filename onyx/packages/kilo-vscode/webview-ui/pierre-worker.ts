@@ -12,7 +12,7 @@
 // the page. Pierre can offload highlighted updates to the pool after its initial
 // plain render. The diff wrapper still needs to keep that initial render cheap,
 // which is why review surfaces pass hunk-bounded patches instead of full files.
-import { LINE_DIFF_TYPE } from "@kilocode/kilo-ui/pierre"
+import { LINE_DIFF_TYPE } from "@oynx/ui/pierre"
 import { WorkerPoolManager } from "@pierre/diffs/worker"
 import { ensureKiloDiffTheme, KILO_DIFF_THEME } from "@opencode-ai/ui/pierre/kilo-diff-theme"
 

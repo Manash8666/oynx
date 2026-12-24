@@ -55,7 +55,7 @@ const VSCODE = path.join(REPO, "packages/kilo-vscode")
 // question flows), so those sources are scanned for webview pools too.
 const WEBVIEW_ROOTS = [
   VSCODE,
-  path.join(REPO, "packages/kilo-ui"),
+  path.join(REPO, "packages/oynx-ui"),
   path.join(REPO, "packages/opencode"),
   path.join(REPO, "packages/oynx-gateway"),
 ]

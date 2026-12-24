@@ -2,10 +2,10 @@
 import type { Meta, StoryObj } from "storybook-solidjs-vite"
 import { SessionTurn } from "@opencode-ai/ui/session-turn"
 import { DataProvider } from "@opencode-ai/ui/context/data"
-import { FileComponentProvider } from "@kilocode/kilo-ui/context/file"
+import { FileComponentProvider } from "@oynx/ui/context/file"
 import { DialogProvider } from "@opencode-ai/ui/context/dialog"
 import { MarkedProvider } from "@opencode-ai/ui/context/marked"
-import { File } from "@kilocode/kilo-ui/file"
+import { File } from "@oynx/ui/file"
 import type { UserMessage, AssistantMessage, TextPart, ToolPart } from "@kilocode/sdk/v2"
 
 const SESSION_ID = "session-turn-story-001"

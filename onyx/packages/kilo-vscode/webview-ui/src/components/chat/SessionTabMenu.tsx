@@ -1,5 +1,5 @@
-import { ContextMenu } from "@kilocode/kilo-ui/context-menu"
-import { Icon } from "@kilocode/kilo-ui/icon"
+import { ContextMenu } from "@oynx/ui/context-menu"
+import { Icon } from "@oynx/ui/icon"
 import { Show, type JSX, type ParentComponent } from "solid-js"
 import { useLanguage } from "../../context/language"
 

@@ -1,7 +1,7 @@
 import { For, Show, createSignal, type Component } from "solid-js"
-import { Button } from "@kilocode/kilo-ui/button"
-import { IconButton } from "@kilocode/kilo-ui/icon-button"
-import { Icon } from "@kilocode/kilo-ui/icon"
+import { Button } from "@oynx/ui/button"
+import { IconButton } from "@oynx/ui/icon-button"
+import { Icon } from "@oynx/ui/icon"
 import { browserFeedbackData, type BrowserReference } from "../../../../src/shared/browser-feedback"
 import { useLanguage } from "../../context/language"
 

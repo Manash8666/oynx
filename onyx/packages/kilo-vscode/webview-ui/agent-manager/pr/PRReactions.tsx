@@ -1,9 +1,9 @@
 /** @jsxImportSource solid-js */
 import { For, Show, createMemo, createSignal } from "solid-js"
-import { Button } from "@kilocode/kilo-ui/button"
-import { IconButton } from "@kilocode/kilo-ui/icon-button"
-import { Popover } from "@kilocode/kilo-ui/popover"
-import { Spinner } from "@kilocode/kilo-ui/spinner"
+import { Button } from "@oynx/ui/button"
+import { IconButton } from "@oynx/ui/icon-button"
+import { Popover } from "@oynx/ui/popover"
+import { Spinner } from "@oynx/ui/spinner"
 import { useLanguage } from "../../src/context/language"
 import { PR_REACTION_CONTENT, type PRReaction, type PRReactionContent } from "./pr-types"
 

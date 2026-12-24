@@ -6,7 +6,7 @@ on:
       - "packages/kilo-vscode/src/**"
       - "packages/kilo-vscode/webview-ui/**"
       - "packages/opencode/src/**"
-      - "packages/kilo-docs/source-links.md"
+      - "packages/oynx-docs/source-links.md"
       - "script/extract-source-links.ts"
       - ".github/workflows/source-check-links.yml"
   workflow_dispatch: # Allow manual trigger

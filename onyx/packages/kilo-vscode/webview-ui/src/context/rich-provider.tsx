@@ -1,11 +1,11 @@
 import { createContext, onCleanup, onMount, useContext, type ParentComponent } from "solid-js"
-import { MarkedProvider } from "@kilocode/kilo-ui/context/marked"
-import { CodeComponentProvider } from "@kilocode/kilo-ui/context/code"
-import { DiffComponentProvider } from "@kilocode/kilo-ui/context/diff"
-import { FileComponentProvider } from "@kilocode/kilo-ui/context/file"
-import { Code } from "@kilocode/kilo-ui/code"
-import { Diff } from "@kilocode/kilo-ui/diff"
-import { File } from "@kilocode/kilo-ui/file"
+import { MarkedProvider } from "@oynx/ui/context/marked"
+import { CodeComponentProvider } from "@oynx/ui/context/code"
+import { DiffComponentProvider } from "@oynx/ui/context/diff"
+import { FileComponentProvider } from "@oynx/ui/context/file"
+import { Code } from "@oynx/ui/code"
+import { Diff } from "@oynx/ui/diff"
+import { File } from "@oynx/ui/file"
 import { useVSCode } from "./vscode"
 
 const Context = createContext(false)

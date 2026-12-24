@@ -1,5 +1,5 @@
 import { createSignal, onCleanup } from "solid-js"
-import { showToast } from "@kilocode/kilo-ui/toast"
+import { showToast } from "@oynx/ui/toast"
 import type { Accessor } from "solid-js"
 import type { ExtensionMessage, WebviewMessage } from "../../types/messages"
 

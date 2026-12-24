@@ -1,6 +1,6 @@
 import { Component, Show, onMount } from "solid-js"
-import { IconButton } from "@kilocode/kilo-ui/icon-button"
-import { Tooltip } from "@kilocode/kilo-ui/tooltip"
+import { IconButton } from "@oynx/ui/icon-button"
+import { Tooltip } from "@oynx/ui/tooltip"
 import { useTranscriptSearch } from "../../context/transcript-search"
 import { useLanguage } from "../../context/language"
 

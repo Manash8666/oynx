@@ -1,8 +1,8 @@
 import { For, Show, type Component, type JSX } from "solid-js"
-import { IconButton } from "@kilocode/kilo-ui/icon-button"
-import { Icon } from "@kilocode/kilo-ui/icon"
-import { Tooltip, TooltipKeybind } from "@kilocode/kilo-ui/tooltip"
-import { DropdownMenu } from "@kilocode/kilo-ui/dropdown-menu"
+import { IconButton } from "@oynx/ui/icon-button"
+import { Icon } from "@oynx/ui/icon"
+import { Tooltip, TooltipKeybind } from "@oynx/ui/tooltip"
+import { DropdownMenu } from "@oynx/ui/dropdown-menu"
 import {
   DragDropProvider,
   DragDropSensors,

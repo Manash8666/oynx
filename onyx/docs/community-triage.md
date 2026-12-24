@@ -186,7 +186,7 @@ A warm first reply matters most for people who are new here.
 
 | Shape | Rule |
 |---|---|
-| Docs only | Every file is a `.md` or `.mdx` file, or is under `docs/` or `packages/kilo-docs/`. Files under `.kilo/` and `.changeset/` do not count as docs. At most 150 changed lines |
+| Docs only | Every file is a `.md` or `.mdx` file, or is under `docs/` or `packages/oynx-docs/`. Files under `.kilo/` and `.changeset/` do not count as docs. At most 150 changed lines |
 | Tests only | Every file is a test file. At most 150 changed lines |
 | Small change | At most 50 changed lines in at most 3 files |
 

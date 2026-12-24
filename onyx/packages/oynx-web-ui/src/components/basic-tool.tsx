@@ -1,1 +1,1 @@
-export * from "@kilocode/kilo-ui/basic-tool"
+export * from "@oynx/ui/basic-tool"

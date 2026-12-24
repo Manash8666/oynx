@@ -160,7 +160,7 @@ test(
         "packages/kilo-example/src/copy.gen.ts": source,
         "packages/kilo-example/src/copy.d.ts": source,
         "packages/oynx-i18n/src/en.ts": source,
-        "packages/kilo-docs/src/copy.ts": source,
+        "packages/oynx-docs/src/copy.ts": source,
         "packages/kilo-jetbrains/src/first.ts": source,
         "packages/kilo-jetbrains/src/second.tsx": source,
         "packages/kilo-vscode/src/services/autocomplete/continuedev/copy.ts": source,

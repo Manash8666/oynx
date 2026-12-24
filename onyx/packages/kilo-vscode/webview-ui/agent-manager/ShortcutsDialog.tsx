@@ -1,5 +1,5 @@
 import { For, type Component } from "solid-js"
-import { Dialog } from "@kilocode/kilo-ui/dialog"
+import { Dialog } from "@oynx/ui/dialog"
 import { parseBindingTokens } from "../src/utils/keybind-tokens"
 import type { ShortcutCategory } from "./shortcuts"
 

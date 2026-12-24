@@ -1,1 +1,1 @@
-export * from "@kilocode/kilo-ui/hooks"
+export * from "@oynx/ui/hooks"

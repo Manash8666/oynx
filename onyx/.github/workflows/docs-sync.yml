@@ -3,7 +3,7 @@ name: docs-sync
 
 # Daily bot: collects PRs merged to Kilo-Org/cloud and Manash8666/oynx,
 # triages them for docs relevance, runs Onyx CLI headless to update
-# packages/kilo-docs, and maintains one rolling PR for human review.
+# packages/oynx-docs, and maintains one rolling PR for human review.
 #
 # Security posture: scheduled/manual runs check out the dispatched ref and may
 # push/comment with write permissions and org secrets. PR runs (paths-limited to
@@ -195,7 +195,7 @@ jobs:
           NEXT_PUBLIC_POSTHOG_KEY: ${{ secrets.POSTHOG_API_KEY }}
         run: |
           set -o pipefail
-          { bun run --filter @kilocode/kilo-docs build && bun run --filter @kilocode/kilo-docs test; } 2>&1 | tee docs-sync-out/verify.log
+          { bun run --filter @oynx/docs build && bun run --filter @oynx/docs test; } 2>&1 | tee docs-sync-out/verify.log
 
       - name: Fix verify failures (one pass)
         id: fix
@@ -209,7 +209,7 @@ jobs:
           # Headless kilo run auto-rejects every permission ask; the runner has no
           # user config granting bash, so without --auto the agent cannot run ordinary
           # shell commands against the repository.
-          kilo run --auto "The docs build or tests failed. Read the attached docs-sync-out/verify.log and fix the packages/kilo-docs changes so they pass. Do not revert doc edits; fix them. Do not modify anything outside packages/kilo-docs." \
+          kilo run --auto "The docs build or tests failed. Read the attached docs-sync-out/verify.log and fix the packages/oynx-docs changes so they pass. Do not revert doc edits; fix them. Do not modify anything outside packages/oynx-docs." \
             -m "$EDIT_MODEL" --variant "$DOCS_SYNC_VARIANT" --dir "$GITHUB_WORKSPACE" -f docs-sync-out/verify.log \
             | node .github/docs-sync/redact-stream.mjs \
             | tee -a docs-sync-out/edit-log.txt \
@@ -219,7 +219,7 @@ jobs:
           # abort here once the CLI half of this PR ships: a mid-stream session error
           # (or an auto-rejected ask) exits 1, verify2.log is never written, and
           # `Re-verify status` reports VERIFIED=false even when the docs build fine.
-          { bun run --filter @kilocode/kilo-docs build && bun run --filter @kilocode/kilo-docs test; } 2>&1 | tee docs-sync-out/verify2.log
+          { bun run --filter @oynx/docs build && bun run --filter @oynx/docs test; } 2>&1 | tee docs-sync-out/verify2.log
 
       - name: Re-verify status
         id: verified

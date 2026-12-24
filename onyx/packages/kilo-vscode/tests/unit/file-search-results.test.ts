@@ -164,7 +164,7 @@ describe("mergeFileSearchResults", () => {
     const result = mergeFileSearchResults({
       query: "amprov",
       backend: [
-        "packages/kilo-docs/pages/contributing/architecture/onboarding-improvements.md",
+        "packages/oynx-docs/pages/contributing/architecture/onboarding-improvements.md",
         "packages/kilo-vscode/src/agent-manager/AgentManagerProvider.ts",
       ],
       open: new Set(),

@@ -1,5 +1,5 @@
-import { IconButton } from "@kilocode/kilo-ui/icon-button"
-import { Tooltip } from "@kilocode/kilo-ui/tooltip"
+import { IconButton } from "@oynx/ui/icon-button"
+import { Tooltip } from "@oynx/ui/tooltip"
 import { onCleanup, Show, type Component } from "solid-js"
 import type { SpeechToText } from "./useSpeechToText"
 import { speechShortcutLabel, speechShortcutValue, toggleSpeech } from "./shortcut"

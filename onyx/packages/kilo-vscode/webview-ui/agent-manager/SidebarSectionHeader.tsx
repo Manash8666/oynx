@@ -1,6 +1,6 @@
 import { Show, type Component, type JSX } from "solid-js"
-import { Icon } from "@kilocode/kilo-ui/icon"
-import { IconButton } from "@kilocode/kilo-ui/icon-button"
+import { Icon } from "@oynx/ui/icon"
+import { IconButton } from "@oynx/ui/icon-button"
 
 interface Props {
   label: JSX.Element

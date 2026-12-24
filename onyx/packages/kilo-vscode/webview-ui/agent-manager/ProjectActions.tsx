@@ -1,10 +1,10 @@
 /** @jsxImportSource solid-js */
 
 import type { Component } from "solid-js"
-import { DropdownMenu } from "@kilocode/kilo-ui/dropdown-menu"
-import { Icon } from "@kilocode/kilo-ui/icon"
-import { IconButton } from "@kilocode/kilo-ui/icon-button"
-import { TooltipKeybind } from "@kilocode/kilo-ui/tooltip"
+import { DropdownMenu } from "@oynx/ui/dropdown-menu"
+import { Icon } from "@oynx/ui/icon"
+import { IconButton } from "@oynx/ui/icon-button"
+import { TooltipKeybind } from "@oynx/ui/tooltip"
 import type { LanguageContextValue } from "../src/context/language"
 import { parseBindingTokens } from "../src/utils/keybind-tokens"
 

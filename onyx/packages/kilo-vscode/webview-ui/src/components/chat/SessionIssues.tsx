@@ -1,7 +1,7 @@
 import { For, Show, type Component } from "solid-js"
-import { DropdownMenu } from "@kilocode/kilo-ui/dropdown-menu"
-import { IconButton } from "@kilocode/kilo-ui/icon-button"
-import { Tooltip } from "@kilocode/kilo-ui/tooltip"
+import { DropdownMenu } from "@oynx/ui/dropdown-menu"
+import { IconButton } from "@oynx/ui/icon-button"
+import { Tooltip } from "@oynx/ui/tooltip"
 import { useLanguage } from "../../context/language"
 import type { SessionIssue } from "./session-issues"
 

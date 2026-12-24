@@ -29,12 +29,12 @@ Object.assign(globalThis, {
 // Load browser modules only after the DOM globals exist.
 const { createStore } = await import("solid-js/store")
 const { render } = await import("solid-js/web")
-const { Part } = await import("@kilocode/kilo-ui/message-part")
+const { Part } = await import("@oynx/ui/message-part")
 const { DataProvider } = await import("@opencode-ai/ui/context/data")
 const { DialogProvider } = await import("@opencode-ai/ui/context/dialog")
-const { FileComponentProvider } = await import("@kilocode/kilo-ui/context/file")
-const { File } = await import("@kilocode/kilo-ui/file")
-const { MarkedProvider, createMarkedParser } = await import("@kilocode/kilo-ui/context/marked")
+const { FileComponentProvider } = await import("@oynx/ui/context/file")
+const { File } = await import("@oynx/ui/file")
+const { MarkedProvider, createMarkedParser } = await import("@oynx/ui/context/marked")
 const parser = createMarkedParser({})
 
 const message: AssistantMessage = {

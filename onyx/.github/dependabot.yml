@@ -9,7 +9,7 @@ updates:
   # A limit of 0 does not disable security updates: alerts still open PRs, and
   # security-findings-notify.yml reports them. Those PRs mostly edit upstream
   # manifests, and a root `overrides` or catalog pin can make them a no-op
-  # (check the resolved version in bun.lock before merging). packages/kilo-docs
+  # (check the resolved version in bun.lock before merging). packages/oynx-docs
   # has its own block below, since this scan can't see its separate
   # pnpm-lock.yaml.
   - package-ecosystem: "bun"
@@ -31,9 +31,9 @@ updates:
         patterns:
           - "*"
 
-  # packages/kilo-docs deploys separately via pnpm; see note above.
+  # packages/oynx-docs deploys separately via pnpm; see note above.
   - package-ecosystem: "npm"
-    directory: "/packages/kilo-docs"
+    directory: "/packages/oynx-docs"
     schedule:
       interval: "weekly"
     cooldown:

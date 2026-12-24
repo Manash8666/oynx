@@ -69,7 +69,7 @@ async function isKiloConsoleUpToDate(app: string, out: string) {
     path.join(app, "index.html"),
     path.resolve(dir, "../oynx-web-ui/src"),
     path.resolve(dir, "../oynx-indexing/src"),
-    path.resolve(dir, "../kilo-ui/src"),
+    path.resolve(dir, "../oynx-ui/src"),
     path.resolve(dir, "../ui/src"),
     path.resolve(dir, "../sdk/js/src"),
     path.resolve(dir, "../../bun.lock"),

@@ -1,1 +1,1 @@
-export * from "@kilocode/kilo-ui/session-diff"
+export * from "@oynx/ui/session-diff"

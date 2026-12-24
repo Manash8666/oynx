@@ -32,7 +32,7 @@ Note that this site is served under oynx.si/docs so the `/docs` prefix **must** 
 
 #### Generated screenshots
 
-When updating screenshots for active docs pages, prefer generated screenshot-test assets from `packages/kilo-docs/public/img/screenshot-tests/` and reference them as `/docs/img/screenshot-tests/...`. Only replace a hand-captured image when the generated screenshot matches the docs content closely. Do not replace screenshots in VSCode Legacy docs tabs or sections.
+When updating screenshots for active docs pages, prefer generated screenshot-test assets from `packages/oynx-docs/public/img/screenshot-tests/` and reference them as `/docs/img/screenshot-tests/...`. Only replace a hand-captured image when the generated screenshot matches the docs content closely. Do not replace screenshots in VSCode Legacy docs tabs or sections.
 
 If a docs page references a generated VS Code visual-regression screenshot, record that usage in `packages/kilo-vscode/tests/visual-regression.spec.ts` by adding the story ID to the `DOCS` map. If no matching generated screenshot exists, add or update a Storybook story in `packages/kilo-vscode/webview-ui/src/stories/` and let visual-regression CI generate the baseline.
 
@@ -76,7 +76,7 @@ Use the Markdoc codicon tag format:
 
 ### Style Guide
 
-Before writing documentation, review `packages/kilo-docs/STYLE_GUIDE.md` for voice, tone, and formatting conventions.
+Before writing documentation, review `packages/oynx-docs/STYLE_GUIDE.md` for voice, tone, and formatting conventions.
 
 ### Adding New Pages
 

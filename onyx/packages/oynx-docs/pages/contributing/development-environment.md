@@ -79,7 +79,7 @@ The project is organized into several key packages:
 - **`packages/opencode/`** - Onyx CLI, agent runtime, local HTTP server, session management, and TUI
 - **`packages/kilo-vscode/`** - VS Code extension, webview UI, Agent Manager, and extension packaging
 - **`packages/sdk/js/`** - Generated TypeScript SDK for the local server API
-- **`packages/kilo-docs/`** - Documentation site
+- **`packages/oynx-docs/`** - Documentation site
 - **`packages/kilo-jetbrains/`** - JetBrains plugin
 
 ## Development Workflow
@@ -223,9 +223,9 @@ bun run package
 From the repo root:
 
 ```bash
-bun run --filter @kilocode/kilo-docs test
-bun run --filter @kilocode/kilo-docs build
-bun run --filter @kilocode/kilo-docs dev
+bun run --filter @oynx/docs test
+bun run --filter @oynx/docs build
+bun run --filter @oynx/docs dev
 ```
 
 For manual documentation validation, run the docs site locally, preview the affected page, and check the changed links and rendered content.
@@ -245,7 +245,7 @@ For CLI and extension changes, useful evidence can include:
 For docs changes, useful evidence can include:
 
 - `bun run script/check-md-table-padding.ts --fix`
-- `bun run --filter @kilocode/kilo-docs test`
+- `bun run --filter @oynx/docs test`
 - Previewing the changed docs page locally, as described in [Documentation Contributions](/docs/contributing#documentation-contributions)
 
 If you cannot complete a relevant command, include all of the following in the PR:

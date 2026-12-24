@@ -1,1 +1,1 @@
-export * from "@kilocode/kilo-ui/error-details"
+export * from "@oynx/ui/error-details"

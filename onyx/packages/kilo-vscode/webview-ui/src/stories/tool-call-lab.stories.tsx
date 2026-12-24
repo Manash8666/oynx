@@ -26,7 +26,7 @@ import { ServerContext } from "../context/server"
 import { SessionContext } from "../context/session"
 import type { TranscriptDiffRow } from "../context/transcript-rows"
 import type { PermissionRequest, QuestionRequest, SuggestionRequest } from "../types/messages"
-import { writeToolOpen } from "../../../../kilo-ui/src/components/tool-open-state"
+import { writeToolOpen } from "../../../../oynx-ui/src/components/tool-open-state"
 
 registerExpandedTaskTool()
 registerVscodeToolOverrides()
@@ -54,8 +54,8 @@ const base: SDKAssistantMessage = {
 }
 
 const hits = [
-  'packages/kilo-ui/src/components/message-part.tsx:1847: <div data-component="tool-output">',
-  'packages/kilo-ui/src/components/basic-tool.css:250: [data-component="tool-output"]',
+  'packages/oynx-ui/src/components/message-part.tsx:1847: <div data-component="tool-output">',
+  'packages/oynx-ui/src/components/basic-tool.css:250: [data-component="tool-output"]',
   "packages/kilo-vscode/webview-ui/src/components/chat/VscodeToolOverrides.tsx:141: background process output",
 ].join("\n")
 
@@ -159,8 +159,8 @@ function done(
 
 const gapPatch = [
   "===================================================================",
-  "--- packages/kilo-ui/src/components/message-part.css",
-  "+++ packages/kilo-ui/src/components/message-part.css",
+  "--- packages/oynx-ui/src/components/message-part.css",
+  "+++ packages/oynx-ui/src/components/message-part.css",
   "@@ -560,5 +560,5 @@",
   ' html[data-theme="kilo-vscode"] [data-component="reasoning-part"] {',
   '   [data-component="collapsible"].tool-collapsible {',
@@ -324,11 +324,11 @@ const permissions: PermissionRequest[] = [
     id: "matrix-permission-edit",
     sessionID: SID,
     toolName: "edit",
-    patterns: ["packages/kilo-ui/src/components/message-part.css"],
-    always: ["packages/kilo-ui/src/components/*"],
+    patterns: ["packages/oynx-ui/src/components/message-part.css"],
+    always: ["packages/oynx-ui/src/components/*"],
     args: {
       filediff: {
-        file: "packages/kilo-ui/src/components/message-part.css",
+        file: "packages/oynx-ui/src/components/message-part.css",
         patch: gapPatch,
         additions: 1,
         deletions: 1,
@@ -370,7 +370,7 @@ const blocks: SDKPart[] = [
   done(
     "read",
     "read",
-    { filePath: "packages/kilo-ui/src/components/message-part.tsx", offset: 1788, limit: 80 },
+    { filePath: "packages/oynx-ui/src/components/message-part.tsx", offset: 1788, limit: 80 },
     "Read tool renderers",
   ),
   done(
@@ -386,7 +386,7 @@ const blocks: SDKPart[] = [
   done(
     "grep",
     "grep",
-    { pattern: "tool-collapsible", include: "*.css", path: "packages/kilo-ui/src/components" },
+    { pattern: "tool-collapsible", include: "*.css", path: "packages/oynx-ui/src/components" },
     "Find gaps",
     hits,
   ),
@@ -415,7 +415,7 @@ const blocks: SDKPart[] = [
   tool("matrix-edit", "matrix-call-edit", "edit", {
     status: "completed",
     input: {
-      filePath: "packages/kilo-ui/src/components/message-part.css",
+      filePath: "packages/oynx-ui/src/components/message-part.css",
       oldString: "gap: 4px;",
       newString: "gap: 8px;",
     },
@@ -423,13 +423,13 @@ const blocks: SDKPart[] = [
     title: "Edit reasoning gap",
     metadata: {
       filediff: {
-        file: "packages/kilo-ui/src/components/message-part.css",
+        file: "packages/oynx-ui/src/components/message-part.css",
         patch: gapPatch,
         additions: 1,
         deletions: 1,
       },
       diagnostics: {
-        "/project/packages/kilo-ui/src/components/message-part.css": [
+        "/project/packages/oynx-ui/src/components/message-part.css": [
           {
             severity: 2,
             message: "Verify spacing token consistency",
@@ -472,15 +472,15 @@ const blocks: SDKPart[] = [
     status: "completed",
     input: {
       patchText:
-        "*** Begin Patch\n*** Update File: packages/kilo-ui/src/components/message-part.css\n@@\n-gap: 4px;\n+gap: 8px;\n*** End Patch",
+        "*** Begin Patch\n*** Update File: packages/oynx-ui/src/components/message-part.css\n@@\n-gap: 4px;\n+gap: 8px;\n*** End Patch",
     },
     output: "",
     title: "Patch three files",
     metadata: {
       files: [
         {
-          filePath: "/project/packages/kilo-ui/src/components/message-part.css",
-          relativePath: "packages/kilo-ui/src/components/message-part.css",
+          filePath: "/project/packages/oynx-ui/src/components/message-part.css",
+          relativePath: "packages/oynx-ui/src/components/message-part.css",
           type: "update",
           patch: gapPatch,
           diff: gapPatch,
@@ -794,13 +794,13 @@ const blocks: SDKPart[] = [
   done(
     "semantic-search",
     "semantic_search",
-    { query: "tool renderer selection", path: "packages/kilo-ui" },
+    { query: "tool renderer selection", path: "packages/oynx-ui" },
     "Semantic code search",
-    "Found 1 result in packages/kilo-ui/src/components/message-part.tsx",
+    "Found 1 result in packages/oynx-ui/src/components/message-part.tsx",
     {
       results: [
         {
-          filePath: "packages/kilo-ui/src/components/message-part.tsx",
+          filePath: "packages/oynx-ui/src/components/message-part.tsx",
           score: 0.92,
           startLine: 1210,
           endLine: 1220,
@@ -845,13 +845,13 @@ const blocks: SDKPart[] = [
     "codesearch",
     { query: "tool renderer selection" },
     "Legacy code search",
-    "https://github.com/Manash8666/oynx.git/blob/main/packages/kilo-ui/src/components/message-part.tsx",
+    "https://github.com/Manash8666/oynx.git/blob/main/packages/oynx-ui/src/components/message-part.tsx",
   ),
   tool(
     "matrix-tool-hint",
     "matrix-call-tool-hint",
     "edit",
-    failed({ filePath: "packages/kilo-ui/src/components/message-part.css" }, "oldString and newString are identical"),
+    failed({ filePath: "packages/oynx-ui/src/components/message-part.css" }, "oldString and newString are identical"),
   ),
   tool(
     "matrix-tool-error",

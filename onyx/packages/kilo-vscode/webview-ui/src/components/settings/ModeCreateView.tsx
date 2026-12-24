@@ -1,8 +1,8 @@
 import { Component, Show, createSignal } from "solid-js"
-import { TextField } from "@kilocode/kilo-ui/text-field"
-import { Card } from "@kilocode/kilo-ui/card"
-import { Button } from "@kilocode/kilo-ui/button"
-import { IconButton } from "@kilocode/kilo-ui/icon-button"
+import { TextField } from "@oynx/ui/text-field"
+import { Card } from "@oynx/ui/card"
+import { Button } from "@oynx/ui/button"
+import { IconButton } from "@oynx/ui/icon-button"
 
 import { useConfig } from "../../context/config"
 import { useLanguage } from "../../context/language"

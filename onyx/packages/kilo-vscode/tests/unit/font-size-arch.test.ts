@@ -20,7 +20,7 @@ const TARGETS = [
   path.join(ROOT, "webview-ui/marketplace"),
   path.join(ROOT, "webview-ui/diff-viewer"),
   path.join(ROOT, "webview-ui/diff-virtual"),
-  path.join(REPO, "packages/kilo-ui/src/components"),
+  path.join(REPO, "packages/oynx-ui/src/components"),
 ]
 
 const WATCHED_PROVIDERS = [
@@ -101,7 +101,7 @@ describe("webview font-size architecture", () => {
   })
 
   it("scales answered questions with the tool output font", () => {
-    const css = fs.readFileSync(path.join(REPO, "packages/kilo-ui/src/components/message-part.css"), "utf-8")
+    const css = fs.readFileSync(path.join(REPO, "packages/oynx-ui/src/components/message-part.css"), "utf-8")
     const block = css.slice(css.indexOf('[data-component="question-answers"]'))
     expect(block.slice(0, block.indexOf('[data-slot="question-answer-item"]'))).toContain(
       "font-size: var(--kilo-font-size-12)",
@@ -111,8 +111,8 @@ describe("webview font-size architecture", () => {
 
   it("uses scalable line heights in polished tool previews", () => {
     const files = [
-      path.join(REPO, "packages/kilo-ui/src/components/basic-tool.css"),
-      path.join(REPO, "packages/kilo-ui/src/components/message-part.css"),
+      path.join(REPO, "packages/oynx-ui/src/components/basic-tool.css"),
+      path.join(REPO, "packages/oynx-ui/src/components/message-part.css"),
     ]
     const violations = files.flatMap((file) => {
       const src = stripComments(fs.readFileSync(file, "utf-8"))

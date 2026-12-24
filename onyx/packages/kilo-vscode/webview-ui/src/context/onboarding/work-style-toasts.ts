@@ -1,4 +1,4 @@
-import { showToast } from "@kilocode/kilo-ui/toast"
+import { showToast } from "@oynx/ui/toast"
 import type { LanguageContextValue } from "../language"
 
 export function createWorkStyleToasts(t: LanguageContextValue["t"]) {

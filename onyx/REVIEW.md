@@ -13,9 +13,9 @@ CI already runs and will report failures directly. Do **not** comment on:
 - `knip` unused exports
 - `onyx_change` marker rules — both directions:
   - Missing markers on shared opencode files (`script/check-opencode-annotations.ts`)
-  - Markers present in kilo-only paths like `packages/kilo-vscode/`, `packages/kilo-ui/`, `packages/opencode/src/kilocode/` (`bun run check-kilocode-change`)
+  - Markers present in kilo-only paths like `packages/kilo-vscode/`, `packages/oynx-ui/`, `packages/opencode/src/kilocode/` (`bun run check-kilocode-change`)
 - Workflow allowlist drift (`script/check-workflows.ts`)
-- Stale `packages/kilo-docs/source-links.md` (`script/extract-source-links.ts`)
+- Stale `packages/oynx-docs/source-links.md` (`script/extract-source-links.ts`)
 - Markdown table padding (`script/check-md-table-padding.ts`)
 - Visual regression snapshots (CI generates baselines on Linux)
 - SDK regeneration drift (`generate.yml`)

@@ -57,7 +57,7 @@ Example. Input:
       "source": "commit:9dd2c07",
       "date": "2026-08-03",
       "message": "docs: remove experimental features page",
-      "files": ["packages/kilo-docs/pages/code-with-ai/experimental-features.md"],
+      "files": ["packages/oynx-docs/pages/code-with-ai/experimental-features.md"],
       "diff": "- removed the entire experimental features page\n- the page documented features behind unreleased flags"
     }
   ]

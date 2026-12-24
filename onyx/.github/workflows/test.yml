@@ -49,7 +49,7 @@ jobs:
               - '!.kilo/plans/**'
               - '!packages/kilo-jetbrains/**'
               - '!packages/kilo-vscode/**'
-              - '!packages/kilo-docs/**'
+              - '!packages/oynx-docs/**'
               - '!packages/extensions/zed/**'
               - '!specs/**'
               - '!perf/**'

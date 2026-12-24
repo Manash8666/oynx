@@ -7,9 +7,9 @@
  */
 
 import { createSignal, createMemo, createEffect, onCleanup, ParentComponent, Accessor } from "solid-js"
-import { I18nProvider, pluralCategory, pluralKey } from "@kilocode/kilo-ui/context"
-import type { UiI18nKey, UiI18nParams, UiI18nPluralKey } from "@kilocode/kilo-ui/context"
-import { dict as uiEn } from "@kilocode/kilo-ui/i18n/en"
+import { I18nProvider, pluralCategory, pluralKey } from "@oynx/ui/context"
+import type { UiI18nKey, UiI18nParams, UiI18nPluralKey } from "@oynx/ui/context"
+import { dict as uiEn } from "@oynx/ui/i18n/en"
 import { dict as appEn } from "../i18n/en"
 import { dict as amEn } from "../../agent-manager/i18n/en"
 import { dict as kiloEn } from "@oynx/i18n/en"

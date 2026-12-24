@@ -1,1 +1,1 @@
-export * from "@kilocode/kilo-ui/lucide"
+export * from "@oynx/ui/lucide"

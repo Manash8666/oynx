@@ -1,5 +1,5 @@
-import { IconButton } from "@kilocode/kilo-ui/icon-button"
-import { TextField } from "@kilocode/kilo-ui/text-field"
+import { IconButton } from "@oynx/ui/icon-button"
+import { TextField } from "@oynx/ui/text-field"
 import { Show } from "solid-js"
 import { useLanguage } from "../../context/language"
 

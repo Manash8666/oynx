@@ -4,7 +4,7 @@ import {
   resetToolOpenState,
   toolOpenKey,
   writeToolOpen,
-} from "../../../kilo-ui/src/components/tool-open-state"
+} from "../../../oynx-ui/src/components/tool-open-state"
 
 describe("tool open state", () => {
   beforeEach(() => {

@@ -30,7 +30,7 @@ const forbidden: { pattern: string; reason: string; allow?: string[] }[] = [
       "translations/README.",
       ".opencode/glossary/",
       "packages/kilo-vscode/AGENTS.md",
-      "packages/kilo-docs/source-links.md",
+      "packages/oynx-docs/source-links.md",
       "patches/",
       "script/upstream/",
       "translations/",

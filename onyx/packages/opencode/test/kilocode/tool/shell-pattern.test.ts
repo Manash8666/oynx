@@ -159,7 +159,7 @@ const denied = [
   "git log --reverse --format='%h %s' $(git merge-base origin/main HEAD)..HEAD",
   "bun -e 'console.log(\"x => \" + import.meta.resolve(\"y\"))'",
   "python3 -c 'import json; print(1)'",
-  'ls packages/kilo-ui/src/components/ | grep -iE "text|input" | awk 1',
+  'ls packages/oynx-ui/src/components/ | grep -iE "text|input" | awk 1',
   // Quoting the parser resolves correctly where a text scanner did not.
   "cat $" + q + "a\\" + q + "b" + q + " > out.txt",
   "cat $" + q + "a\\" + q + "b" + q + " | tee out.txt",

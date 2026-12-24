@@ -8,13 +8,13 @@ on:
     paths:
       - "packages/kilo-vscode/**"
       - "packages/ui/**"
-      - "packages/kilo-ui/**"
+      - "packages/oynx-ui/**"
       - ".github/workflows/test-vscode.yml"
   pull_request:
     paths:
       - "packages/kilo-vscode/**"
       - "packages/ui/**"
-      - "packages/kilo-ui/**"
+      - "packages/oynx-ui/**"
       - ".github/workflows/test-vscode.yml"
   workflow_dispatch:
 

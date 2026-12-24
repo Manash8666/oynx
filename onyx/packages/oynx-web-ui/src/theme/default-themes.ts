@@ -1,1 +1,1 @@
-export * from "@kilocode/kilo-ui/theme/default-themes"
+export * from "@oynx/ui/theme/default-themes"

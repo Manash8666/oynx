@@ -1,4 +1,4 @@
-import { Button } from "@kilocode/kilo-ui/button"
+import { Button } from "@oynx/ui/button"
 import { useVSCode } from "../../context/vscode"
 import { useLanguage } from "../../context/language"
 

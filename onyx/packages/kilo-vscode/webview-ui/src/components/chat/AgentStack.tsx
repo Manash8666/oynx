@@ -30,12 +30,12 @@ import {
   onMount,
   untrack,
 } from "solid-js"
-import { AgentAvatar } from "@kilocode/kilo-ui/agent-avatar"
-import { Button } from "@kilocode/kilo-ui/button"
-import { Icon } from "@kilocode/kilo-ui/icon"
-import { IconButton } from "@kilocode/kilo-ui/icon-button"
-import { Popover } from "@kilocode/kilo-ui/popover"
-import { Tooltip } from "@kilocode/kilo-ui/tooltip"
+import { AgentAvatar } from "@oynx/ui/agent-avatar"
+import { Button } from "@oynx/ui/button"
+import { Icon } from "@oynx/ui/icon"
+import { IconButton } from "@oynx/ui/icon-button"
+import { Popover } from "@oynx/ui/popover"
+import { Tooltip } from "@oynx/ui/tooltip"
 import { useLanguage } from "../../context/language"
 import { useSession } from "../../context/session"
 import { useRunBoundary } from "./run-boundary"

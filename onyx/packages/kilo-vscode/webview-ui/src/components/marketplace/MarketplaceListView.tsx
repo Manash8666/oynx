@@ -1,9 +1,9 @@
 import { createSignal, createMemo, createEffect, For, Show } from "solid-js"
-import { TextField } from "@kilocode/kilo-ui/text-field"
-import { Select } from "@kilocode/kilo-ui/select"
-import { Tag } from "@kilocode/kilo-ui/tag"
-import { Spinner } from "@kilocode/kilo-ui/spinner"
-import { Checkbox } from "@kilocode/kilo-ui/checkbox"
+import { TextField } from "@oynx/ui/text-field"
+import { Select } from "@oynx/ui/select"
+import { Tag } from "@oynx/ui/tag"
+import { Spinner } from "@oynx/ui/spinner"
+import { Checkbox } from "@oynx/ui/checkbox"
 import type {
   MarketplaceItem,
   McpMarketplaceItem,

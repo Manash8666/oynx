@@ -125,7 +125,7 @@ Use the Markdoc image tag format:
 
 **Image path rules:**
 - Always include `/docs` prefix
-- Use generated screenshots from `packages/kilo-docs/public/img/screenshot-tests/` when available
+- Use generated screenshots from `packages/oynx-docs/public/img/screenshot-tests/` when available
 - Write descriptive alt text for accessibility
 
 ### Tables

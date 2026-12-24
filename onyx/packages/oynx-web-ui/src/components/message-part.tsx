@@ -1,1 +1,1 @@
-export * from "@kilocode/kilo-ui/message-part"
+export * from "@oynx/ui/message-part"

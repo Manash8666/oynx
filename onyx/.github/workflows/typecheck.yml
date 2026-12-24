@@ -38,7 +38,7 @@ jobs:
               - '!.kilo/plans/**'
               - '!packages/opencode/**'
               - '!packages/kilo-vscode/**'
-              - '!packages/kilo-docs/**'
+              - '!packages/oynx-docs/**'
   # onyx_change end
 
   typecheck-js:

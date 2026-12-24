@@ -817,7 +817,7 @@ function case2h_pendingCauseIsReadable() {
   const cwd = setupEditCwd(worthy, triage)
   // Verbatim shape of a real kilo TUI stderr line (see PR #12521's pending table).
   const ESC = "\u001b"
-  const stderrText = `${ESC}[0m→ ${ESC}[0mRead packages/kilo-docs/AGENTS.md${ESC}[2K${ESC}[1G done`
+  const stderrText = `${ESC}[0m→ ${ESC}[0mRead packages/oynx-docs/AGENTS.md${ESC}[2K${ESC}[1G done`
   const kiloDir = makeStubKiloDir({ mode: "stderr-exit0", stderrText })
 
   const result = runNodeScript(EDIT_SCRIPT, {
@@ -838,7 +838,7 @@ function case2h_pendingCauseIsReadable() {
     assert.equal(e.action, "pending", `expected pending, got ${JSON.stringify(e)}`)
     assert.ok(!e.reason.includes(ESC), `pending reason must not contain ANSI escapes: ${JSON.stringify(e.reason)}`)
     // Non-vacuous: the diagnostic text itself must survive the strip.
-    assert.match(e.reason, /Read packages\/kilo-docs\/AGENTS\.md/)
+    assert.match(e.reason, /Read packages\/oynx-docs\/AGENTS\.md/)
   }
 
   // The raw artifact log keeps the escapes — it is the debugging record.
@@ -910,7 +910,7 @@ function case3_watermark() {
   {
     const worthy = [prA, prB]
     const summary = [
-      { pr: 10, url: prA.url, action: "updated packages/kilo-docs/pages/x.md", reason: "" },
+      { pr: 10, url: prA.url, action: "updated packages/oynx-docs/pages/x.md", reason: "" },
       { pr: 11, url: prB.url, action: "skipped", reason: "already documented" },
     ]
     const triage = [
@@ -1899,17 +1899,17 @@ function case10_learnings() {
 
     // Branch
     gitIn(dir, ["checkout", "-b", "docs/auto-sync"])
-    // 1. kiloconnect[bot] commit that touches packages/kilo-docs/pages/x.md
+    // 1. kiloconnect[bot] commit that touches packages/oynx-docs/pages/x.md
     gitIn(dir, ["config", "user.email", kiloconnectBotEmail])
-    fs.mkdirSync(path.join(dir, "packages", "kilo-docs", "pages"), { recursive: true })
-    fs.writeFileSync(path.join(dir, "packages", "kilo-docs", "pages", "x.md"), "# x\n")
-    gitIn(dir, ["add", "packages/kilo-docs/pages/x.md"])
+    fs.mkdirSync(path.join(dir, "packages", "oynx-docs", "pages"), { recursive: true })
+    fs.writeFileSync(path.join(dir, "packages", "oynx-docs", "pages", "x.md"), "# x\n")
+    gitIn(dir, ["add", "packages/oynx-docs/pages/x.md"])
     gitIn(dir, ["commit", "-m", "docs: add x page"])
     const kiloconnectSha = gitIn(dir, ["rev-parse", "HEAD"])
     // 2. github-actions[bot] commit
     gitIn(dir, ["config", "user.email", githubBotEmail])
-    fs.writeFileSync(path.join(dir, "packages", "kilo-docs", "pages", "y.md"), "# y\n")
-    gitIn(dir, ["add", "packages/kilo-docs/pages/y.md"])
+    fs.writeFileSync(path.join(dir, "packages", "oynx-docs", "pages", "y.md"), "# y\n")
+    gitIn(dir, ["add", "packages/oynx-docs/pages/y.md"])
     gitIn(dir, ["commit", "-m", "docs: add y page"])
     // 3. Merge commit (non-merge filter)
     gitIn(dir, ["config", "user.email", "someone@example.com"])
@@ -1980,9 +1980,9 @@ function case10_learnings() {
 
     // Commit A: non-UTC offset, chronologically earliest (UTC 08:00)
     // iso = 2026-08-03T13:00:00+05:00
-    fs.mkdirSync(path.join(dir, "packages", "kilo-docs", "pages"), { recursive: true })
-    fs.writeFileSync(path.join(dir, "packages", "kilo-docs", "pages", "x.md"), "# x\n")
-    gitIn(dir, ["add", "packages/kilo-docs/pages/x.md"])
+    fs.mkdirSync(path.join(dir, "packages", "oynx-docs", "pages"), { recursive: true })
+    fs.writeFileSync(path.join(dir, "packages", "oynx-docs", "pages", "x.md"), "# x\n")
+    gitIn(dir, ["add", "packages/oynx-docs/pages/x.md"])
     gitIn(dir, ["commit", "-m", "first edit x", "--author", `kiloconnect[bot] <${kiloconnectBotEmail}>`], {
       GIT_COMMITTER_DATE: "2026-08-03T13:00:00+05:00",
     })
@@ -1991,8 +1991,8 @@ function case10_learnings() {
     // Commit B: UTC offset, chronologically later (UTC 09:00)
     // iso = 2026-08-03T09:00:00Z — string comparison would pick this as "earlier" (09 < 13)
     // but chronologically A is earlier (08:00 < 09:00)
-    fs.writeFileSync(path.join(dir, "packages", "kilo-docs", "pages", "x.md"), "# x\n## edit\n")
-    gitIn(dir, ["add", "packages/kilo-docs/pages/x.md"])
+    fs.writeFileSync(path.join(dir, "packages", "oynx-docs", "pages", "x.md"), "# x\n## edit\n")
+    gitIn(dir, ["add", "packages/oynx-docs/pages/x.md"])
     gitIn(dir, ["commit", "-m", "second edit x", "--author", `kiloconnect[bot] <${kiloconnectBotEmail}>`], {
       GIT_COMMITTER_DATE: "2026-08-03T09:00:00Z",
     })
@@ -2002,10 +2002,10 @@ function case10_learnings() {
     const existing = [
       { id: "pre", rule: "Pre-existing rule.", scope: "both", source: "commit:0000000", date: "2026-01-01" },
     ]
-    const learningsPath = path.join(dir, "packages", "kilo-docs", "LEARNINGS.md")
+    const learningsPath = path.join(dir, "packages", "oynx-docs", "LEARNINGS.md")
     fs.mkdirSync(path.dirname(learningsPath), { recursive: true })
     fs.writeFileSync(learningsPath, renderLearnings(existing))
-    gitIn(dir, ["add", "packages/kilo-docs/LEARNINGS.md"])
+    gitIn(dir, ["add", "packages/oynx-docs/LEARNINGS.md"])
     gitIn(dir, ["commit", "-m", "seed learnings", "--author", `kiloconnect[bot] <${kiloconnectBotEmail}>`])
 
     const cwd = setupLearnRepo(dir)
@@ -2019,7 +2019,7 @@ function case10_learnings() {
         {
           id: 101,
           created_at: "2026-08-03T05:30:00Z",
-          path: "packages/kilo-docs/pages/x.md",
+          path: "packages/oynx-docs/pages/x.md",
           body: "Please fix the docs.",
           author_association: "MEMBER",
           user: { login: "maintainer" },
@@ -2054,7 +2054,7 @@ function case10_learnings() {
 
     // Comment must be associated with commit A (chronologically earliest)
     assert.ok(commitA.comment, "commit A must have the comment associated")
-    assert.equal(commitA.comment.path, "packages/kilo-docs/pages/x.md")
+    assert.equal(commitA.comment.path, "packages/oynx-docs/pages/x.md")
     assert.equal(commitB.comment, undefined, "commit B must not have the comment associated")
 
     // No standalone comment candidate — the comment was correlated, not orphaned
@@ -2073,20 +2073,20 @@ function case10_learnings() {
 
     gitIn(dir, ["checkout", "-b", "docs/auto-sync"])
     // corrective commit
-    fs.mkdirSync(path.join(dir, "packages", "kilo-docs", "pages"), { recursive: true })
-    fs.writeFileSync(path.join(dir, "packages", "kilo-docs", "pages", "x.md"), "# x\n")
-    gitIn(dir, ["add", "packages/kilo-docs/pages/x.md"])
+    fs.mkdirSync(path.join(dir, "packages", "oynx-docs", "pages"), { recursive: true })
+    fs.writeFileSync(path.join(dir, "packages", "oynx-docs", "pages", "x.md"), "# x\n")
+    gitIn(dir, ["add", "packages/oynx-docs/pages/x.md"])
     gitIn(dir, ["commit", "-m", "docs update", "--author", `kiloconnect[bot] <${kiloconnectBotEmail}>`])
 
     // Write LEARNINGS.md on the branch first, so the marker can point to the tip after it
     const existing = [
       { id: "test", rule: "existing rule", scope: "both", source: "commit:0000000", date: "2026-01-01" },
     ]
-    const learningsPath = path.join(dir, "packages", "kilo-docs", "LEARNINGS.md")
+    const learningsPath = path.join(dir, "packages", "oynx-docs", "LEARNINGS.md")
     const learningsContent = renderLearnings(existing)
     fs.mkdirSync(path.dirname(learningsPath), { recursive: true })
     fs.writeFileSync(learningsPath, learningsContent)
-    gitIn(dir, ["add", "packages/kilo-docs/LEARNINGS.md"])
+    gitIn(dir, ["add", "packages/oynx-docs/LEARNINGS.md"])
     gitIn(dir, ["commit", "-m", "seed learnings"])
 
     const tip = gitIn(dir, ["rev-parse", "HEAD"])
@@ -2123,7 +2123,7 @@ function case10_learnings() {
     assert.deepEqual(out, existing, "learnings.json must equal existing entries")
 
     // Run apply and prove LEARNINGS.md is byte-unchanged
-    const lp = path.join(cwd, "packages", "kilo-docs", "LEARNINGS.md")
+    const lp = path.join(cwd, "packages", "oynx-docs", "LEARNINGS.md")
     const before = fs.readFileSync(lp, "utf8")
     runNodeScript(LEARN_SCRIPT, {
       cwd,
@@ -2145,9 +2145,9 @@ function case10_learnings() {
     gitIn(dir, ["commit", "-m", "base"])
 
     gitIn(dir, ["checkout", "-b", "docs/auto-sync"])
-    fs.mkdirSync(path.join(dir, "packages", "kilo-docs", "pages"), { recursive: true })
-    fs.writeFileSync(path.join(dir, "packages", "kilo-docs", "pages", "x.md"), "# x\n")
-    gitIn(dir, ["add", "packages/kilo-docs/pages/x.md"])
+    fs.mkdirSync(path.join(dir, "packages", "oynx-docs", "pages"), { recursive: true })
+    fs.writeFileSync(path.join(dir, "packages", "oynx-docs", "pages", "x.md"), "# x\n")
+    gitIn(dir, ["add", "packages/oynx-docs/pages/x.md"])
     gitIn(dir, ["commit", "-m", "docs update", "--author", `kiloconnect[bot] <${kiloconnectBotEmail}>`])
     let tip = gitIn(dir, ["rev-parse", "HEAD"])
 
@@ -2185,13 +2185,13 @@ function case10_learnings() {
       assert.equal(out1.length, 1)
       assert.equal(out1[0].id, "new-rule")
       // Write LEARNINGS.md on the branch so second run sees existing entries
-      const learningsPath = path.join(dir, "packages", "kilo-docs", "LEARNINGS.md")
+      const learningsPath = path.join(dir, "packages", "oynx-docs", "LEARNINGS.md")
       fs.mkdirSync(path.dirname(learningsPath), { recursive: true })
       fs.writeFileSync(learningsPath, renderLearnings(out1))
-      gitIn(dir, ["add", "packages/kilo-docs/LEARNINGS.md"])
+      gitIn(dir, ["add", "packages/oynx-docs/LEARNINGS.md"])
       gitIn(dir, ["commit", "-m", "seed learnings"])
       tip = gitIn(dir, ["rev-parse", "HEAD"])
-      firstLEARNINGS = fs.readFileSync(path.join(dir, "packages", "kilo-docs", "LEARNINGS.md"), "utf8")
+      firstLEARNINGS = fs.readFileSync(path.join(dir, "packages", "oynx-docs", "LEARNINGS.md"), "utf8")
     }
 
     // Second run with marker covering first run's result
@@ -2227,7 +2227,7 @@ function case10_learnings() {
         args: ["--apply"],
         env: { DOCS_SYNC_BACKOFF_MS: "0" },
       })
-      const afterApply = fs.readFileSync(path.join(dir, "packages", "kilo-docs", "LEARNINGS.md"), "utf8")
+      const afterApply = fs.readFileSync(path.join(dir, "packages", "oynx-docs", "LEARNINGS.md"), "utf8")
       assert.equal(afterApply.length, firstLEARNINGS.length, "LEARNINGS.md must be same length after apply")
       assert.equal(afterApply, firstLEARNINGS, "LEARNINGS.md must be byte-identical after apply")
     }
@@ -2262,9 +2262,9 @@ function case10_learnings() {
     gitIn(dir, ["commit", "-m", "base"])
     gitIn(dir, ["checkout", "-b", "docs/auto-sync"])
     // Add a corrective commit so extraction has a candidate
-    fs.mkdirSync(path.join(dir, "packages", "kilo-docs", "pages"), { recursive: true })
-    fs.writeFileSync(path.join(dir, "packages", "kilo-docs", "pages", "x.md"), "# x\n")
-    gitIn(dir, ["add", "packages/kilo-docs/pages/x.md"])
+    fs.mkdirSync(path.join(dir, "packages", "oynx-docs", "pages"), { recursive: true })
+    fs.writeFileSync(path.join(dir, "packages", "oynx-docs", "pages", "x.md"), "# x\n")
+    gitIn(dir, ["add", "packages/oynx-docs/pages/x.md"])
     gitIn(dir, ["commit", "-m", "docs update", "--author", `kiloconnect[bot] <${kiloconnectBotEmail}>`])
     const commitSha = gitIn(dir, ["rev-parse", "HEAD"])
 
@@ -2357,19 +2357,19 @@ function case10_learnings() {
     gitIn(dir, ["add", "base.txt"])
     gitIn(dir, ["commit", "-m", "base"])
     gitIn(dir, ["checkout", "-b", "docs/auto-sync"])
-    fs.mkdirSync(path.join(dir, "packages", "kilo-docs", "pages"), { recursive: true })
-    fs.writeFileSync(path.join(dir, "packages", "kilo-docs", "pages", "x.md"), "# x\n")
-    gitIn(dir, ["add", "packages/kilo-docs/pages/x.md"])
+    fs.mkdirSync(path.join(dir, "packages", "oynx-docs", "pages"), { recursive: true })
+    fs.writeFileSync(path.join(dir, "packages", "oynx-docs", "pages", "x.md"), "# x\n")
+    gitIn(dir, ["add", "packages/oynx-docs/pages/x.md"])
     gitIn(dir, ["commit", "-m", "docs update", "--author", `kiloconnect[bot] <${kiloconnectBotEmail}>`])
 
     const existing = [
       { id: "test", rule: "existing rule", scope: "both", source: "commit:0000000", date: "2026-01-01" },
     ]
     // Write LEARNINGS.md on the branch so learn.mjs reads it as existing entries
-    const learningsPath = path.join(dir, "packages", "kilo-docs", "LEARNINGS.md")
+    const learningsPath = path.join(dir, "packages", "oynx-docs", "LEARNINGS.md")
     fs.mkdirSync(path.dirname(learningsPath), { recursive: true })
     fs.writeFileSync(learningsPath, renderLearnings(existing))
-    gitIn(dir, ["add", "packages/kilo-docs/LEARNINGS.md"])
+    gitIn(dir, ["add", "packages/oynx-docs/LEARNINGS.md"])
     gitIn(dir, ["commit", "-m", "seed learnings"])
 
     const cwd = setupLearnRepo(dir)
@@ -2407,7 +2407,7 @@ function case10_learnings() {
     }
 
     // Run apply and prove LEARNINGS.md is byte-unchanged
-    const lp = path.join(cwd, "packages", "kilo-docs", "LEARNINGS.md")
+    const lp = path.join(cwd, "packages", "oynx-docs", "LEARNINGS.md")
     const before = fs.readFileSync(lp, "utf8")
     runNodeScript(LEARN_SCRIPT, {
       cwd,
@@ -2447,7 +2447,7 @@ function case10_learnings() {
     }
     const entryWithPage = {
       id: "bad-page",
-      rule: "Edit packages/kilo-docs/pages/x.md",
+      rule: "Edit packages/oynx-docs/pages/x.md",
       scope: "both",
       source: "commit:aaaaaaa",
       date: "2026-08-03",
@@ -2591,14 +2591,14 @@ function case10_learnings() {
   // 10i — draft gate (nonContentFiles)
   {
     console.log("  10i — draft gate")
-    const files = ["packages/kilo-docs/LEARNINGS.md", "packages/kilo-docs/pages/a.md"]
+    const files = ["packages/oynx-docs/LEARNINGS.md", "packages/oynx-docs/pages/a.md"]
     const result = nonContentFiles(files)
     assert.equal(result.length, 0, "LEARNINGS.md and pages must not trigger the draft gate")
     // Still flags non-content
-    const withConfig = ["packages/kilo-docs/next.config.js"]
+    const withConfig = ["packages/oynx-docs/next.config.js"]
     const flagged = nonContentFiles(withConfig)
     assert.equal(flagged.length, 1, "next.config.js must still trigger the gate")
-    assert.equal(flagged[0], "packages/kilo-docs/next.config.js")
+    assert.equal(flagged[0], "packages/oynx-docs/next.config.js")
   }
 
   // 10j — no --auto on extraction call
@@ -2630,8 +2630,8 @@ Just prose, not a rule line.
 
   // 10l — first-run fallback (main when branch has none)
   // Prove the git commands learn.mjs relies on: when the branch file is absent,
-  // git show origin/<branch>:packages/kilo-docs/LEARNINGS.md fails, and
-  // git show origin/main:packages/kilo-docs/LEARNINGS.md returns the main's entries.
+  // git show origin/<branch>:packages/oynx-docs/LEARNINGS.md fails, and
+  // git show origin/main:packages/oynx-docs/LEARNINGS.md returns the main's entries.
   {
     console.log("  10l — empty file fallback")
     const dir = mktemp("docs-sync-learn-l-")
@@ -2641,16 +2641,16 @@ Just prose, not a rule line.
     const entries = [
       { id: "test", rule: "Test rule text.", scope: "both", source: "commit:aaaaaaa", date: "2026-01-01" },
     ]
-    const lp = path.join(dir, "packages", "kilo-docs", "LEARNINGS.md")
+    const lp = path.join(dir, "packages", "oynx-docs", "LEARNINGS.md")
     fs.mkdirSync(path.dirname(lp), { recursive: true })
     fs.writeFileSync(lp, renderLearnings(entries))
-    gitIn(dir, ["add", "packages/kilo-docs/LEARNINGS.md"])
+    gitIn(dir, ["add", "packages/oynx-docs/LEARNINGS.md"])
     gitIn(dir, ["commit", "-m", "main learnings"])
 
     // Branch from main, then remove LEARNINGS.md
     gitIn(dir, ["checkout", "-b", "docs/auto-sync"])
     fs.rmSync(lp)
-    gitIn(dir, ["add", "packages/kilo-docs/LEARNINGS.md"])
+    gitIn(dir, ["add", "packages/oynx-docs/LEARNINGS.md"])
     gitIn(dir, ["commit", "-m", "remove learnings on branch"])
 
     // Set up origin refs so git show origin/<ref> resolves
@@ -2659,14 +2659,14 @@ Just prose, not a rule line.
     // git show on branch must fail — file absent at that ref
     let branchFailed = false
     try {
-      gitIn(dir, ["show", "origin/docs/auto-sync:packages/kilo-docs/LEARNINGS.md"])
+      gitIn(dir, ["show", "origin/docs/auto-sync:packages/oynx-docs/LEARNINGS.md"])
     } catch {
       branchFailed = true
     }
     assert.ok(branchFailed, "git show on branch must fail when LEARNINGS.md absent")
 
     // git show on main must succeed with the main's entries
-    const mainContent = gitIn(dir, ["show", "origin/main:packages/kilo-docs/LEARNINGS.md"])
+    const mainContent = gitIn(dir, ["show", "origin/main:packages/oynx-docs/LEARNINGS.md"])
     const parsed = parseLearnings(mainContent)
     assert.equal(parsed.length, 1, "main fallback must return the main's entries")
     assert.equal(parsed[0].id, "test")
@@ -2689,9 +2689,9 @@ Just prose, not a rule line.
     gitIn(dir, ["add", "base.txt"])
     gitIn(dir, ["commit", "-m", "base"])
     gitIn(dir, ["checkout", "-b", "docs/auto-sync"])
-    fs.mkdirSync(path.join(dir, "packages", "kilo-docs", "pages"), { recursive: true })
-    fs.writeFileSync(path.join(dir, "packages", "kilo-docs", "pages", "x.md"), "# x\n")
-    gitIn(dir, ["add", "packages/kilo-docs/pages/x.md"])
+    fs.mkdirSync(path.join(dir, "packages", "oynx-docs", "pages"), { recursive: true })
+    fs.writeFileSync(path.join(dir, "packages", "oynx-docs", "pages", "x.md"), "# x\n")
+    gitIn(dir, ["add", "packages/oynx-docs/pages/x.md"])
     gitIn(dir, ["commit", "-m", "docs update", "--author", `kiloconnect[bot] <${kiloconnectBotEmail}>`])
     const tip = gitIn(dir, ["rev-parse", "HEAD"])
 
@@ -2706,7 +2706,7 @@ Just prose, not a rule line.
 
     const existing = []
     fs.writeFileSync(path.join(cwd, "docs-sync-out", "learnings.json"), JSON.stringify(existing, null, 2))
-    const learningsPath = path.join(cwd, "packages", "kilo-docs", "LEARNINGS.md")
+    const learningsPath = path.join(cwd, "packages", "oynx-docs", "LEARNINGS.md")
     fs.mkdirSync(path.dirname(learningsPath), { recursive: true })
     fs.writeFileSync(learningsPath, renderLearnings(existing))
     const before = fs.readFileSync(learningsPath, "utf8")
@@ -2778,9 +2778,9 @@ Just prose, not a rule line.
     gitIn(dir, ["add", "base.txt"])
     gitIn(dir, ["commit", "-m", "base"])
     gitIn(dir, ["checkout", "-b", "docs/auto-sync"])
-    fs.mkdirSync(path.join(dir, "packages", "kilo-docs", "pages"), { recursive: true })
-    fs.writeFileSync(path.join(dir, "packages", "kilo-docs", "pages", "x.md"), "# x\n")
-    gitIn(dir, ["add", "packages/kilo-docs/pages/x.md"])
+    fs.mkdirSync(path.join(dir, "packages", "oynx-docs", "pages"), { recursive: true })
+    fs.writeFileSync(path.join(dir, "packages", "oynx-docs", "pages", "x.md"), "# x\n")
+    gitIn(dir, ["add", "packages/oynx-docs/pages/x.md"])
     gitIn(dir, ["commit", "-m", "docs update", "--author", `kiloconnect[bot] <${kiloconnectBotEmail}>`])
     const source = `commit:${gitIn(dir, ["rev-parse", "HEAD"]).slice(0, 7)}`
     const tip = gitIn(dir, ["rev-parse", "HEAD"])
@@ -2985,9 +2985,9 @@ Just prose, not a rule line.
     gitIn(dir, ["add", "base.txt"])
     gitIn(dir, ["commit", "-m", "base"])
     gitIn(dir, ["checkout", "-b", "docs/auto-sync"])
-    fs.mkdirSync(path.join(dir, "packages", "kilo-docs", "pages"), { recursive: true })
-    fs.writeFileSync(path.join(dir, "packages", "kilo-docs", "pages", "x.md"), "# x\n")
-    gitIn(dir, ["add", "packages/kilo-docs/pages/x.md"])
+    fs.mkdirSync(path.join(dir, "packages", "oynx-docs", "pages"), { recursive: true })
+    fs.writeFileSync(path.join(dir, "packages", "oynx-docs", "pages", "x.md"), "# x\n")
+    gitIn(dir, ["add", "packages/oynx-docs/pages/x.md"])
     gitIn(dir, ["commit", "-m", "docs update", "--author", `kiloconnect[bot] <${kiloconnectBotEmail}>`])
 
     // DRY_RUN=true
@@ -3177,7 +3177,7 @@ Just prose, not a rule line.
   {
     console.log("  10s — prompt artifacts survive an API failure")
     const dir = mktemp("docs-sync-learn-s-")
-    const learningsPath = path.join(dir, "packages", "kilo-docs", "LEARNINGS.md")
+    const learningsPath = path.join(dir, "packages", "oynx-docs", "LEARNINGS.md")
     fs.mkdirSync(path.dirname(learningsPath), { recursive: true })
     const seeded = [
       {
@@ -3233,10 +3233,10 @@ Just prose, not a rule line.
 
     // github-actions[bot] authored the only branch commit, so there is no candidate
     // correction and no model call. The run goes straight to the direct marker PATCH.
-    const learningsPath = path.join(dir, "packages", "kilo-docs", "LEARNINGS.md")
+    const learningsPath = path.join(dir, "packages", "oynx-docs", "LEARNINGS.md")
     fs.mkdirSync(path.dirname(learningsPath), { recursive: true })
     fs.writeFileSync(learningsPath, renderLearnings([]))
-    gitIn(dir, ["add", "packages/kilo-docs/LEARNINGS.md"])
+    gitIn(dir, ["add", "packages/oynx-docs/LEARNINGS.md"])
     gitIn(dir, ["commit", "-m", "seed learnings", "--author", `github-actions[bot] <${githubBotEmail}>`])
     gitIn(dir, ["remote", "add", "origin", dir]) // learn.mjs fetches origin itself
     const cwd = setupLearnRepo(dir, "docs/auto-sync/cli")
@@ -3470,10 +3470,10 @@ const SURFACE_NOW = "2026-09-01T00:00:00.000Z"
 const SURFACE_PREFIX = "docs/auto-sync/"
 const GITHUB_BOT_EMAIL = "41898282+github-actions[bot]@users.noreply.github.com"
 const SURFACE_PAGE_FILES = {
-  cli: "packages/kilo-docs/pages/getting-started/new.md",
-  vscode: "packages/kilo-docs/pages/code-with-ai/platforms/vscode/new.md",
-  gateway: "packages/kilo-docs/pages/gateway/new.md",
-  other: "packages/kilo-docs/pages/community/new.md",
+  cli: "packages/oynx-docs/pages/getting-started/new.md",
+  vscode: "packages/oynx-docs/pages/code-with-ai/platforms/vscode/new.md",
+  gateway: "packages/oynx-docs/pages/gateway/new.md",
+  other: "packages/oynx-docs/pages/community/new.md",
 }
 
 // Stub GitHub API. Routes are narrow: search, one pull read, commits by path,
@@ -3590,11 +3590,11 @@ function setupSurfaceRepo() {
   fs.mkdirSync(repoDir)
   initRepoWithIdentity(repoDir)
   for (const section of ["getting-started", "gateway", "community"]) {
-    const p = path.join(repoDir, "packages", "kilo-docs", "pages", section, "base.md")
+    const p = path.join(repoDir, "packages", "oynx-docs", "pages", section, "base.md")
     fs.mkdirSync(path.dirname(p), { recursive: true })
     fs.writeFileSync(p, "# base\n")
   }
-  gitIn(repoDir, ["add", "packages/kilo-docs"])
+  gitIn(repoDir, ["add", "packages/oynx-docs"])
   gitIn(repoDir, ["commit", "-m", "base docs"])
   gitIn(repoDir, ["remote", "add", "origin", originDir])
   gitIn(repoDir, ["push", "-q", "origin", "main"])
@@ -3679,7 +3679,7 @@ function case12_surfaceSegmentation() {
     for (const create of creates) {
       const body = create.body.body
       assert.match(body, /Derived from the repository layout/, `derivation in ${create.head}`)
-      assert.match(body, /`packages\/kilo-docs\/pages\/community\/`/, `other paths in ${create.head}`)
+      assert.match(body, /`packages\/oynx-docs\/pages\/community\/`/, `other paths in ${create.head}`)
       assert.match(body, /\.github\/docs-sync\/surfaces\.json/, `map file in ${create.head}`)
     }
     assert.match(byHead.get(`${SURFACE_PREFIX}cli`).body.body, /half-life 180 days/)
@@ -3744,24 +3744,24 @@ function case14_prepareBranchSurfaces() {
     fs.mkdirSync(path.dirname(p), { recursive: true })
     fs.writeFileSync(p, text)
   }
-  write("packages/kilo-docs/pages/getting-started/base.md", "# base\n")
-  gitIn(repoDir, ["add", "packages/kilo-docs"])
+  write("packages/oynx-docs/pages/getting-started/base.md", "# base\n")
+  gitIn(repoDir, ["add", "packages/oynx-docs"])
   gitIn(repoDir, ["commit", "-m", "base"])
   gitIn(repoDir, ["remote", "add", "origin", originDir])
   gitIn(repoDir, ["push", "-q", "origin", "main"])
 
   // Durability integration branch.
   gitIn(repoDir, ["checkout", "-q", "-b", "docs/auto-sync-integration"])
-  write("packages/kilo-docs/pages/getting-started/integ.md", "# integ\n")
-  gitIn(repoDir, ["add", "packages/kilo-docs"])
+  write("packages/oynx-docs/pages/getting-started/integ.md", "# integ\n")
+  gitIn(repoDir, ["add", "packages/oynx-docs"])
   gitIn(repoDir, ["commit", "-m", "integ"])
   gitIn(repoDir, ["push", "-q", "origin", "docs/auto-sync-integration"])
 
   // Surface branch carrying a human commit.
   gitIn(repoDir, ["checkout", "-q", "main"])
   gitIn(repoDir, ["checkout", "-q", "-b", "docs/auto-sync/cli"])
-  write("packages/kilo-docs/pages/getting-started/human.md", "# human\n")
-  gitIn(repoDir, ["add", "packages/kilo-docs"])
+  write("packages/oynx-docs/pages/getting-started/human.md", "# human\n")
+  gitIn(repoDir, ["add", "packages/oynx-docs"])
   gitIn(repoDir, ["commit", "-m", "human"])
   gitIn(repoDir, ["push", "-q", "origin", "docs/auto-sync/cli"])
   // actions/checkout leaves other branches as remote-tracking refs; drop the
@@ -3786,11 +3786,11 @@ function case14_prepareBranchSurfaces() {
     assert.match(out, /branch=docs\/auto-sync\n/, "integration branch output")
     assert.match(out, /mode=update\n/, "mode output")
     assert.ok(
-      fs.existsSync(path.join(repoDir, "packages/kilo-docs/pages/getting-started/human.md")),
+      fs.existsSync(path.join(repoDir, "packages/oynx-docs/pages/getting-started/human.md")),
       "the surface branch's human commit must be merged into the integration tree",
     )
     assert.ok(
-      fs.existsSync(path.join(repoDir, "packages/kilo-docs/pages/getting-started/integ.md")),
+      fs.existsSync(path.join(repoDir, "packages/oynx-docs/pages/getting-started/integ.md")),
       "the durability content must be present",
     )
   } finally {
@@ -3819,10 +3819,10 @@ function case15_surfaceUpdate() {
 
     // A human commit on the open cli PR branch.
     gitIn(repoDir, ["checkout", "-q", "-b", "human-tmp", "origin/main"])
-    const human = path.join(repoDir, "packages/kilo-docs/pages/getting-started/human.md")
+    const human = path.join(repoDir, "packages/oynx-docs/pages/getting-started/human.md")
     fs.mkdirSync(path.dirname(human), { recursive: true })
     fs.writeFileSync(human, "# human\n")
-    gitIn(repoDir, ["add", "packages/kilo-docs/pages/getting-started/human.md"])
+    gitIn(repoDir, ["add", "packages/oynx-docs/pages/getting-started/human.md"])
     gitIn(repoDir, ["commit", "-m", "human edit"])
     gitIn(repoDir, ["push", "-q", "origin", "HEAD:refs/heads/docs/auto-sync/cli"])
     gitIn(repoDir, ["checkout", "-q", "docs/auto-sync"])
@@ -3842,8 +3842,8 @@ function case15_surfaceUpdate() {
     // The updated cli branch keeps the human commit and adds the new cli file.
     const diff = gitIn(repoDir, ["diff", "--name-only", "origin/main", `origin/${SURFACE_PREFIX}cli`])
     assert.deepEqual(diff.split("\n").filter(Boolean).sort(), [
-      "packages/kilo-docs/pages/getting-started/human.md",
-      "packages/kilo-docs/pages/getting-started/new.md",
+      "packages/oynx-docs/pages/getting-started/human.md",
+      "packages/oynx-docs/pages/getting-started/new.md",
     ])
   } finally {
     stub.child.kill()
@@ -3863,10 +3863,10 @@ function case16_surfaceDeletion() {
   try {
     const { root, repoDir } = setupSurfaceRepo()
     // The integration tree removes a page that still exists on origin/main.
-    const gone = path.join(repoDir, "packages/kilo-docs/pages/gateway/base.md")
+    const gone = path.join(repoDir, "packages/oynx-docs/pages/gateway/base.md")
     assert.ok(fs.existsSync(gone), "fixture must start with the gateway base page")
     fs.rmSync(gone)
-    gitIn(repoDir, ["rm", "-q", "packages/kilo-docs/pages/gateway/base.md"])
+    gitIn(repoDir, ["rm", "-q", "packages/oynx-docs/pages/gateway/base.md"])
     gitIn(repoDir, ["commit", "-m", "remove gateway base page"])
 
     const result = runUpsert(repoDir, root, stub.port)
@@ -3880,11 +3880,11 @@ function case16_surfaceDeletion() {
     const status = gitIn(repoDir, ["diff", "--name-status", "origin/main", `origin/${SURFACE_PREFIX}gateway`])
     const lines = status.split("\n").filter(Boolean)
     assert.ok(
-      lines.includes("D\tpackages/kilo-docs/pages/gateway/base.md"),
+      lines.includes("D\tpackages/oynx-docs/pages/gateway/base.md"),
       `the gateway branch must carry the deletion; got:\n${status}`,
     )
     assert.ok(
-      lines.includes("A\tpackages/kilo-docs/pages/gateway/new.md"),
+      lines.includes("A\tpackages/oynx-docs/pages/gateway/new.md"),
       `the gateway branch must still add its new page; got:\n${status}`,
     )
   } finally {
@@ -3913,15 +3913,15 @@ function case17_learnAllSurfaces() {
   }
 
   gitIn(dir, ["checkout", "-q", "-b", "docs/auto-sync/cli"])
-  addDoc("packages/kilo-docs/pages/cli.md", "# cli\n")
-  gitIn(dir, ["add", "packages/kilo-docs"])
+  addDoc("packages/oynx-docs/pages/cli.md", "# cli\n")
+  gitIn(dir, ["add", "packages/oynx-docs"])
   gitIn(dir, ["commit", "-m", "cli edit", "--author", `kiloconnect[bot] <${humanBotEmail}>`])
   const cliSha = gitIn(dir, ["rev-parse", "HEAD"])
 
   gitIn(dir, ["checkout", "-q", "main"])
   gitIn(dir, ["checkout", "-q", "-b", "docs/auto-sync/vscode"])
-  addDoc("packages/kilo-docs/pages/vscode.md", "# vscode\n")
-  gitIn(dir, ["add", "packages/kilo-docs"])
+  addDoc("packages/oynx-docs/pages/vscode.md", "# vscode\n")
+  gitIn(dir, ["add", "packages/oynx-docs"])
   gitIn(dir, ["commit", "-m", "vscode edit", "--author", `kiloconnect[bot] <${humanBotEmail}>`])
   const vscodeSha = gitIn(dir, ["rev-parse", "HEAD"])
 
@@ -4049,15 +4049,15 @@ function case18_legacyRefDeletedWithoutPr() {
     fs.mkdirSync(path.dirname(p), { recursive: true })
     fs.writeFileSync(p, text)
   }
-  write("packages/kilo-docs/pages/getting-started/base.md", "# base\n")
-  gitIn(repoDir, ["add", "packages/kilo-docs"])
+  write("packages/oynx-docs/pages/getting-started/base.md", "# base\n")
+  gitIn(repoDir, ["add", "packages/oynx-docs"])
   gitIn(repoDir, ["commit", "-m", "base"])
   gitIn(repoDir, ["remote", "add", "origin", originDir])
   gitIn(repoDir, ["push", "-q", "origin", "main"])
 
   gitIn(repoDir, ["checkout", "-q", "-b", "docs/auto-sync-integration"])
-  write("packages/kilo-docs/pages/getting-started/integ.md", "# integ\n")
-  gitIn(repoDir, ["add", "packages/kilo-docs"])
+  write("packages/oynx-docs/pages/getting-started/integ.md", "# integ\n")
+  gitIn(repoDir, ["add", "packages/oynx-docs"])
   gitIn(repoDir, ["commit", "-m", "integ"])
   gitIn(repoDir, ["push", "-q", "origin", "docs/auto-sync-integration"])
 
@@ -4065,8 +4065,8 @@ function case18_legacyRefDeletedWithoutPr() {
   // It must be pushed from a temp branch: origin (like a local repo) refuses to
   // hold both `docs/auto-sync` and `docs/auto-sync/cli`.
   gitIn(repoDir, ["checkout", "-q", "-b", "legacy-tmp", "main"])
-  write("packages/kilo-docs/pages/getting-started/legacy.md", "# legacy\n")
-  gitIn(repoDir, ["add", "packages/kilo-docs"])
+  write("packages/oynx-docs/pages/getting-started/legacy.md", "# legacy\n")
+  gitIn(repoDir, ["add", "packages/oynx-docs"])
   gitIn(repoDir, ["commit", "-m", "legacy"])
   const legacySha = gitIn(repoDir, ["rev-parse", "HEAD"])
   gitIn(repoDir, ["push", "-q", "origin", "HEAD:refs/heads/docs/auto-sync"])
@@ -4283,7 +4283,7 @@ function case21_twoSurfacesOneUnmapped() {
 }
 
 // Write a docs page that routes to a cloud surface. The mobile page
-// (packages/kilo-docs/pages/code-with-ai/platforms/mobile.md) routes to
+// (packages/oynx-docs/pages/code-with-ai/platforms/mobile.md) routes to
 // cloud-mobile, whose reviewers come from Kilo-Org/cloud history.
 function addCloudPage(repoDir, rel) {
   const p = path.join(repoDir, rel)
@@ -4291,7 +4291,7 @@ function addCloudPage(repoDir, rel) {
   fs.writeFileSync(p, "# new\n")
 }
 
-const MOBILE_PAGE = "packages/kilo-docs/pages/code-with-ai/platforms/mobile.md"
+const MOBILE_PAGE = "packages/oynx-docs/pages/code-with-ai/platforms/mobile.md"
 
 // The create entry plus the assignee/reviewer POSTs for one surface head.
 function createdPair(entries, head) {
@@ -4388,30 +4388,30 @@ function case24_legacyDatedPrIgnored() {
     fs.mkdirSync(path.dirname(p), { recursive: true })
     fs.writeFileSync(p, text)
   }
-  write("packages/kilo-docs/pages/getting-started/base.md", "# base\n")
-  gitIn(repoDir, ["add", "packages/kilo-docs"])
+  write("packages/oynx-docs/pages/getting-started/base.md", "# base\n")
+  gitIn(repoDir, ["add", "packages/oynx-docs"])
   gitIn(repoDir, ["commit", "-m", "base"])
   gitIn(repoDir, ["remote", "add", "origin", originDir])
   gitIn(repoDir, ["push", "-q", "origin", "main"])
 
   // Durability integration branch: the base prepare-branch must choose.
   gitIn(repoDir, ["checkout", "-q", "-b", "docs/auto-sync-integration"])
-  write("packages/kilo-docs/pages/getting-started/integ.md", "# integ\n")
-  gitIn(repoDir, ["add", "packages/kilo-docs"])
+  write("packages/oynx-docs/pages/getting-started/integ.md", "# integ\n")
+  gitIn(repoDir, ["add", "packages/oynx-docs"])
   gitIn(repoDir, ["commit", "-m", "integ"])
   gitIn(repoDir, ["push", "-q", "origin", "docs/auto-sync-integration"])
 
   // A real surface branch and its open PR.
   gitIn(repoDir, ["checkout", "-q", "-b", "docs/auto-sync/cli", "main"])
-  write("packages/kilo-docs/pages/getting-started/cli-surface.md", "# cli surface\n")
-  gitIn(repoDir, ["add", "packages/kilo-docs"])
+  write("packages/oynx-docs/pages/getting-started/cli-surface.md", "# cli surface\n")
+  gitIn(repoDir, ["add", "packages/oynx-docs"])
   gitIn(repoDir, ["commit", "-m", "cli surface"])
   gitIn(repoDir, ["push", "-q", "origin", "docs/auto-sync/cli"])
 
   // A dated legacy branch carrying a file that is not on main.
   gitIn(repoDir, ["checkout", "-q", "-b", "legacy-tmp", "main"])
-  write("packages/kilo-docs/pages/getting-started/dated.md", "# dated legacy\n")
-  gitIn(repoDir, ["add", "packages/kilo-docs"])
+  write("packages/oynx-docs/pages/getting-started/dated.md", "# dated legacy\n")
+  gitIn(repoDir, ["add", "packages/oynx-docs"])
   gitIn(repoDir, ["commit", "-m", "dated legacy"])
   gitIn(repoDir, ["push", "-q", "origin", "HEAD:refs/heads/docs/auto-sync-2026-09-11"])
   gitIn(repoDir, ["checkout", "-q", "main"])
@@ -4452,11 +4452,11 @@ function case24_legacyDatedPrIgnored() {
       "prepare-branch must not close the dated legacy PR",
     )
     assert.ok(
-      !fs.existsSync(path.join(repoDir, "packages/kilo-docs/pages/getting-started/dated.md")),
+      !fs.existsSync(path.join(repoDir, "packages/oynx-docs/pages/getting-started/dated.md")),
       "the dated branch's file must not be reused as an integration base",
     )
     assert.ok(
-      fs.existsSync(path.join(repoDir, "packages/kilo-docs/pages/getting-started/cli-surface.md")),
+      fs.existsSync(path.join(repoDir, "packages/oynx-docs/pages/getting-started/cli-surface.md")),
       "the cli surface branch must be merged into the integration tree",
     )
   } finally {
@@ -4465,7 +4465,7 @@ function case24_legacyDatedPrIgnored() {
 
   // Upsert against only the dated legacy PR still open: the dated head is not
   // counted as an existing surface PR, so the cli surface gets a fresh PR.
-  write("packages/kilo-docs/pages/getting-started/new.md", "# new\n")
+  write("packages/oynx-docs/pages/getting-started/new.md", "# new\n")
   const upsertStub = startSurfaceStub({ openPrs: [{ number: 14043, head: "docs/auto-sync-2026-09-11", body: "" }] })
   try {
     const result = runUpsert(repoDir, root, upsertStub.port)
@@ -4521,8 +4521,8 @@ function setupLearnLiveRepo(branches) {
     fs.mkdirSync(path.dirname(p), { recursive: true })
     fs.writeFileSync(p, text)
   }
-  write("packages/kilo-docs/LEARNINGS.md", renderLearnings([]))
-  gitIn(repoDir, ["add", "packages/kilo-docs"])
+  write("packages/oynx-docs/LEARNINGS.md", renderLearnings([]))
+  gitIn(repoDir, ["add", "packages/oynx-docs"])
   gitIn(repoDir, ["commit", "-m", "base"])
   gitIn(repoDir, ["remote", "add", "origin", originDir])
   gitIn(repoDir, ["push", "-q", "origin", "main"])
@@ -4530,8 +4530,8 @@ function setupLearnLiveRepo(branches) {
 
   for (const branch of branches) {
     gitIn(repoDir, ["checkout", "-q", "-b", branch, "main"])
-    write(`packages/kilo-docs/pages/${branch.replaceAll("/", "-")}.md`, `# ${branch}\n`)
-    gitIn(repoDir, ["add", "packages/kilo-docs"])
+    write(`packages/oynx-docs/pages/${branch.replaceAll("/", "-")}.md`, `# ${branch}\n`)
+    gitIn(repoDir, ["add", "packages/oynx-docs"])
     gitIn(repoDir, ["commit", "-m", `docs ${branch}`, "--author", `github-actions[bot] <${GITHUB_BOT_EMAIL}>`])
     gitIn(repoDir, ["push", "-q", "origin", branch])
     gitIn(repoDir, ["update-ref", `refs/remotes/origin/${branch}`, branch])

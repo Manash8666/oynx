@@ -1,10 +1,10 @@
 /** @jsxImportSource solid-js */
 
 import { Show, createEffect, createSignal, onCleanup, type Accessor } from "solid-js"
-import { Button } from "@kilocode/kilo-ui/button"
-import { DropdownMenu } from "@kilocode/kilo-ui/dropdown-menu"
-import { Icon } from "@kilocode/kilo-ui/icon"
-import { Tooltip } from "@kilocode/kilo-ui/tooltip"
+import { Button } from "@oynx/ui/button"
+import { DropdownMenu } from "@oynx/ui/dropdown-menu"
+import { Icon } from "@oynx/ui/icon"
+import { Tooltip } from "@oynx/ui/tooltip"
 import { useSession } from "../../../context/session"
 import { useLanguage } from "../../../context/language"
 import { useServer } from "../../../context/server"

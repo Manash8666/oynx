@@ -1,8 +1,8 @@
 import { Component, JSX } from "solid-js"
-import { Dialog } from "@kilocode/kilo-ui/dialog"
-import { Button } from "@kilocode/kilo-ui/button"
-import { Icon } from "@kilocode/kilo-ui/icon"
-import { useDialog } from "@kilocode/kilo-ui/context/dialog"
+import { Dialog } from "@oynx/ui/dialog"
+import { Button } from "@oynx/ui/button"
+import { Icon } from "@oynx/ui/icon"
+import { useDialog } from "@oynx/ui/context/dialog"
 import { useVSCode } from "../../context/vscode"
 import { useLanguage } from "../../context/language"
 

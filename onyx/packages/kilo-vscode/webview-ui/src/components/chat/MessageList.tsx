@@ -18,9 +18,9 @@ import {
   on,
   onCleanup,
 } from "solid-js"
-import { IconButton } from "@kilocode/kilo-ui/icon-button"
-import { Spinner } from "@kilocode/kilo-ui/spinner"
-import { createAutoScroll } from "@kilocode/kilo-ui/hooks"
+import { IconButton } from "@oynx/ui/icon-button"
+import { Spinner } from "@oynx/ui/spinner"
+import { createAutoScroll } from "@oynx/ui/hooks"
 import { useSession } from "../../context/session"
 import { useServer } from "../../context/server"
 import { useVSCode } from "../../context/vscode"

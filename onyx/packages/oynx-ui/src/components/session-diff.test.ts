@@ -77,7 +77,7 @@ describe("session diff", () => {
 
   test("renders a real GitHub hunk with blank lines", () => {
     const view = normalizeHunk(
-      "packages/kilo-ui/src/components/file.tsx",
+      "packages/oynx-ui/src/components/file.tsx",
       '@@ -1 +1,14 @@\n+import { File as BaseFile, type FileProps } from "@opencode-ai/ui/file"\n+import type { JSX } from "solid-js"\n+import { createDefaultOptions } from "../pierre"\n+\n export * from "@opencode-ai/ui/file"\n+\n+export function File<T>(props: FileProps<T>) {\n+  const View = BaseFile as unknown as (props: FileProps<T>) => JSX.Element\n+  if (props.mode === "text") return <View {...props} />\n+\n+  // Keep inline file diffs on the same Pierre defaults as the dedicated viewer.\n+  const options = { ...createDefaultOptions<T>(props.diffStyle), ...props } as FileProps<T>\n',
     )
 

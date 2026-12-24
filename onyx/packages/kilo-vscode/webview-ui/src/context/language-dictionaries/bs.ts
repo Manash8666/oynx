@@ -1,5 +1,5 @@
 import { dict as app } from "../../i18n/bs"
-import { dict as ui } from "@kilocode/kilo-ui/i18n/bs"
+import { dict as ui } from "@oynx/ui/i18n/bs"
 import { dict as kilo } from "@oynx/i18n/bs"
 import { dict as english } from "../../../agent-manager/i18n/en"
 import { dict as am } from "../../../agent-manager/i18n/bs"
