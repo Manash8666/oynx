@@ -12,7 +12,7 @@ import { Git } from "../../../src/git"
 import { GlobTool } from "../../../src/tool/glob"
 import { Truncate } from "../../../src/tool/truncate"
 import { MessageID, SessionID } from "../../../src/session/schema"
-import { parse, plan } from "../../../src/kilocode/tool/glob-ignored"
+import { parse, plan } from "../../../src/oynx/tool/glob-ignored"
 import { TestInstance } from "../../fixture/fixture"
 import { testEffect } from "../../lib/effect"
 

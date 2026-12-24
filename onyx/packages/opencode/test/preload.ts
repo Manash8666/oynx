@@ -93,7 +93,7 @@ process.env["KILO_DB"] = ":memory:"
 // Now safe to import from src/
 const { initProjectors } = await import("../src/server/projectors")
 // onyx_change: bind the package memory effect layer to opencode for tests (paths/instance/log/events)
-const { installMemoryRuntime } = await import("../src/kilocode/memory/runtime") // onyx_change
+const { installMemoryRuntime } = await import("../src/oynx/memory/runtime") // onyx_change
 
 initProjectors()
 installMemoryRuntime() // onyx_change

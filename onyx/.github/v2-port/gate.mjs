@@ -61,7 +61,7 @@ export function parseDiff(text) {
 }
 
 /**
- * Qualification rule. `includes("kilocode")` covers src/kilocode/**, test/kilocode/**,
+ * Qualification rule. `includes("kilocode")` covers src/oynx/**, test/kilocode/**,
  * and any Kilo-named file, matching the annotation checker's exempt-path rule.
  */
 export function qualifyDiff(text) {

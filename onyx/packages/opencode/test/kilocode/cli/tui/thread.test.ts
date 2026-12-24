@@ -10,9 +10,9 @@ import {
   resolveThreadDirectory,
   runEmbeddedRemoteExitBridge,
 } from "../../../../src/cli/cmd/tui"
-import { preload, validate } from "../../../../src/kilocode/cli/cmd/tui"
-import { KiloTuiThreadDaemon } from "../../../../src/kilocode/cli/cmd/tui/thread"
-import { DaemonClient } from "../../../../src/kilocode/daemon/client"
+import { preload, validate } from "../../../../src/oynx/cli/cmd/tui"
+import { KiloTuiThreadDaemon } from "../../../../src/oynx/cli/cmd/tui/thread"
+import { DaemonClient } from "../../../../src/oynx/daemon/client"
 
 afterEach(() => {
   mock.restore()
@@ -273,7 +273,7 @@ describe("kilo tui thread", () => {
         get: async () => ({}),
       },
     }))
-    mock.module("@/kilocode/daemon/client", () => ({
+    mock.module("@/oynx/daemon/client", () => ({
       DaemonClient: {
         maybe: async () => ({ url: "http://127.0.0.1:4096", headers: {} }),
       },
@@ -286,7 +286,7 @@ describe("kilo tui thread", () => {
     }))
 
     const key = JSON.stringify({ time: Date.now(), rand: Math.random() })
-    const mod = await import(`../../../../src/kilocode/cli/cmd/tui/thread?${key}`)
+    const mod = await import(`../../../../src/oynx/cli/cmd/tui/thread?${key}`)
 
     const handled = await mod.KiloTuiThreadDaemon.attach({
       args: { session: "ses_cloud", cloudFork: true },

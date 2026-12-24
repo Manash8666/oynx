@@ -2,7 +2,7 @@ import { expect, test } from "bun:test"
 import { discoverOAuthProtectedResourceMetadata } from "@modelcontextprotocol/sdk/client/auth.js"
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js"
 import { createFetchWithInit } from "@modelcontextprotocol/sdk/shared/transport.js"
-import { probe } from "@/kilocode/mcp/sse-probe"
+import { probe } from "@/oynx/mcp/sse-probe"
 
 const ENDPOINT = "http://mcp.invalid/mcp"
 

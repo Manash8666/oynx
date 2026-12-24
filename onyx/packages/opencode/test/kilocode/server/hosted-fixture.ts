@@ -5,7 +5,7 @@ import {
   type AttachInput,
   type NativeRequest,
   type Provider,
-} from "../../../src/kilocode/session-hosting/types"
+} from "../../../src/oynx/session-hosting/types"
 import { Effect, Schema } from "effect"
 
 export function provider(

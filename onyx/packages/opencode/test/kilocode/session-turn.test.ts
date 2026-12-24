@@ -4,7 +4,7 @@ import fs from "fs/promises"
 import { describe, expect, test } from "bun:test"
 import { Effect } from "effect"
 import { Global } from "@opencode-ai/core/global"
-import { KiloSessionTurn } from "../../src/kilocode/session/turn"
+import { KiloSessionTurn } from "../../src/oynx/session/turn"
 import { SessionID } from "../../src/session/schema"
 
 // Markers are the on-disk contract between Kilo processes, so these tests write them the way another process does.

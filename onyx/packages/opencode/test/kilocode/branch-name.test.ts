@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { messages, parse } from "../../src/kilocode/branch-name"
+import { messages, parse } from "../../src/oynx/branch-name"
 import { MessageV2 } from "../../src/session/message-v2"
 import { ProviderV2 } from "@opencode-ai/core/provider"
 import { ModelV2 } from "@opencode-ai/core/model"

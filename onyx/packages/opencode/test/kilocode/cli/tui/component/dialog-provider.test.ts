@@ -1,7 +1,7 @@
 // onyx_change - new file
 import { describe, expect, test } from "bun:test"
 import { RGBA } from "@opentui/core"
-import { failedDescription, renderGutter } from "../../../../../src/kilocode/cli/cmd/tui/component/dialog-provider"
+import { failedDescription, renderGutter } from "../../../../../src/oynx/cli/cmd/tui/component/dialog-provider"
 
 describe("failedDescription", () => {
   test("returns undefined when the provider is not failed", () => {

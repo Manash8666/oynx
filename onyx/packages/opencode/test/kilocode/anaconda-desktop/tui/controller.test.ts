@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import type { AnacondaDesktopStatus } from "@kilocode/sdk/v2"
-import { createSetupController, type ReadyStatus } from "../../../../src/kilocode/anaconda-desktop/tui/model"
+import { createSetupController, type ReadyStatus } from "../../../../src/oynx/anaconda-desktop/tui/model"
 
 const ready = (toolcall: ReadyStatus["toolcall"] = "supported"): ReadyStatus => ({
   type: "ready",

@@ -94,7 +94,7 @@ const testAllow: Record<string, { count: number; reason: string }> = {
     count: 13,
     reason:
       "the cron goal-resume integration tests drive SessionPrompt.command and InstanceStore.reload through the " +
-      "production Wakeup Fire/resume path (src/kilocode/wakeup/resume.ts). That path resolves Session and " +
+      "production Wakeup Fire/resume path (src/oynx/wakeup/resume.ts). That path resolves Session and " +
       "SessionPrompt from the global AppRuntime because a static layer dependency is impossible: Wakeup.node <- " +
       "kilocode/tool/registry.ts (via schedule_wakeup/cancel_wakeup/cron_*) <- SessionPrompt.node <- " +
       "ToolRegistry.node, which already depends on Wakeup.node. A one-shot cron fire and a reloaded-instance " +
@@ -106,7 +106,7 @@ const testAllow: Record<string, { count: number; reason: string }> = {
     reason:
       "the wakeup resume integration test schedules through the production Wakeup service and asserts the mock " +
       "model receives the scheduled prompt, so it must run the production Fire/resume path " +
-      "(src/kilocode/wakeup/resume.ts). That path resolves Session and SessionPrompt from the global AppRuntime " +
+      "(src/oynx/wakeup/resume.ts). That path resolves Session and SessionPrompt from the global AppRuntime " +
       "because a static layer dependency is impossible: Wakeup.node <- kilocode/tool/registry.ts (via " +
       "schedule_wakeup/cancel_wakeup) <- SessionPrompt.node <- ToolRegistry.node, which already depends on Wakeup.node. " +
       "The test therefore creates the instance, session, and wakeup through that same global runtime and asserts the " +

@@ -1,6 +1,6 @@
 // onyx_change - new file
 import { describe, expect, test } from "bun:test"
-import { normalizeUrls } from "../../../src/kilocode/util/url"
+import { normalizeUrls } from "../../../src/oynx/util/url"
 
 describe("normalizeUrls", () => {
   describe("homograph / IDN conversion", () => {

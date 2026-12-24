@@ -16,8 +16,8 @@ import {
   evalProviderConfig,
   hostUrl,
   redactedConfig,
-} from "@/kilocode/auto-routing/eval-docker"
-import { parseKiloRunEvents } from "@/kilocode/auto-routing/eval-events"
+} from "@/oynx/auto-routing/eval-docker"
+import { parseKiloRunEvents } from "@/oynx/auto-routing/eval-events"
 import { fetchClientEvalCase } from "@oynx/gateway"
 
 const MODEL: Provider.Model = {

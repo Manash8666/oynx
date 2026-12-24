@@ -43,13 +43,13 @@ import { SessionProjector } from "@opencode-ai/core/session/projector" // onyx_c
 import { SessionPrompt } from "../../src/session/prompt"
 import { SessionRevert } from "../../src/session/revert"
 import { SessionRunState } from "../../src/session/run-state"
-import { KiloSession } from "../../src/kilocode/session"
+import { KiloSession } from "../../src/oynx/session"
 // onyx_change start - Item 14 cancel→reprompt proof helpers
-import { KiloSessionPrompt } from "../../src/kilocode/session/prompt"
-import { KiloSessionPromptQueue } from "../../src/kilocode/session/prompt-queue"
+import { KiloSessionPrompt } from "../../src/oynx/session/prompt"
+import { KiloSessionPromptQueue } from "../../src/oynx/session/prompt-queue"
 // onyx_change end
 import { KiloSessions } from "../../src/kilo-sessions/kilo-sessions"
-import { Suggestion } from "../../src/kilocode/suggestion"
+import { Suggestion } from "../../src/oynx/suggestion"
 import { MessageID, PartID, SessionID } from "../../src/session/schema"
 import { SessionStatus } from "../../src/session/status"
 import { SessionV2 } from "@opencode-ai/core/session"
@@ -1133,7 +1133,7 @@ it.instance("loop continues when finish is unknown", () =>
     // continuing the prompt loop. Kilo preserves the AI SDK's unexpected
     // provider finish reason as "other" (packages/llm/src/schema/ids.ts), which
     // is a terminal finish for the loop-exit check in session/prompt.ts, and
-    // src/kilocode/session/processor.ts only retries genuinely incomplete
+    // src/oynx/session/processor.ts only retries genuinely incomplete
     // responses through its bounded recover budget. The second queued reply is
     // therefore never consumed and only one model call is made.
     expect(yield* llm.calls).toBe(1)

@@ -1,5 +1,5 @@
 import { test, expect, describe } from "bun:test"
-import { IgnoreMigrator } from "../../src/kilocode/ignore-migrator"
+import { IgnoreMigrator } from "../../src/oynx/ignore-migrator"
 import { tmpdir } from "../fixture/fixture"
 import path from "path"
 

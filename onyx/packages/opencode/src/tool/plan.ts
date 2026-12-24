@@ -1,1 +1,1 @@
-export { Parameters, PlanExitTool } from "@/kilocode/tool/plan" // onyx_change
+export { Parameters, PlanExitTool } from "@/oynx/tool/plan" // onyx_change

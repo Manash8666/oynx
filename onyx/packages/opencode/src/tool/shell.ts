@@ -12,23 +12,23 @@ import { FSUtil } from "@opencode-ai/core/fs-util"
 import { fileURLToPath } from "url"
 import { Config } from "@/config/config"
 import { RuntimeFlags } from "@/effect/runtime-flags"
-import { model as modelEnv } from "@/kilocode/process/env" // onyx_change
+import { model as modelEnv } from "@/oynx/process/env" // onyx_change
 import { Shell } from "@opencode-ai/core/shell"
 import { ShellID } from "./shell/id"
 
 import * as Truncate from "./truncate"
 import { Plugin } from "@/plugin"
-import { normalizeUrls } from "@/kilocode/util/url" // onyx_change
-import { CommandTimeout } from "@/kilocode/command-timeout" // onyx_change
-import { heredocs } from "@/kilocode/tool/shell-heredoc" // onyx_change
-import { unparsed } from "@/kilocode/tool/shell-unparsed" // onyx_change
-import { pattern } from "@/kilocode/tool/shell-pattern" // onyx_change
+import { normalizeUrls } from "@/oynx/util/url" // onyx_change
+import { CommandTimeout } from "@/oynx/command-timeout" // onyx_change
+import { heredocs } from "@/oynx/tool/shell-heredoc" // onyx_change
+import { unparsed } from "@/oynx/tool/shell-unparsed" // onyx_change
+import { pattern } from "@/oynx/tool/shell-pattern" // onyx_change
 import { ChildProcess } from "effect/unstable/process"
 import { ChildProcessSpawner } from "effect/unstable/process/ChildProcessSpawner"
 import { ShellPrompt, type Parameters } from "./shell/prompt"
 import { BashArity } from "@/permission/arity"
-import { mutates as mutatesGit } from "@/kilocode/sandbox/git" // onyx_change
-import * as SandboxPolicy from "@/kilocode/sandbox/policy" // onyx_change
+import { mutates as mutatesGit } from "@/oynx/sandbox/git" // onyx_change
+import * as SandboxPolicy from "@/oynx/sandbox/policy" // onyx_change
 
 export { Parameters } from "./shell/prompt"
 

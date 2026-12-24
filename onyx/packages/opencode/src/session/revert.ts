@@ -11,7 +11,7 @@ import { MessageV2 } from "./message-v2"
 import { SessionID, MessageID, PartID } from "./schema"
 import { SessionRunState } from "./run-state"
 import { SessionSummary } from "./summary"
-import { KiloSessionRevert } from "@/kilocode/session/revert" // onyx_change
+import { KiloSessionRevert } from "@/oynx/session/revert" // onyx_change
 
 export const RevertInput = Schema.Struct({
   sessionID: SessionID,

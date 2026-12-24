@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test"
 import type { KiloClient } from "@kilocode/sdk/v2"
-import { memoryRow } from "@/kilocode/cli/cmd/tui/component/memory-status"
-import { runMemoryCommand } from "@/kilocode/cli/cmd/tui/memory-command"
-import { MemoryTuiEvents } from "@/kilocode/cli/cmd/tui/memory-events"
-import { MemoryTuiState } from "@/kilocode/cli/cmd/tui/memory-state"
+import { memoryRow } from "@/oynx/cli/cmd/tui/component/memory-status"
+import { runMemoryCommand } from "@/oynx/cli/cmd/tui/memory-command"
+import { MemoryTuiEvents } from "@/oynx/cli/cmd/tui/memory-events"
+import { MemoryTuiState } from "@/oynx/cli/cmd/tui/memory-state"
 
 type Handler = (event: {
   properties: { sessionID?: string; detail?: unknown; reason?: string }

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { WorkerConsole } from "../../../../src/kilocode/cli/cmd/tui/worker-console"
+import { WorkerConsole } from "../../../../src/oynx/cli/cmd/tui/worker-console"
 
 /** A console whose writers land on a captured stream, standing in for the TUI's terminal. */
 function terminal() {

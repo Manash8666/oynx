@@ -11,9 +11,9 @@ import { Flag } from "@opencode-ai/core/flag/flag"
 import { FSUtil } from "@opencode-ai/core/fs-util"
 import { withTransientReadRetry } from "@/util/effect-http-client"
 import { Global } from "@opencode-ai/core/global"
-import { KilocodeInstruction } from "@/kilocode/session/instruction" // onyx_change
-import { ClaudeMigration } from "@/kilocode/config/claude-migration" // onyx_change
-import type { KilocodeMarkdown } from "@/kilocode/config/markdown" // onyx_change
+import { KilocodeInstruction } from "@/oynx/session/instruction" // onyx_change
+import { ClaudeMigration } from "@/oynx/config/claude-migration" // onyx_change
+import type { KilocodeMarkdown } from "@/oynx/config/markdown" // onyx_change
 import type { MessageV2 } from "./message-v2"
 import type { MessageID } from "./schema"
 

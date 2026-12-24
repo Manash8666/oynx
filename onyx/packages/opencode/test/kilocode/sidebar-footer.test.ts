@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test"
 import type { KiloPassState } from "@oynx/gateway"
 import type { Message } from "@kilocode/sdk/v2"
 
-import { billable, creditLabel, format, passLine, resetLabel, scope } from "../../src/kilocode/plugins/sidebar-footer"
+import { billable, creditLabel, format, passLine, resetLabel, scope } from "../../src/oynx/plugins/sidebar-footer"
 
 const kiloPass = {
   currentPeriodBaseCreditsUsd: 199,

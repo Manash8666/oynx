@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { providerMetadata } from "../../src/kilocode/provider/metadata"
+import { providerMetadata } from "../../src/oynx/provider/metadata"
 
 describe("providerMetadata", () => {
   test("returns shared provider key, icon, and priority metadata", () => {

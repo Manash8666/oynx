@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import * as PowerShell from "@/kilocode/shell/shell"
+import * as PowerShell from "@/oynx/shell/shell"
 import { Shell } from "@opencode-ai/core/shell"
 
 const command = `Write-Output "こんにちは 😀"; Write-Output '$value'; Write-Output \`tick\`

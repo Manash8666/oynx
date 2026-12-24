@@ -10,10 +10,10 @@ import { FSUtil } from "@opencode-ai/core/fs-util"
 import { AppProcess } from "@opencode-ai/core/process"
 import { Hash } from "@opencode-ai/core/util/hash"
 import { Snapshot } from "../../src/snapshot"
-import { Instance } from "../../src/kilocode/instance"
+import { Instance } from "../../src/oynx/instance"
 import { Filesystem } from "../../src/util/filesystem"
-import { KiloSnapshotMaterialize } from "../../src/kilocode/snapshot/materialize"
-import { KiloSnapshotSeed } from "../../src/kilocode/snapshot/seed"
+import { KiloSnapshotMaterialize } from "../../src/oynx/snapshot/materialize"
+import { KiloSnapshotSeed } from "../../src/oynx/snapshot/seed"
 import { disposeAllInstances, provideInstance, testInstanceStoreLayer, tmpdir } from "../fixture/fixture"
 
 const fwd = (...parts: string[]) => path.join(...parts).replaceAll("\\", "/")

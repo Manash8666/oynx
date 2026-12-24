@@ -2,7 +2,7 @@ import { describe, test, expect } from "bun:test"
 import path from "path"
 import fs from "fs/promises"
 import { tmpdir } from "../../fixture/fixture"
-import { detectRepo, findRepoFrom } from "../../../src/kilocode/cli/dev-setup"
+import { detectRepo, findRepoFrom } from "../../../src/oynx/cli/dev-setup"
 
 // Simulate a repo root by writing the sentinel file detectRepo looks for.
 async function makeSynthRepo(dir: string) {

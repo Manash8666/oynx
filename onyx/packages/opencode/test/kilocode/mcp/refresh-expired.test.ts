@@ -10,7 +10,7 @@ import { Config } from "../../../src/config/config"
 import { EventV2Bridge } from "../../../src/event-v2-bridge"
 import { McpAuth } from "../../../src/mcp/auth"
 import { MCP } from "../../../src/mcp/index"
-import { refreshExpired } from "../../../src/kilocode/mcp/refresh"
+import { refreshExpired } from "../../../src/oynx/mcp/refresh"
 import { testEffect } from "../../lib/effect"
 
 const mcpTest = testEffect(

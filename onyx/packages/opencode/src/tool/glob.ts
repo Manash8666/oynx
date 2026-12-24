@@ -8,7 +8,7 @@ import DESCRIPTION from "./glob.txt"
 import * as Tool from "./tool"
 // onyx_change start - search ignored paths the user listed in config
 import { Config } from "@/config/config"
-import * as KiloGlob from "@/kilocode/tool/glob-ignored"
+import * as KiloGlob from "@/oynx/tool/glob-ignored"
 // onyx_change end
 
 // onyx_change start — support absolute glob patterns (e.g. ~/.config/kilo/command/*.md)

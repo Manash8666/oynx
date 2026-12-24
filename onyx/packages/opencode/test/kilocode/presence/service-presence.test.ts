@@ -53,7 +53,7 @@ mock.module("@/kilo-sessions/kilo-sessions", () => ({
 }))
 
 let current = new FakeClient()
-mock.module("@/kilocode/event-service/client", () => ({
+mock.module("@/oynx/event-service/client", () => ({
   EventServiceClient: class {
     constructor() {
       // The service constructs one client per layer; expose it for assertions.
@@ -77,7 +77,7 @@ mock.module("@/kilocode/event-service/client", () => ({
   },
 }))
 
-const { KiloViewers } = await import("@/kilocode/presence/service")
+const { KiloViewers } = await import("@/oynx/presence/service")
 
 const authLayer = Layer.succeed(
   Auth.Service,

@@ -25,12 +25,12 @@ import { MCP } from "@/mcp"
 import { PermissionV1 } from "@opencode-ai/core/v1/permission"
 
 // onyx_change start
-import SOUL from "../kilocode/soul.txt"
-import type { EditorContext } from "../kilocode/editor-context"
-import { KilocodeSystemPrompt } from "../kilocode/system-prompt"
-import { isLing } from "../kilocode/model-match"
+import SOUL from "../oynx/soul.txt"
+import type { EditorContext } from "../oynx/editor-context"
+import { KilocodeSystemPrompt } from "../oynx/system-prompt"
+import { isLing } from "../oynx/model-match"
 import { Config } from "@/config/config"
-import * as KiloReference from "@/kilocode/reference"
+import * as KiloReference from "@/oynx/reference"
 // onyx_change end
 
 // onyx_change start

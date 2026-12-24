@@ -33,24 +33,24 @@ import { FSUtil } from "@opencode-ai/core/fs-util"
 import { McpOAuthPendingProvider, McpOAuthProvider, OAUTH_CALLBACK_PATH } from "./oauth-provider"
 import { McpOAuthCallback } from "./oauth-callback"
 import { McpAuth } from "./auth"
-import { probe } from "@/kilocode/mcp/sse-probe" // onyx_change - normalize the optional GET stream probe
-import { oauthGuard } from "@/kilocode/mcp/oauth-fetch" // onyx_change - bind automatic invalidation to the rejected credential
-import { refreshExpired } from "@/kilocode/mcp/refresh" // onyx_change - refresh an expired token the SDK would otherwise report as needs_auth
-import * as KiloMcpCleanup from "@/kilocode/mcp/cleanup" // onyx_change
+import { probe } from "@/oynx/mcp/sse-probe" // onyx_change - normalize the optional GET stream probe
+import { oauthGuard } from "@/oynx/mcp/oauth-fetch" // onyx_change - bind automatic invalidation to the rejected credential
+import { refreshExpired } from "@/oynx/mcp/refresh" // onyx_change - refresh an expired token the SDK would otherwise report as needs_auth
+import * as KiloMcpCleanup from "@/oynx/mcp/cleanup" // onyx_change
 import { EventV2Bridge } from "@/event-v2-bridge"
 import { TuiEvent } from "@/server/tui-event"
 import { Cause, Effect, Exit, Layer, Context, Schema, Stream } from "effect"
 import { EffectBridge } from "@/effect/bridge"
-import { model as modelEnv } from "@/kilocode/process/env" // onyx_change
+import { model as modelEnv } from "@/oynx/process/env" // onyx_change
 import { InstanceState } from "@/effect/instance-state"
 import { ChildProcess, ChildProcessSpawner } from "effect/unstable/process"
 import { CrossSpawnSpawner } from "@opencode-ai/core/cross-spawn-spawner"
-import * as SandboxNetwork from "@/kilocode/sandbox/network" // onyx_change
+import * as SandboxNetwork from "@/oynx/sandbox/network" // onyx_change
 import { McpCatalog } from "./catalog"
 import { McpEvent } from "@opencode-ai/schema/mcp-event"
 import { McpBrowser } from "./browser"
-import { authFailure } from "@/kilocode/mcp/auth-failure" // onyx_change
-import * as KiloAuthTelemetry from "@/kilocode/mcp/auth-telemetry" // onyx_change
+import { authFailure } from "@/oynx/mcp/auth-failure" // onyx_change
+import * as KiloAuthTelemetry from "@/oynx/mcp/auth-telemetry" // onyx_change
 
 const DEFAULT_TIMEOUT = 30_000
 const CLIENT_OPTIONS = {

@@ -5,7 +5,7 @@ import type { Event, GlobalEvent } from "@kilocode/sdk/v2"
 import { onMount } from "solid-js"
 import { ProjectProvider, useProject } from "@tui/context/project"
 import { SDKProvider } from "@tui/context/sdk"
-import { SyncProviderV2, useSyncV2 } from "@/kilocode/plugins/sync-v2"
+import { SyncProviderV2, useSyncV2 } from "@/oynx/plugins/sync-v2"
 import { createEventSource, createFetch, directory, json } from "../../../../tui/test/fixture/tui-sdk"
 
 async function wait(fn: () => boolean, timeout = 2000) {

@@ -21,7 +21,7 @@ import { Script } from "@opencode-ai/script"
 import pkg from "../package.json"
 // onyx_change start
 import { stageBubblewrap } from "./kilocode/bubblewrap"
-import { LanceDBRuntime } from "../src/kilocode/lancedb"
+import { LanceDBRuntime } from "../src/oynx/lancedb"
 import { KiloSandboxWorker } from "./kilocode/kilo-sandbox-worker"
 import { KiloSandboxNetwork } from "./kilocode/kilo-sandbox-network"
 import * as KiloSbom from "./kilocode/sbom"
@@ -311,8 +311,8 @@ for (const item of targets) {
   const workerPath = "./src/cli/tui/worker.ts"
   const treeSitterWorkerPath = "opentui-tree-sitter-worker.js"
   // onyx_change start
-  const sessionExportWorkerPath = "./src/kilocode/session-export/worker.ts"
-  const indexingWorkerPath = "./src/kilocode/indexing-worker.ts"
+  const sessionExportWorkerPath = "./src/oynx/session-export/worker.ts"
+  const indexingWorkerPath = "./src/oynx/indexing-worker.ts"
   // onyx_change end
 
   const bunfsRoot = item.os === "win32" ? "B:/~BUN/root/" : "/$bunfs/root/"

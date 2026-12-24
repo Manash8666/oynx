@@ -12,7 +12,7 @@ import type { ProviderAuthAuthorization, ProviderAuthMethod } from "@kilocode/sd
 import { DialogModel } from "./dialog-model"
 import { useToast } from "../ui/toast"
 import { isConsoleManagedProvider } from "../util/provider-origin"
-import * as KiloProvider from "@/kilocode/cli/cmd/tui/component/dialog-provider" // onyx_change
+import * as KiloProvider from "@/oynx/cli/cmd/tui/component/dialog-provider" // onyx_change
 import { useConnected } from "./use-connected"
 import { useBindings } from "../keymap"
 import { errorMessage } from "@/util/error" // onyx_change

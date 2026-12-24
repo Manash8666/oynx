@@ -4,10 +4,10 @@ import {
   AgentStartRequestSchema,
   GetMessageResultInputSchema,
   MessageIdSchema,
-} from "../../../src/kilocode/cloud/contracts"
-import { parseServiceOrigin } from "../../../src/kilocode/cloud/origin"
-import { MAX_CLOUD_AGENT_RESPONSE_BYTES } from "../../../src/kilocode/cloud/response-json"
-import { createCloudAgentClient } from "../../../src/kilocode/cloud/trpc"
+} from "../../../src/oynx/cloud/contracts"
+import { parseServiceOrigin } from "../../../src/oynx/cloud/origin"
+import { MAX_CLOUD_AGENT_RESPONSE_BYTES } from "../../../src/oynx/cloud/response-json"
+import { createCloudAgentClient } from "../../../src/oynx/cloud/trpc"
 
 const SESSION = "agent_12345678-1234-1234-1234-123456789abc"
 const OTHER_SESSION = "agent_abcdefab-cdef-4abc-8def-abcdefabcdef"

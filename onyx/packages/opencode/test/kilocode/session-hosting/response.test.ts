@@ -1,4 +1,4 @@
-import { errorCode } from "@/kilocode/session-hosting/response"
+import { errorCode } from "@/oynx/session-hosting/response"
 import { expect, test } from "bun:test"
 
 test.each([

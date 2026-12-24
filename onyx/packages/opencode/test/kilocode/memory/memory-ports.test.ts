@@ -11,9 +11,9 @@ import { MessageID, PartID, SessionID } from "../../../src/session/schema"
 import type { Session } from "../../../src/session/session"
 import type { SessionSummary } from "../../../src/session/summary"
 import type { Snapshot } from "../../../src/snapshot"
-import { MemoryModel, MemorySession } from "../../../src/kilocode/memory/ports"
-import { MemoryTurn } from "../../../src/kilocode/memory/turn"
-import { installMemoryRuntime } from "../../../src/kilocode/memory/runtime"
+import { MemoryModel, MemorySession } from "../../../src/oynx/memory/ports"
+import { MemoryTurn } from "../../../src/oynx/memory/turn"
+import { installMemoryRuntime } from "../../../src/oynx/memory/runtime"
 import { InstanceRef } from "../../../src/effect/instance-ref"
 import { KiloMemory } from "@oynx/memory/effect"
 import { MemoryService } from "@oynx/memory/effect/service"
@@ -221,7 +221,7 @@ describe("memory ports", () => {
     const final = MessageID.make("msg_final")
     const diffs = [
       {
-        file: "packages/opencode/src/kilocode/memory/ports.ts",
+        file: "packages/opencode/src/oynx/memory/ports.ts",
         additions: 4,
         deletions: 1,
         status: "modified" as const,

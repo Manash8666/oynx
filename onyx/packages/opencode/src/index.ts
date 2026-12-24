@@ -9,7 +9,7 @@ import { EOL } from "os"
 // onyx_change - upstream web command intentionally omitted; Kilo does not ship an embedded web UI
 import { errorMessage } from "./util/error"
 import { Heap } from "./cli/heap"
-import { KiloCli } from "@/kilocode/cli/setup" // onyx_change
+import { KiloCli } from "@/oynx/cli/setup" // onyx_change
 import * as Log from "@opencode-ai/core/util/log" // onyx_change
 import { ensureProcessMetadata } from "@opencode-ai/core/util/opencode-process" // onyx_change
 // onyx_change start - defer heavy command implementations until yargs selects them
@@ -35,7 +35,7 @@ import {
   UninstallCommand,
   UpgradeCommand,
   waitForLazyCommands,
-} from "@/kilocode/cli/lazy-commands"
+} from "@/oynx/cli/lazy-commands"
 // onyx_change end
 
 const args = hideBin(process.argv)

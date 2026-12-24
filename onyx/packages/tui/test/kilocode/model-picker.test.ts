@@ -4,7 +4,7 @@ import {
   RECOMMENDED_CATEGORY,
   type ModelPickerProvider,
   type ModelPickerRef,
-} from "../../src/kilocode/model-picker"
+} from "../../src/oynx/model-picker"
 
 const KILO: ModelPickerProvider = {
   id: "kilo",

@@ -7,7 +7,7 @@ import * as Project from "./project"
 import * as Vcs from "./vcs"
 import { InstanceState } from "@/effect/instance-state"
 // onyx_change start - ShareNext init is handled by KilocodeBootstrap; upstream dropped File/FileWatcher bootstrap init
-import { KilocodeBootstrap } from "@/kilocode/bootstrap"
+import { KilocodeBootstrap } from "@/oynx/bootstrap"
 // import { ShareNext } from "@/share/share-next"
 // onyx_change end
 import { Effect, Layer } from "effect"

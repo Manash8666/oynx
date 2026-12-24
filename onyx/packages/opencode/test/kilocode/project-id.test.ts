@@ -3,7 +3,7 @@ import { tmpdir } from "../fixture/fixture"
 import path from "path"
 import fs from "fs/promises"
 import { provideTestInstance, withTestInstance } from "../fixture/fixture"
-import { getKiloProjectId } from "../../src/kilocode/project-id"
+import { getKiloProjectId } from "../../src/oynx/project-id"
 import { disposeInstance } from "../../src/effect/instance-registry"
 
 describe("project-id", () => {

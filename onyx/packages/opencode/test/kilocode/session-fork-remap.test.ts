@@ -15,7 +15,7 @@ import { disposeAllInstances, disposeTestRuntime, tmpdir } from "../fixture/fixt
 import { eq } from "drizzle-orm"
 import { EventSequenceTable, EventTable } from "@opencode-ai/core/event/sql"
 import { Flag } from "@opencode-ai/core/flag/flag"
-import { KiloPartLifecycle } from "../../src/kilocode/session/part-lifecycle"
+import { KiloPartLifecycle } from "../../src/oynx/session/part-lifecycle"
 import { Database as CoreDatabase } from "@opencode-ai/core/database/database"
 import { ProjectV2 } from "@opencode-ai/core/project"
 import { ProjectTable } from "@opencode-ai/core/project/sql"

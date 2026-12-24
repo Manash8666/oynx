@@ -12,7 +12,7 @@ import {
   loadKiloEmbeddingModels,
   mergeIndexingConfig,
   type IndexingScope,
-} from "../../src/kilocode/components/indexing-dialog-state"
+} from "../../src/oynx/components/indexing-dialog-state"
 
 describe("indexing dialog state", () => {
   test.serial("loads Kilo models directly from the public catalog", async () => {

@@ -8,7 +8,7 @@ import { Session } from "../../src/session/session"
 import { SessionReminders } from "../../src/session/reminders"
 import { MessageV2 } from "../../src/session/message-v2"
 import { SessionID, MessageID, PartID } from "../../src/session/schema"
-import { KiloModeReminders } from "../../src/kilocode/session/mode-reminders"
+import { KiloModeReminders } from "../../src/oynx/session/mode-reminders"
 
 const sessionID = SessionID.make("ses_mode")
 const model = { providerID: ProviderV2.ID.make("openai"), modelID: ModelV2.ID.make("gpt-4") }

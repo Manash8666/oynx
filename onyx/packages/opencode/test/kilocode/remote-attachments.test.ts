@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test"
 import fs from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
-import { RemoteAttachments } from "../../src/kilocode/remote-attachments"
+import { RemoteAttachments } from "../../src/oynx/remote-attachments"
 import { PartID, SessionID } from "../../src/session/schema"
 
 async function tmpRoot() {

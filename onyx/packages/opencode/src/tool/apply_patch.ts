@@ -13,11 +13,11 @@ import { FSUtil } from "@opencode-ai/core/fs-util"
 import DESCRIPTION from "./apply_patch.txt"
 import { FileSystem } from "@opencode-ai/core/filesystem"
 import { filterDiagnostics } from "./diagnostics" // onyx_change
-import { ConfigValidation } from "../kilocode/config-validation" // onyx_change
-import * as EncodedIO from "../kilocode/tool/encoded-io" // onyx_change
+import { ConfigValidation } from "../oynx/config-validation" // onyx_change
+import * as EncodedIO from "../oynx/tool/encoded-io" // onyx_change
 import { Format } from "../format"
 import * as Bom from "@/util/bom"
-import { assertMutablePath } from "../kilocode/agent-manager/protection" // onyx_change
+import { assertMutablePath } from "../oynx/agent-manager/protection" // onyx_change
 
 export const Parameters = Schema.Struct({
   patchText: Schema.String.annotate({ description: "The full patch text that describes all changes to be made" }),

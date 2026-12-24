@@ -3,7 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import * as Sbom from "../../script/kilocode/sbom"
-import { LanceDBRuntime } from "../../src/kilocode/lancedb"
+import { LanceDBRuntime } from "../../src/oynx/lancedb"
 import { validate } from "../../../../script/kilocode/sbom/index"
 import { pin } from "../../../../script/kilocode/bun"
 

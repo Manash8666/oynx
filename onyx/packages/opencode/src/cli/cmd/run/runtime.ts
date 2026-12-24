@@ -21,7 +21,7 @@ import { createRuntimeLifecycle } from "./runtime.lifecycle"
 import { trace } from "./trace"
 import { cycleVariant, formatModelLabel, resolveSavedVariant, resolveVariant, saveVariant } from "./variant.shared"
 // onyx_change - preserve compatible variants when switching models
-import { resolvePreservedVariant } from "@/kilocode/cli/cmd/run/variant" // onyx_change
+import { resolvePreservedVariant } from "@/oynx/cli/cmd/run/variant" // onyx_change
 import type { LocalReplayAnchor, LocalReplayRow, RunInput, RunPrompt, RunProvider, StreamCommit } from "./types"
 
 /** @internal Exported for testing */

@@ -17,7 +17,7 @@ mock.module("@/kilo-sessions/kilo-sessions", () => ({
   },
 }))
 
-const { KiloViewers } = await import("@/kilocode/presence/service")
+const { KiloViewers } = await import("@/oynx/presence/service")
 
 const authLayer = Layer.succeed(
   Auth.Service,

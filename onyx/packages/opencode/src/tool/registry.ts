@@ -6,7 +6,7 @@ import { Session } from "@/session/session"
 import { SessionCompaction } from "@/session/compaction" // onyx_change - compaction service for the experimental compact tool
 import { QuestionTool } from "./question"
 // onyx_change start
-import { SuggestTool } from "../kilocode/suggestion/tool"
+import { SuggestTool } from "../oynx/suggestion/tool"
 import { Command } from "@/command"
 // onyx_change end
 import { ShellTool } from "./shell"
@@ -31,14 +31,14 @@ import { Plugin } from "../plugin"
 import { Provider } from "@/provider/provider"
 
 import { WebSearchTool } from "./websearch"
-import { KiloToolRegistry } from "../kilocode/tool/registry" // onyx_change
-import { KiloCodeMode } from "../kilocode/tool/code-mode" // onyx_change
-import { Notebook } from "@/kilocode/notebook/service" // onyx_change
-import { AgentManager } from "@/kilocode/agent-manager/service" // onyx_change
-import { Wakeup } from "@/kilocode/wakeup" // onyx_change
-import { SessionDrain } from "@/kilocode/session/drain" // onyx_change
-import { RepoOverviewTool } from "@/kilocode/tool/repo-overview" // onyx_change
-import { ContextInfoTool, CompactTool } from "@/kilocode/tool/context" // onyx_change
+import { KiloToolRegistry } from "../oynx/tool/registry" // onyx_change
+import { KiloCodeMode } from "../oynx/tool/code-mode" // onyx_change
+import { Notebook } from "@/oynx/notebook/service" // onyx_change
+import { AgentManager } from "@/oynx/agent-manager/service" // onyx_change
+import { Wakeup } from "@/oynx/wakeup" // onyx_change
+import { SessionDrain } from "@/oynx/session/drain" // onyx_change
+import { RepoOverviewTool } from "@/oynx/tool/repo-overview" // onyx_change
+import { ContextInfoTool, CompactTool } from "@/oynx/tool/context" // onyx_change
 import { RepoCloneTool } from "./repo_clone" // onyx_change
 import { Flag } from "@opencode-ai/core/flag/flag" // onyx_change
 import { Auth } from "@/auth" // onyx_change
@@ -71,7 +71,7 @@ import { KiloSessions } from "@/kilo-sessions/kilo-sessions" // onyx_change - pr
 import { Git } from "@/git" // onyx_change
 import { BackgroundJob } from "@/background/job"
 import { RuntimeFlags } from "@/effect/runtime-flags"
-import * as ToolNetwork from "@/kilocode/sandbox/network" // onyx_change
+import * as ToolNetwork from "@/oynx/sandbox/network" // onyx_change
 import { MemoryService } from "@oynx/memory/effect/service" // onyx_change
 import { ProviderV2 } from "@opencode-ai/core/provider"
 import { ModelV2 } from "@opencode-ai/core/model"

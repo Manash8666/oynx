@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { SessionResume } from "../../src/kilocode/session-resume"
+import { SessionResume } from "../../src/oynx/session-resume"
 
 // ── UUID validation ───────────────────────────────────────────────────
 

@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test"
 import { LayerNode } from "@opencode-ai/core/effect/layer-node"
 import { Cause, Effect, Exit } from "effect"
 import { Image } from "@/image/image"
-import { KiloAttachment } from "@/kilocode/session/attachment" // onyx_change - pin boundary/fallback agreement
+import { KiloAttachment } from "@/oynx/session/attachment" // onyx_change - pin boundary/fallback agreement
 import { Config } from "@/config/config"
 import { MessageID, PartID, SessionID } from "@/session/schema"
 import { TestConfig } from "../fixture/config"

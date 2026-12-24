@@ -30,7 +30,7 @@ import { PluginLoader } from "./loader"
 import { parsePluginSpecifier, readPluginId, readV1Plugin, resolvePluginId } from "./shared"
 import { KiloAuthPlugin } from "@oynx/gateway" // onyx_change
 import { AtomicChatPlugin } from "@kilocode/plugin-atomic-chat" // onyx_change
-import { AnacondaDesktopPlugin } from "@/kilocode/anaconda-desktop/provider" // onyx_change
+import { AnacondaDesktopPlugin } from "@/oynx/anaconda-desktop/provider" // onyx_change
 import { registerAdapter } from "@/control-plane/adapters"
 import type { WorkspaceAdapter } from "@/control-plane/types"
 import { RuntimeFlags } from "@/effect/runtime-flags"

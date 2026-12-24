@@ -27,7 +27,7 @@
  *   - a quoted string literal equal to the key appears in scanned code
  *     (covers t("key") calls, ternaries producing key strings, key strings
  *     embedded in the CLI backend that travel to the webview as data, e.g.
- *     provider metadata noteKeys in opencode/src/kilocode/provider), or
+ *     provider metadata noteKeys in opencode/src/oynx/provider), or
  *   - a template literal with a static dotted head ending right before ${}
  *     covers the key by prefix (e.g. t(`agentManager.setup.error.${code}`),
  *     t(`workStyle.choice.${choice}.title`), const k = `a.b.${x}`).

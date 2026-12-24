@@ -13,12 +13,12 @@ import { Database } from "@opencode-ai/core/database/database" // onyx_change
 import { EventV2Bridge } from "@/event-v2-bridge"
 import { SessionID } from "@/session/schema" // onyx_change - used by AllowEverythingInput
 // onyx_change start
-import { ConfigProtection } from "@/kilocode/permission/config-paths"
-import { KiloHeadless } from "@/kilocode/permission/headless"
-import { drainCovered } from "@/kilocode/permission/drain"
-import { ReadPermission } from "@/kilocode/permission/read"
-import { AgentManagerPermission } from "@/kilocode/permission/agent-manager" // onyx_change
-import { ExternalDirectoryPermission } from "@/kilocode/permission/external-directory"
+import { ConfigProtection } from "@/oynx/permission/config-paths"
+import { KiloHeadless } from "@/oynx/permission/headless"
+import { drainCovered } from "@/oynx/permission/drain"
+import { ReadPermission } from "@/oynx/permission/read"
+import { AgentManagerPermission } from "@/oynx/permission/agent-manager" // onyx_change
+import { ExternalDirectoryPermission } from "@/oynx/permission/external-directory"
 // onyx_change end
 
 export const Event = PermissionV1.Event

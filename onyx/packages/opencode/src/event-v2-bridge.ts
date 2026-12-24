@@ -4,8 +4,8 @@ import { LayerNode } from "@opencode-ai/core/effect/layer-node"
 import { InstanceRef, WorkspaceRef } from "@/effect/instance-ref"
 import { GlobalBus } from "@/bus/global"
 import { EventManifest } from "@/event-manifest" // onyx_change
-import * as EventWire from "@/kilocode/event-wire" // onyx_change
-import { batch } from "@/kilocode/event-v2-bridge" // onyx_change
+import * as EventWire from "@/oynx/event-wire" // onyx_change
+import { batch } from "@/oynx/event-v2-bridge" // onyx_change
 import { EventV2 } from "@opencode-ai/core/event"
 import { Location } from "@opencode-ai/core/location"
 import { Project } from "@opencode-ai/core/project"

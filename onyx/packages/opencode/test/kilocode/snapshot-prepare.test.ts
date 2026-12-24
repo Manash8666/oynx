@@ -18,9 +18,9 @@ import { Session } from "../../src/session/session"
 import { Server } from "../../src/server/server"
 import { InstanceState } from "../../src/effect/instance-state"
 import { InstanceStore } from "../../src/project/instance-store"
-import { KiloSnapshotCleanup } from "../../src/kilocode/snapshot/cleanup"
-import { KiloSnapshotPrepare } from "../../src/kilocode/snapshot/prepare"
-import { KiloSnapshotMaterialize } from "../../src/kilocode/snapshot/materialize"
+import { KiloSnapshotCleanup } from "../../src/oynx/snapshot/cleanup"
+import { KiloSnapshotPrepare } from "../../src/oynx/snapshot/prepare"
+import { KiloSnapshotMaterialize } from "../../src/oynx/snapshot/materialize"
 import {
   disposeAllInstances,
   provideInstance,

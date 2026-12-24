@@ -8,8 +8,8 @@ import { createEffect, createRoot } from "solid-js"
 import { createBindingLookup } from "@opentui/keymap/extras"
 import { TuiKeybind } from "@tui/config/keybind"
 import { TuiConfig } from "@tui/config"
-import { KiloTuiConfig } from "@/kilocode/cli/cmd/tui/context/tui-config"
-import { KiloTerminalTitle } from "@/kilocode/cli/cmd/tui/terminal-title"
+import { KiloTuiConfig } from "@/oynx/cli/cmd/tui/context/tui-config"
+import { KiloTerminalTitle } from "@/oynx/cli/cmd/tui/terminal-title"
 
 function cfg(input: Partial<TuiConfig.Info>): TuiConfig.Info {
   return input as TuiConfig.Info

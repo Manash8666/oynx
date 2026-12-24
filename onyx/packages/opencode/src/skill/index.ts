@@ -14,15 +14,15 @@ import { ConfigMarkdown } from "@/config/markdown"
 import { RuntimeFlags } from "@/effect/runtime-flags"
 import { Glob } from "@opencode-ai/core/util/glob"
 import { Discovery } from "./discovery"
-import { BUILTIN_SKILLS } from "../kilocode/skills/builtin" // onyx_change
-import { primaryPaths } from "../kilocode/primary-worktree" // onyx_change
+import { BUILTIN_SKILLS } from "../oynx/skills/builtin" // onyx_change
+import { primaryPaths } from "../oynx/primary-worktree" // onyx_change
 import { Git } from "@/git" // onyx_change
-import { ClaudeMigration } from "@/kilocode/config/claude-migration" // onyx_change
+import { ClaudeMigration } from "@/oynx/config/claude-migration" // onyx_change
 import { isRecord } from "@/util/record"
 import { Flag } from "@opencode-ai/core/flag/flag" // onyx_change
 import { escapeHtml } from "@/util/html"
-import { trustedInProject } from "../kilocode/skill/trust" // onyx_change
-import * as SkillPaths from "../kilocode/skill/paths" // onyx_change
+import { trustedInProject } from "../oynx/skill/trust" // onyx_change
+import * as SkillPaths from "../oynx/skill/paths" // onyx_change
 
 const CLAUDE_EXTERNAL_DIR = ".claude"
 const AGENTS_EXTERNAL_DIR = ".agents"

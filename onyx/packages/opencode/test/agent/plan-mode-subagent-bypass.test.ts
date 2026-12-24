@@ -5,7 +5,7 @@ import { Effect } from "effect"
 import { Agent } from "../../src/agent/agent"
 import { deriveSubagentSessionPermission } from "../../src/agent/subagent-permissions"
 import { Permission } from "../../src/permission"
-import { KiloTask } from "../../src/kilocode/tool/task" // onyx_change
+import { KiloTask } from "../../src/oynx/tool/task" // onyx_change
 import { testEffect } from "../lib/effect"
 
 const it = testEffect(LayerNode.compile(Agent.node))

@@ -3,7 +3,7 @@ import * as Tool from "./tool"
 import DESCRIPTION_WRITE from "./todowrite.txt"
 import { Todo } from "../session/todo"
 // onyx_change start
-import { TodoView } from "../kilocode/todo-view"
+import { TodoView } from "../oynx/todo-view"
 // onyx_change end
 
 export const Parameters = Schema.Struct({

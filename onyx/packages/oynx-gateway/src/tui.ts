@@ -21,7 +21,7 @@ export { formatProfileInfo, getOrganizationOptions, getDefaultOrganizationSelect
 // ============================================================================
 // NOTE: TUI Components Moved to OpenCode
 // ============================================================================
-// All TUI components with JSX have been moved to packages/opencode/src/kilocode/
+// All TUI components with JSX have been moved to packages/opencode/src/oynx/
 // to ensure correct JSX transpilation with @opentui/solid.
 //
 // Components moved:

@@ -14,7 +14,7 @@ import { which } from "@opencode-ai/core/util/which"
 import { Module } from "@opencode-ai/core/util/module"
 import { spawn } from "./launch"
 import { Npm } from "@opencode-ai/core/npm"
-import { TsCheck } from "../kilocode/ts-check" // onyx_change
+import { TsCheck } from "../oynx/ts-check" // onyx_change
 import type { RuntimeFlags } from "@/effect/runtime-flags"
 
 const log = Log.create({ service: "lsp.server" }) // onyx_change

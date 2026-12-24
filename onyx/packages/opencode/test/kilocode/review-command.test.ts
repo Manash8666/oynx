@@ -3,7 +3,7 @@ import { describe, expect, test } from "bun:test"
 import { CrossSpawnSpawner } from "@opencode-ai/core/cross-spawn-spawner"
 import { Effect, Layer } from "effect"
 import { Command } from "../../src/command"
-import { parseReviewCommand, reviewCommand } from "../../src/kilocode/review/command"
+import { parseReviewCommand, reviewCommand } from "../../src/oynx/review/command"
 import { provideTmpdirInstance } from "../fixture/fixture"
 import { testEffect } from "../lib/effect"
 

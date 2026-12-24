@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import { isEligible, setKillSwitch, resetEligibility, type OrgState } from "@/kilocode/session-export/eligibility"
+import { isEligible, setKillSwitch, resetEligibility, type OrgState } from "@/oynx/session-export/eligibility"
 
 const base = {
   model: {

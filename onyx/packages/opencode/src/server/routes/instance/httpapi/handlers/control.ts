@@ -3,14 +3,14 @@ import { Auth } from "@/auth"
 import {
   invalidateAfterProviderAuthChange,
   invalidatePresence,
-} from "@/kilocode/server/provider-auth-lifecycle"
+} from "@/oynx/server/provider-auth-lifecycle"
 // onyx_change end
 import { Effect } from "effect"
 import { HttpApiBuilder } from "effect/unstable/httpapi"
 import { RootHttpApi } from "../api"
 import { LogInput } from "../groups/control"
 import { ProviderV2 } from "@opencode-ai/core/provider"
-import { remove as removeAuth } from "@/kilocode/auth/remove" // onyx_change
+import { remove as removeAuth } from "@/oynx/auth/remove" // onyx_change
 
 export const controlHandlers = HttpApiBuilder.group(RootHttpApi, "control", (handlers) =>
   Effect.gen(function* () {

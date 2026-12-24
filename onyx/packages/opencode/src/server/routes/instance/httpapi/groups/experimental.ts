@@ -3,7 +3,7 @@ import { Snapshot } from "@/snapshot" // onyx_change
 import { MCP } from "@/mcp"
 
 import { Session } from "@/session/session"
-import { WorktreeDiff } from "@/kilocode/review/worktree-diff" // onyx_change
+import { WorktreeDiff } from "@/oynx/review/worktree-diff" // onyx_change
 import { SessionID } from "@/session/schema"
 import { Worktree } from "@/worktree"
 import { NonNegativeInt } from "@opencode-ai/core/schema"

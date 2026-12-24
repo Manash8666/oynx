@@ -2,8 +2,8 @@ import { afterEach, describe, expect, test } from "bun:test"
 import { mkdir } from "node:fs/promises"
 import path from "node:path"
 import type { Config } from "../../src/config/config"
-import { KiloIndexing } from "../../src/kilocode/indexing"
-import { IndexingWorker } from "../../src/kilocode/indexing-worker-client"
+import { KiloIndexing } from "../../src/oynx/indexing"
+import { IndexingWorker } from "../../src/oynx/indexing-worker-client"
 import { disposeAllInstances, provideTestInstance, tmpdir } from "../fixture/fixture"
 
 const cfg: Partial<Config.Info> = {

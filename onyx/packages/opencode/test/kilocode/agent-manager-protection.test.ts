@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { assertMutablePath } from "@/kilocode/agent-manager/protection"
+import { assertMutablePath } from "@/oynx/agent-manager/protection"
 
 describe("Agent Manager state protection", () => {
   test("rejects direct edits to Agent Manager state", () => {

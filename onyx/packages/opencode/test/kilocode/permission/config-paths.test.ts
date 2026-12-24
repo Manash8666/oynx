@@ -2,9 +2,9 @@
 import path from "path"
 import fs from "fs/promises"
 import { describe, expect, test } from "bun:test"
-import { ConfigProtection } from "../../../src/kilocode/permission/config-paths"
+import { ConfigProtection } from "../../../src/oynx/permission/config-paths"
 import { Global } from "@opencode-ai/core/global"
-import { KilocodePaths } from "../../../src/kilocode/paths"
+import { KilocodePaths } from "../../../src/oynx/paths"
 import { tmpdir } from "../../fixture/fixture"
 
 describe("ConfigProtection.isRequest", () => {

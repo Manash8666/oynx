@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { Effect } from "effect"
 import { LLMAISDK } from "@/session/llm/ai-sdk"
-import { KiloResponseMetadata } from "@/kilocode/session/response-metadata"
+import { KiloResponseMetadata } from "@/oynx/session/response-metadata"
 
 describe("session response metadata", () => {
   test("carries x-vercel-id from an AI SDK response", async () => {

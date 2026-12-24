@@ -1,2 +1,2 @@
 // onyx_change - new file
-export { SuggestTool } from "../kilocode/suggestion/tool"
+export { SuggestTool } from "../oynx/suggestion/tool"

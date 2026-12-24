@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { authFailure } from "@/kilocode/mcp/auth-failure"
+import { authFailure } from "@/oynx/mcp/auth-failure"
 
 describe("authFailure", () => {
   test("recognizes recoverable MCP authentication failures", () => {

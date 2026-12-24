@@ -1,6 +1,6 @@
 import type { ChildProcessWithoutNullStreams } from "child_process"
 import { Process } from "@/util/process"
-import { model as modelEnv } from "@/kilocode/process/env" // onyx_change
+import { model as modelEnv } from "@/oynx/process/env" // onyx_change
 
 type Child = Process.Child & ChildProcessWithoutNullStreams
 

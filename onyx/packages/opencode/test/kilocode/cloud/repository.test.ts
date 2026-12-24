@@ -3,7 +3,7 @@ import { describe, expect } from "bun:test"
 import { CrossSpawnSpawner } from "@opencode-ai/core/cross-spawn-spawner"
 import { Effect, Layer } from "effect"
 import { Git } from "../../../src/git"
-import { CloudRepository } from "../../../src/kilocode/cloud/repository"
+import { CloudRepository } from "../../../src/oynx/cloud/repository"
 import { tmpdirScoped } from "../../fixture/fixture"
 import { testEffect } from "../../lib/effect"
 

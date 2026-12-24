@@ -3,7 +3,7 @@ export * as ConfigVariable from "./variable"
 import path from "path"
 import os from "os"
 import { InvalidError } from "@opencode-ai/core/v1/config/error"
-import { ConfigVariableGuard } from "@/kilocode/config/variable" // onyx_change
+import { ConfigVariableGuard } from "@/oynx/config/variable" // onyx_change
 
 type ParseSource =
   | {

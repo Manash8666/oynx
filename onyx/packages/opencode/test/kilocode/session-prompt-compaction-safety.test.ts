@@ -310,7 +310,7 @@ const dangling = Effect.fn("prompt-safety.dangling")(function* (sessionID: Sessi
 const owner = Effect.fn("prompt-safety.owner")(function* (sessionID: SessionID) {
   const script = [
     `import { Effect } from "effect"`,
-    `import { KiloSessionTurn } from ${JSON.stringify(path.join(import.meta.dir, "../../src/kilocode/session/turn.ts"))}`,
+    `import { KiloSessionTurn } from ${JSON.stringify(path.join(import.meta.dir, "../../src/oynx/session/turn.ts"))}`,
     `await Effect.runPromise(KiloSessionTurn.hold(process.env.TURN_SESSION, Effect.succeed(() => {})))`,
     `console.log("ready")`,
     `setInterval(() => {}, 60_000)`, // keeps the process alive until the test kills it

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test"
 import path from "path"
 import { Effect, Layer } from "effect"
-import { ConfigValidation } from "../../src/kilocode/config-validation"
+import { ConfigValidation } from "../../src/oynx/config-validation"
 import { Config } from "../../src/config/config"
 import { AppRuntime } from "../../src/effect/app-runtime"
 import { Filesystem } from "../../src/util/filesystem"

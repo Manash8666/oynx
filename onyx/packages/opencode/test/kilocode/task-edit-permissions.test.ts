@@ -4,7 +4,7 @@ import { Effect } from "effect"
 import { Agent } from "../../src/agent/agent"
 import { deriveSubagentSessionPermission } from "../../src/agent/subagent-permissions"
 import type { Config } from "../../src/config/config"
-import { KiloTask } from "../../src/kilocode/tool/task"
+import { KiloTask } from "../../src/oynx/tool/task"
 import { Permission } from "../../src/permission"
 import { testEffect } from "../lib/effect"
 

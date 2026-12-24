@@ -280,14 +280,14 @@ export const RunCommand = effectCmd({
     const { InstanceRef } = yield* Effect.promise(() => import("@/effect/instance-ref"))
     const { ServerAuth } = yield* Effect.promise(() => import("@/server/auth"))
     // onyx_change start - lazy Kilo implementations (see top-of-file note)
-    const { buildRunMessage } = yield* Effect.promise(() => import("@/kilocode/cli/cmd/run-message"))
+    const { buildRunMessage } = yield* Effect.promise(() => import("@/oynx/cli/cmd/run-message"))
     const { importCloudSession, validateCloudFork, reportCloudImportError } = yield* Effect.promise(
-      () => import("@/kilocode/cloud-session"),
+      () => import("@/oynx/cloud-session"),
     )
-    const { KiloRunAuto } = yield* Effect.promise(() => import("@/kilocode/cli/run-auto"))
-    const { KiloRunDrain } = yield* Effect.promise(() => import("@/kilocode/cli/run-drain"))
-    const { KiloHeadless } = yield* Effect.promise(() => import("@/kilocode/permission/headless"))
-    const { KiloRun, KiloRunDaemon } = yield* Effect.promise(() => import("@/kilocode/cli/cmd/run"))
+    const { KiloRunAuto } = yield* Effect.promise(() => import("@/oynx/cli/run-auto"))
+    const { KiloRunDrain } = yield* Effect.promise(() => import("@/oynx/cli/run-drain"))
+    const { KiloHeadless } = yield* Effect.promise(() => import("@/oynx/permission/headless"))
+    const { KiloRun, KiloRunDaemon } = yield* Effect.promise(() => import("@/oynx/cli/cmd/run"))
     // onyx_change end
     const agentSvc = yield* Agent.Service
     const flags = yield* RuntimeFlags.Service

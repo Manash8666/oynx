@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test"
-import { KiloRunDrain } from "@/kilocode/cli/run-drain"
-import { KiloRun } from "@/kilocode/cli/cmd/run"
+import { KiloRunDrain } from "@/oynx/cli/run-drain"
+import { KiloRun } from "@/oynx/cli/cmd/run"
 
 function client(handle: (request: Request) => Promise<Response>) {
   return KiloRunDrain.client({

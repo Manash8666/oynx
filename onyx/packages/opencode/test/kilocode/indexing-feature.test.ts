@@ -3,7 +3,7 @@ import {
   ensureIndexingPlugin,
   indexingEnabled,
   INDEXING_PLUGIN,
-} from "../../src/kilocode/indexing-feature"
+} from "../../src/oynx/indexing-feature"
 
 describe("indexing plugin helpers", () => {
   test("detects plugin-enabled configs", () => {

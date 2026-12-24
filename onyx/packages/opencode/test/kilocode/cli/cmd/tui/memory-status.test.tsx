@@ -5,7 +5,7 @@ import { testRender } from "@opentui/solid"
 import type { TuiPluginApi } from "@kilocode/plugin/tui"
 import type { Event, Message, Part, Session } from "@kilocode/sdk/v2"
 import { createSignal } from "solid-js"
-import { MemorySidebar } from "@/kilocode/cli/cmd/tui/component/memory-status"
+import { MemorySidebar } from "@/oynx/cli/cmd/tui/component/memory-status"
 import { directory } from "../../../../fixture/tui-sdk"
 
 const id = "ses_memory_status"

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { splitDiffHunks } from "../../src/kilocode/tui/diff"
+import { splitDiffHunks } from "../../src/oynx/tui/diff"
 
 describe("splitDiffHunks", () => {
   test("returns original diff when there are no hunks", () => {

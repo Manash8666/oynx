@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from "bun:test"
-import { KiloShutdown } from "../../src/kilocode/cli/shutdown"
+import { KiloShutdown } from "../../src/oynx/cli/shutdown"
 
 const calls: string[] = []
 const timeouts: Array<number | undefined> = []
@@ -51,7 +51,7 @@ mock.module("@/effect/app-runtime", () => ({
   },
 }))
 
-mock.module("@/kilocode/log", () => ({
+mock.module("@/oynx/log", () => ({
   KiloLog: {
     async init() {
       calls.push("log")
@@ -59,7 +59,7 @@ mock.module("@/kilocode/log", () => ({
   },
 }))
 
-mock.module("@/kilocode/storage/json-migration", () => ({
+mock.module("@/oynx/storage/json-migration", () => ({
   JsonMigration: {
     async bootstrap() {
       calls.push("migration")
@@ -83,7 +83,7 @@ mock.module("@/project/instance-runtime", () => ({
   },
 }))
 
-mock.module("@/kilocode/session-export", () => ({
+mock.module("@/oynx/session-export", () => ({
   SessionExport: {
     async shutdown() {
       calls.push("session")
@@ -91,17 +91,17 @@ mock.module("@/kilocode/session-export", () => ({
   },
 }))
 
-mock.module("@/kilocode/help-command", () => ({
+mock.module("@/oynx/help-command", () => ({
   createHelpCommand: () => ({ command: "help", handler() {} }),
 }))
 
 for (const path of [
-  "@/kilocode/cli/cmd/console",
-  "@/kilocode/cli/cmd/cloud",
-  "@/kilocode/cli/cmd/roll-call",
-  "@/kilocode/cli/cmd/profile",
-  "@/kilocode/cli/cmd/daemon",
-  "@/kilocode/cli/dev-setup",
+  "@/oynx/cli/cmd/console",
+  "@/oynx/cli/cmd/cloud",
+  "@/oynx/cli/cmd/roll-call",
+  "@/oynx/cli/cmd/profile",
+  "@/oynx/cli/cmd/daemon",
+  "@/oynx/cli/dev-setup",
   "@/cli/cmd/remote",
   "@/cli/cmd/config",
 ]) {
@@ -154,7 +154,7 @@ describe("KiloCli.shutdown", () => {
 
   test("does not load unused ingest shutdown work", async () => {
     process.exitCode = 0
-    const { KiloCli } = await import("../../src/kilocode/cli/setup")
+    const { KiloCli } = await import("../../src/oynx/cli/setup")
 
     await expect(KiloCli.shutdown()).resolves.toBeUndefined()
 
@@ -167,7 +167,7 @@ describe("KiloCli.shutdown", () => {
   test("keeps telemetry shutdown timeout best-effort and still disposes instances", async () => {
     err = "Timeout while shutting down PostHog. Some events may not have been sent."
     process.exitCode = 0
-    const { KiloCli } = await import("../../src/kilocode/cli/setup")
+    const { KiloCli } = await import("../../src/oynx/cli/setup")
     await installDrain()
 
     await expect(KiloCli.shutdown()).resolves.toBeUndefined()
@@ -179,7 +179,7 @@ describe("KiloCli.shutdown", () => {
 
   test("preserves failing command exit status", async () => {
     process.exitCode = 1
-    const { KiloCli } = await import("../../src/kilocode/cli/setup")
+    const { KiloCli } = await import("../../src/oynx/cli/setup")
     await installDrain()
 
     await KiloCli.shutdown()
@@ -190,7 +190,7 @@ describe("KiloCli.shutdown", () => {
   })
 
   test("skips lifecycle work for parsed informational flags", async () => {
-    const { KiloCli } = await import("../../src/kilocode/cli/setup")
+    const { KiloCli } = await import("../../src/oynx/cli/setup")
     await installDrain()
 
     for (const flag of ["help", "version"] as const) {

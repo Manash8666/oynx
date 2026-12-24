@@ -6,8 +6,8 @@ import { Session } from "@/session/session"
 import { HttpApiProxy } from "./proxy"
 import * as Fence from "@/server/shared/fence"
 import { getWorkspaceRouteSessionID, isLocalWorkspaceRoute, workspaceProxyURL } from "@/server/shared/workspace-routing"
-import { forkTargetDirectory } from "@/kilocode/server/routes/fork-routing" // onyx_change - fork honors explicit target directory
-import { HostedRouting, type Routed } from "@/kilocode/server/routes/hosted-routing" // onyx_change - opaque hosted attachments
+import { forkTargetDirectory } from "@/oynx/server/routes/fork-routing" // onyx_change - fork honors explicit target directory
+import { HostedRouting, type Routed } from "@/oynx/server/routes/hosted-routing" // onyx_change - opaque hosted attachments
 import { NotFoundError } from "@/storage/storage"
 import { Flag } from "@opencode-ai/core/flag/flag"
 import { Context, Data, Effect, Layer, Option, Schema } from "effect"

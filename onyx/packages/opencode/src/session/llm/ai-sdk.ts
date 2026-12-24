@@ -2,8 +2,8 @@ import { FinishReason, LLMEvent, ProviderMetadata, ToolResultValue } from "@open
 import { Effect, Schema } from "effect"
 import { type streamText } from "ai"
 import { errorMessage } from "@/util/error"
-import { KiloRoutedModel } from "@/kilocode/session/routed-model" // onyx_change
-import { KiloResponseMetadata } from "@/kilocode/session/response-metadata" // onyx_change
+import { KiloRoutedModel } from "@/oynx/session/routed-model" // onyx_change
+import { KiloResponseMetadata } from "@/oynx/session/response-metadata" // onyx_change
 import { ProviderError } from "@/provider/error"
 
 type Result = Awaited<ReturnType<typeof streamText>>

@@ -17,7 +17,7 @@ export const RemoteCommand = cmd({
     const { KiloSessions } = await import("@/kilo-sessions/kilo-sessions")
     const { context } = await import("@/project/instance-context")
     const { InstanceRuntime } = await import("@/project/instance-runtime")
-    const { Instance } = await import("@/kilocode/instance")
+    const { Instance } = await import("@/oynx/instance")
     await bootstrap(process.cwd(), async () => {
       // onyx_change - K1 W1: advertise this instance on the relay
       // heartbeat so the cloud side can show it as a spawn-capable instance.

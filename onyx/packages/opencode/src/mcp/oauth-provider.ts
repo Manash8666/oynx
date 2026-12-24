@@ -7,9 +7,9 @@ import type {
 } from "@modelcontextprotocol/sdk/shared/auth.js"
 import { Effect } from "effect"
 import { McpAuth } from "./auth"
-import { clientMetadataUrl } from "../kilocode/mcp/client-metadata" // onyx_change
-import { configured, retain, stored } from "../kilocode/mcp/oauth-issuer" // onyx_change
-import type { Expected } from "../kilocode/mcp/invalidation" // onyx_change
+import { clientMetadataUrl } from "../oynx/mcp/client-metadata" // onyx_change
+import { configured, retain, stored } from "../oynx/mcp/oauth-issuer" // onyx_change
+import type { Expected } from "../oynx/mcp/invalidation" // onyx_change
 
 const OAUTH_CALLBACK_PORT = 19876
 const OAUTH_CALLBACK_PATH = "/mcp/oauth/callback"

@@ -1,6 +1,6 @@
 import { Effect, ScopedCache, Scope } from "effect"
-import { capture, type InstanceContext } from "@/kilocode/instance" // onyx_change
-import * as KiloInstanceState from "@/kilocode/effect/instance-state" // onyx_change
+import { capture, type InstanceContext } from "@/oynx/instance" // onyx_change
+import * as KiloInstanceState from "@/oynx/effect/instance-state" // onyx_change
 import { InstanceRef, WorkspaceRef } from "./instance-ref"
 import { registerDisposer } from "./instance-registry"
 import { WorkspaceContext } from "@/control-plane/workspace-context"

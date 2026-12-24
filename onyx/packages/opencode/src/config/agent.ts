@@ -11,8 +11,8 @@ import { ConfigParse } from "./parse"
 import { ConfigVariable } from "./variable" // onyx_change
 // onyx_change start
 import { ConfigErrorV1 as ConfigError, FrontmatterError } from "@opencode-ai/core/v1/config/error"
-import { KilocodeConfig } from "@/kilocode/config/config"
-import { report } from "@/kilocode/config/report"
+import { KilocodeConfig } from "@/oynx/config/config"
+import { report } from "@/oynx/config/report"
 import type { Warning } from "./config"
 // onyx_change end
 
@@ -43,7 +43,7 @@ export async function load(
       // onyx_change start
       if (warnings) warnings.push({ path: item, message })
       try {
-        const { capture } = await import("@/kilocode/instance")
+        const { capture } = await import("@/oynx/instance")
         const ctx = capture()
         if (ctx) await report(ctx, message)
       } catch (error) {
@@ -125,7 +125,7 @@ export async function loadMode(
       // onyx_change start
       if (warnings) warnings.push({ path: item, message })
       try {
-        const { capture } = await import("@/kilocode/instance")
+        const { capture } = await import("@/oynx/instance")
         const ctx = capture()
         if (ctx) await report(ctx, message)
       } catch (error) {

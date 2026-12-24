@@ -19,7 +19,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { Artifact, Deps, Manifest, Policy, Scan, compose, serialize } from "../../../../script/kilocode/sbom/index"
 import type { Component, Gap, Tool } from "../../../../script/kilocode/sbom/index"
-import { LanceDBRuntime } from "../../src/kilocode/lancedb"
+import { LanceDBRuntime } from "../../src/oynx/lancedb"
 import { pin, target as artifact } from "../../../../script/kilocode/bun"
 
 const root = path.resolve(import.meta.dir, "../..")

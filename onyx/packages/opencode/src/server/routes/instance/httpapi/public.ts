@@ -1,7 +1,7 @@
 import { OpenApi } from "effect/unstable/httpapi"
 // onyx_change start
-import { matchLegacyKiloOpenApi } from "@/kilocode/server/httpapi/public"
-import * as KiloServer from "@/kilocode/server/server"
+import { matchLegacyKiloOpenApi } from "@/oynx/server/httpapi/public"
+import * as KiloServer from "@/oynx/server/server"
 // onyx_change end
 import { OpenCodeHttpApi } from "./api"
 import { QueryBooleanOpenApi } from "./groups/query"

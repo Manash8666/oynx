@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import path from "path"
 import { tmpdir } from "../../../fixture/fixture"
-import { ensureGitExclude, slugify } from "@/kilocode/cli/cmd/tui-worktree"
+import { ensureGitExclude, slugify } from "@/oynx/cli/cmd/tui-worktree"
 import { Filesystem } from "@/util/filesystem"
 
 describe("slugify", () => {

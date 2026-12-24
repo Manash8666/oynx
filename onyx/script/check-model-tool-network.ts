@@ -9,7 +9,7 @@
 // outside the scanned directories. Runtime enforcement remains in @oynx/sandbox.
 
 import path from "node:path"
-import { host, opaque } from "../packages/opencode/src/kilocode/sandbox/network-tools"
+import { host, opaque } from "../packages/opencode/src/oynx/sandbox/network-tools"
 
 const root = path.resolve(import.meta.dir, "..")
 const source = path.join(root, "packages", "opencode", "src")

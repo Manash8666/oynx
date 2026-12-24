@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { KiloTerminalTitle } from "../../src/kilocode/cli/cmd/tui/terminal-title"
+import { KiloTerminalTitle } from "../../src/oynx/cli/cmd/tui/terminal-title"
 
 const base = "Onyx CLI"
 

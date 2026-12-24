@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test"
-import { SessionExport } from "@/kilocode/session-export"
-import { getKillSwitchReason, resetEligibility } from "@/kilocode/session-export/eligibility"
+import { SessionExport } from "@/oynx/session-export"
+import { getKillSwitchReason, resetEligibility } from "@/oynx/session-export/eligibility"
 
 describe("SessionExport worker respawn", () => {
   let feature: string | undefined

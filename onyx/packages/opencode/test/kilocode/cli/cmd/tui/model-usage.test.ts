@@ -8,7 +8,7 @@ import {
   isSessionTreeMember,
   select,
   type SessionModelUsage,
-} from "@/kilocode/plugins/model-usage"
+} from "@/oynx/plugins/model-usage"
 
 const session = (id: string, parentID?: string) =>
   ({

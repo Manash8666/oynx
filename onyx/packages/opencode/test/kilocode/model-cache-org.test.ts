@@ -10,7 +10,7 @@ import * as Log from "@opencode-ai/core/util/log"
 Log.init({ print: false })
 
 import { Auth } from "../../src/auth"
-import { recommend } from "../../src/kilocode/provider/catalog"
+import { recommend } from "../../src/oynx/provider/catalog"
 import { ModelCache } from "../../src/provider/model-cache"
 import { TestConfig } from "../fixture/config"
 import { testEffect } from "../lib/effect"

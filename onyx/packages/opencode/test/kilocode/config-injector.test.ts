@@ -1,5 +1,5 @@
 import { test, expect, describe } from "bun:test"
-import { KilocodeConfigInjector } from "../../src/kilocode/config-injector"
+import { KilocodeConfigInjector } from "../../src/oynx/config-injector"
 import { tmpdir } from "../fixture/fixture"
 import path from "path"
 import fs from "fs/promises"

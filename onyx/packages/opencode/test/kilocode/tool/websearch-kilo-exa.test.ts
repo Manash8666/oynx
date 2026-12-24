@@ -7,7 +7,7 @@ import {
   MAX_KILO_EXA_RESULTS,
   type KiloExaParams,
   callKiloExa,
-} from "../../../src/kilocode/tool/websearch-kilo-exa"
+} from "../../../src/oynx/tool/websearch-kilo-exa"
 
 type Recorded = {
   url?: string

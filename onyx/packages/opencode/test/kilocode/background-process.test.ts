@@ -1,8 +1,8 @@
 import { describe, expect, mock, spyOn, test } from "bun:test"
 import { Bus } from "@/bus"
-import { BackgroundProcess } from "@/kilocode/background-process"
-import { BackgroundProcessWindows } from "@/kilocode/background-process/windows"
-import { BackgroundProcessRunner } from "@/kilocode/background-process/runner"
+import { BackgroundProcess } from "@/oynx/background-process"
+import { BackgroundProcessWindows } from "@/oynx/background-process/windows"
+import { BackgroundProcessRunner } from "@/oynx/background-process/runner"
 import { Process } from "@/util/process"
 import { SessionID } from "@/session/schema"
 import { Shell } from "@opencode-ai/core/shell"
@@ -333,8 +333,8 @@ setInterval(() => {}, 1000)
 `,
       )
       const processFile = path.resolve(import.meta.dirname, "../../src/util/process.ts")
-      const runnerFile = path.resolve(import.meta.dirname, "../../src/kilocode/background-process/runner.ts")
-      const windowsFile = path.resolve(import.meta.dirname, "../../src/kilocode/background-process/windows.ts")
+      const runnerFile = path.resolve(import.meta.dirname, "../../src/oynx/background-process/runner.ts")
+      const windowsFile = path.resolve(import.meta.dirname, "../../src/oynx/background-process/windows.ts")
       await Bun.write(
         file,
         `import { mock } from "bun:test"

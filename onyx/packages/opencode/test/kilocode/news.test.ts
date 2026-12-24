@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import type { KilocodeNotification } from "@oynx/gateway"
-import { News } from "../../src/kilocode/components/news"
+import { News } from "../../src/oynx/components/news"
 
 const item = (id: string): KilocodeNotification => ({
   id,

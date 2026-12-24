@@ -21,8 +21,8 @@ import { makeRuntime } from "@opencode-ai/core/effect/runtime"
 import { Filesystem } from "@/util/filesystem"
 import { ConfigVariable } from "@/config/variable"
 import { Npm } from "@opencode-ai/core/npm"
-import { KilocodeDefaultPlugins } from "@/kilocode/config/default-plugins" // onyx_change
-import { Excess } from "@/kilocode/config/excess" // onyx_change
+import { KilocodeDefaultPlugins } from "@/oynx/config/default-plugins" // onyx_change
+import { Excess } from "@/oynx/config/excess" // onyx_change
 import { FormatError, FormatUnknownError } from "@/cli/error"
 import { TuiConfig } from "@opencode-ai/tui/config"
 

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { forkTargetDirectory } from "@/kilocode/server/routes/fork-routing"
+import { forkTargetDirectory } from "@/oynx/server/routes/fork-routing"
 
 function url(path: string) {
   return new URL(path, "http://localhost")

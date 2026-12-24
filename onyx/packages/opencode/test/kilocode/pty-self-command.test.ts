@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { KiloPtySelfCommand } from "../../src/kilocode/pty/self-command"
+import { KiloPtySelfCommand } from "../../src/oynx/pty/self-command"
 
 describe("pty self-command", () => {
   test("does not forward bundled bun entrypoints", () => {

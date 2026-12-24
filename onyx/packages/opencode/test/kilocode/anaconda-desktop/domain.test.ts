@@ -9,7 +9,7 @@ import {
   parseConfig,
   parseStore,
   type Metadata,
-} from "../../../src/kilocode/anaconda-desktop/domain"
+} from "../../../src/oynx/anaconda-desktop/domain"
 import {
   candidates,
   command,
@@ -17,7 +17,7 @@ import {
   environment,
   supported,
   type Info,
-} from "../../../src/kilocode/anaconda-desktop/platform"
+} from "../../../src/oynx/anaconda-desktop/platform"
 import { Process } from "../../../src/util/process"
 
 const linux = (env: NodeJS.ProcessEnv = {}): Info => ({

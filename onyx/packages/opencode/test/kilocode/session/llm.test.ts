@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { Effect, Stream } from "effect"
 import { LLMEvent } from "@opencode-ai/llm"
-import { KiloLLM } from "@/kilocode/session/llm"
+import { KiloLLM } from "@/oynx/session/llm"
 
 describe("kilocode.session.llm.timeout", () => {
   test("uses prepared options before the provider fallback", () => {

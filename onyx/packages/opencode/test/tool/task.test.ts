@@ -15,10 +15,10 @@ import { MessageV2 } from "@/session/message-v2" // onyx_change
 import type { SessionPrompt } from "../../src/session/prompt"
 import { MessageID, PartID, SessionID } from "../../src/session/schema" // onyx_change - SessionID used by cost propagation tests
 import { SessionRunState } from "@/session/run-state"
-import { SessionDrain } from "@/kilocode/session/drain" // onyx_change
+import { SessionDrain } from "@/oynx/session/drain" // onyx_change
 import { SessionStatus } from "@/session/status"
 import { Provider } from "../../src/provider/provider" // onyx_change
-import { KiloSession } from "../../src/kilocode/session" // onyx_change
+import { KiloSession } from "../../src/oynx/session" // onyx_change
 import { TaskTool, type TaskPromptOps } from "../../src/tool/task"
 import { Truncate } from "@/tool/truncate"
 import { ToolRegistry } from "@/tool/registry"

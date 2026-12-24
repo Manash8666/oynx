@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import fs from "node:fs/promises"
 import path from "node:path"
-import { ExternalMarkdown } from "../../../src/kilocode/config/external-markdown"
+import { ExternalMarkdown } from "../../../src/oynx/config/external-markdown"
 import { tmpdir } from "../../fixture/fixture"
 
 describe("external Markdown sources", () => {

@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test"
 import { Provider } from "../../../src/provider/provider"
 import { ProviderV2 } from "@opencode-ai/core/provider"
 import { ModelV2 } from "@opencode-ai/core/model"
-import { filterPromptTrainingModels, nonEmptyProviders } from "../../../src/kilocode/provider/model-filter"
+import { filterPromptTrainingModels, nonEmptyProviders } from "../../../src/oynx/provider/model-filter"
 
 function model(id: string, training?: boolean): Provider.Model {
   return {

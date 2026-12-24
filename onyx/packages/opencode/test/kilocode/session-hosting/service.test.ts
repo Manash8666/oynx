@@ -1,5 +1,5 @@
 import { Auth } from "@/auth"
-import { SessionHost } from "@/kilocode/session-hosting"
+import { SessionHost } from "@/oynx/session-hosting"
 import { Effect, Layer } from "effect"
 import { expect } from "bun:test"
 import { testEffect } from "../../lib/effect"

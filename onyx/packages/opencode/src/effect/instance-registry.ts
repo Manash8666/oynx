@@ -1,5 +1,5 @@
 import type { WorkspaceV2 } from "@opencode-ai/core/workspace" // onyx_change
-import { dispose } from "@/kilocode/effect/instance-registry" // onyx_change
+import { dispose } from "@/oynx/effect/instance-registry" // onyx_change
 
 const disposers = new Set<(directory: string, workspaceID?: WorkspaceV2.ID) => Promise<void>>() // onyx_change
 

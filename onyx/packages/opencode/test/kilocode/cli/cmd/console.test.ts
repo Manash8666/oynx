@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { explicitNetworkOptions } from "../../../../src/cli/network"
-import { getNetworkIPs, serverUrls } from "../../../../src/kilocode/cli/server-urls"
-import { Daemon } from "../../../../src/kilocode/daemon/daemon"
+import { getNetworkIPs, serverUrls } from "../../../../src/oynx/cli/server-urls"
+import { Daemon } from "../../../../src/oynx/daemon/daemon"
 
 function opts(input: Partial<Daemon.Network> = {}): Daemon.Options {
   return {

@@ -43,25 +43,25 @@ import { Npm } from "@opencode-ai/core/npm"
 import z from "zod" // onyx_change - Kilo config compatibility schemas
 // onyx_change start
 import { ZodOverride } from "@opencode-ai/core/effect-zod"
-import { KilocodeConfig } from "../kilocode/config/config"
-import { Excess } from "../kilocode/config/excess"
-import { sanitizeProjectMcpHeaders } from "../kilocode/config/mcp-headers"
-import { primaryPaths } from "../kilocode/primary-worktree"
+import { KilocodeConfig } from "../oynx/config/config"
+import { Excess } from "../oynx/config/excess"
+import { sanitizeProjectMcpHeaders } from "../oynx/config/mcp-headers"
+import { primaryPaths } from "../oynx/primary-worktree"
 import { Git } from "@/git"
-import { KilocodeDefaultPlugins } from "@/kilocode/config/default-plugins"
-import { KilocodeGlobalConfigStamp } from "@/kilocode/config/global-stamp"
-import { SandboxConfig } from "@/kilocode/sandbox/config"
-import { ExternalMarkdown } from "@/kilocode/config/external-markdown"
-import { ClaudeMigration } from "@/kilocode/config/claude-migration" // onyx_change
-import { ProviderModels } from "@/kilocode/config/provider-models"
-import * as ReservedCommand from "@/kilocode/command/reserved" // onyx_change
-import type { KilocodeMarkdown } from "@/kilocode/config/markdown"
+import { KilocodeDefaultPlugins } from "@/oynx/config/default-plugins"
+import { KilocodeGlobalConfigStamp } from "@/oynx/config/global-stamp"
+import { SandboxConfig } from "@/oynx/sandbox/config"
+import { ExternalMarkdown } from "@/oynx/config/external-markdown"
+import { ClaudeMigration } from "@/oynx/config/claude-migration" // onyx_change
+import { ProviderModels } from "@/oynx/config/provider-models"
+import * as ReservedCommand from "@/oynx/command/reserved" // onyx_change
+import type { KilocodeMarkdown } from "@/oynx/config/markdown"
 import {
   IndexingConfig as KiloIndexingConfig,
   IndexingSchema as KiloIndexingSchema,
 } from "@oynx/indexing/config"
 import { unique } from "remeda"
-import { installLocalPluginDependency, needsLocalPluginDependency } from "@/kilocode/config/plugin-deps"
+import { installLocalPluginDependency, needsLocalPluginDependency } from "@/oynx/config/plugin-deps"
 // onyx_change end
 import { withTransientReadRetry } from "@/util/effect-http-client"
 import * as Log from "@opencode-ai/core/util/log" // onyx_change

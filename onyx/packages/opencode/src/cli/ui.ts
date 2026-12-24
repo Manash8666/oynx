@@ -1,7 +1,7 @@
 import { EOL } from "os"
 import { Schema } from "effect"
 import { logo as glyphs } from "./logo"
-import { tui } from "../kilocode/cli/logo" // onyx_change
+import { tui } from "../oynx/cli/logo" // onyx_change
 
 // onyx_change start
 const wordmark = [...tui()]

@@ -1,6 +1,6 @@
 import { expect } from "bun:test"
 import { Effect, Layer, Ref } from "effect"
-import { invalidateAfterProviderAuthChange } from "../../../src/kilocode/server/provider-auth-lifecycle"
+import { invalidateAfterProviderAuthChange } from "../../../src/oynx/server/provider-auth-lifecycle"
 import { InstanceStore } from "../../../src/project/instance-store"
 import { ModelCache } from "../../../src/provider/model-cache"
 import { testEffect } from "../../lib/effect"

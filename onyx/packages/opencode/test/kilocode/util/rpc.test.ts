@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { KiloRpc } from "../../../src/kilocode/util/rpc"
+import { KiloRpc } from "../../../src/oynx/util/rpc"
 
 /**
  * Drives the real transport over a pair of ports, so the worker side runs the actual

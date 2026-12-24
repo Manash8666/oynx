@@ -10,13 +10,13 @@ import { enabled as prEnabled, parsePrUrl, type PrLink } from "@/kilo-sessions/p
 import { consumeRenameAdoption, markRenameAdopted } from "@/kilo-sessions/rename-adoptions"
 import type { RemoteWS } from "@/kilo-sessions/remote-ws"
 import { GlobalBus } from "@/bus/global"
-import { RemoteAttachments } from "@/kilocode/remote-attachments"
+import { RemoteAttachments } from "@/oynx/remote-attachments"
 import { Session } from "@/session/session"
 import type { MessageV2 } from "@/session/message-v2"
 import { SessionPrompt } from "@/session/prompt"
 import { Question } from "@/question"
-import { Suggestion } from "@/kilocode/suggestion" // onyx_change
-import { KiloSessionPromptQueue } from "@/kilocode/session/prompt-queue"
+import { Suggestion } from "@/oynx/suggestion" // onyx_change
+import { KiloSessionPromptQueue } from "@/oynx/session/prompt-queue"
 import { Permission } from "@/permission"
 import { PermissionV1 } from "@opencode-ai/core/v1/permission"
 import { MessageID, SessionID } from "@/session/schema"
@@ -31,10 +31,10 @@ import { readdir } from "node:fs/promises"
 import { isAbsolute, join, relative, sep } from "path"
 import { Filesystem } from "@/util/filesystem"
 
-type Provide = typeof import("@/kilocode/instance").provide
+type Provide = typeof import("@/oynx/instance").provide
 
 async function provide<R>(input: { directory: string; fn: () => R }): Promise<R> {
-  const { provide } = await import("@/kilocode/instance")
+  const { provide } = await import("@/oynx/instance")
   return provide(input)
 }
 
@@ -447,7 +447,7 @@ export namespace RemoteSender {
               await clearSessionLink(sessionId)
               return
             }
-            const { Instance } = await import("@/kilocode/instance")
+            const { Instance } = await import("@/oynx/instance")
             await recordSessionLink(sessionId, { link: value, evidence: "user" }, Instance.worktree)
           },
         })

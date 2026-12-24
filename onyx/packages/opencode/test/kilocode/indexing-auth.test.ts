@@ -3,7 +3,7 @@ import {
   hasKiloIndexingAuth,
   resolveKiloIndexingAuth,
   shouldDefaultIndexingToKilo,
-} from "../../src/kilocode/indexing-auth"
+} from "../../src/oynx/indexing-auth"
 
 describe("Kilo indexing auth resolution", () => {
   test("detects auth from explicit indexing Kilo config", () => {

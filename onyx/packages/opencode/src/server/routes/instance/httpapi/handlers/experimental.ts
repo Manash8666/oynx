@@ -14,9 +14,9 @@ import type { SessionID } from "@/session/schema"
 import { ToolJsonSchema } from "@/tool/json-schema"
 import { ToolRegistry } from "@/tool/registry"
 import { Filesystem } from "@/util/filesystem" // onyx_change
-import { Review } from "@/kilocode/review/review" // onyx_change
-import { WorktreeDiff } from "@/kilocode/review/worktree-diff" // onyx_change
-import { WorktreeFamily } from "@/kilocode/worktree-family" // onyx_change
+import { Review } from "@/oynx/review/review" // onyx_change
+import { WorktreeDiff } from "@/oynx/review/worktree-diff" // onyx_change
+import { WorktreeFamily } from "@/oynx/worktree-family" // onyx_change
 import { Worktree } from "@/worktree"
 import { Effect, Option } from "effect"
 import * as HttpServerResponse from "effect/unstable/http/HttpServerResponse"

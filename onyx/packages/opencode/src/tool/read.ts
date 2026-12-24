@@ -13,12 +13,12 @@ import { assertExternalDirectoryEffect } from "./external-directory"
 import { Instruction } from "../session/instruction"
 import { isPdfAttachment, sniffAttachmentMime } from "@/util/media"
 // onyx_change start
-import * as Encoding from "../kilocode/encoding"
-import { KiloReference } from "@/kilocode/reference/contains"
-import * as KiloConfiguredReference from "@/kilocode/reference"
-import { KiloReadObject } from "@/kilocode/tool/read-object"
-import * as Extract from "../kilocode/tool/read-extract"
-import * as TextStream from "../kilocode/text-stream"
+import * as Encoding from "../oynx/encoding"
+import { KiloReference } from "@/oynx/reference/contains"
+import * as KiloConfiguredReference from "@/oynx/reference"
+import { KiloReadObject } from "@/oynx/tool/read-object"
+import * as Extract from "../oynx/tool/read-extract"
+import * as TextStream from "../oynx/text-stream"
 // onyx_change end
 
 const DEFAULT_READ_LIMIT = 2000

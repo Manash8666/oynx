@@ -14,9 +14,9 @@ import { Effect, Record } from "effect"
 import { jsonSchema, tool as aiTool, type ModelMessage, type Tool } from "ai"
 import type { Plugin } from "@/plugin"
 import { mergeDeep } from "remeda"
-import { DEFAULT_HEADERS } from "@/kilocode/const" // onyx_change
+import { DEFAULT_HEADERS } from "@/oynx/const" // onyx_change
 // onyx_change start
-import { getKiloProjectId } from "@/kilocode/project-id"
+import { getKiloProjectId } from "@/oynx/project-id"
 import {
   HEADER_FEATURE,
   HEADER_PARENT_TASKID,
@@ -25,10 +25,10 @@ import {
   HEADER_TASKID,
 } from "@oynx/gateway"
 import { Identity } from "@oynx/telemetry"
-import { KiloSession } from "@/kilocode/session"
-import { stripInternalOptions } from "@/kilocode/agent/options"
-import { KilocodeSystemPrompt } from "@/kilocode/system-prompt"
-import { KiloLLM } from "@/kilocode/session/llm"
+import { KiloSession } from "@/oynx/session"
+import { stripInternalOptions } from "@/oynx/agent/options"
+import { KilocodeSystemPrompt } from "@/oynx/system-prompt"
+import { KiloLLM } from "@/oynx/session/llm"
 // onyx_change end
 
 type PrepareInput = {

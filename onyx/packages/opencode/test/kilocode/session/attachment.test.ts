@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { KiloAttachment } from "@/kilocode/session/attachment"
+import { KiloAttachment } from "@/oynx/session/attachment"
 
 describe("KiloAttachment.classify", () => {
   test("classifies raster bitmap formats Photon can decode", () => {

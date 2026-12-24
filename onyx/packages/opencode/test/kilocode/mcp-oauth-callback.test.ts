@@ -1,6 +1,6 @@
 import { describe, expect, test, afterEach } from "bun:test"
 import { createServer, request, type Server } from "http"
-import * as KiloOAuthCallback from "../../src/kilocode/mcp-oauth-callback"
+import * as KiloOAuthCallback from "../../src/oynx/mcp-oauth-callback"
 import { McpOAuthCallback } from "../../src/mcp/oauth-callback"
 import { parseRedirectUri } from "../../src/mcp/oauth-provider"
 

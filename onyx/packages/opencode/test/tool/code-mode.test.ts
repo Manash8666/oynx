@@ -15,7 +15,7 @@ import { InstanceRef } from "@/effect/instance-ref" // onyx_change
 import { TestConfig } from "../fixture/config" // onyx_change
 import { AppNodeBuilder } from "@opencode-ai/core/effect/app-node-builder" // onyx_change
 import { Database } from "@opencode-ai/core/database/database" // onyx_change
-import * as SandboxNetwork from "@/kilocode/sandbox/network" // onyx_change
+import * as SandboxNetwork from "@/oynx/sandbox/network" // onyx_change
 
 const ctx: Tool.Context = {
   sessionID: SessionID.make("ses_code-mode"),

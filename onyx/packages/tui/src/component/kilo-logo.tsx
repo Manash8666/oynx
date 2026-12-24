@@ -1,7 +1,7 @@
 // onyx_change - new file
 import { For, type JSX } from "solid-js"
 import { useTheme, tint } from "@tui/context/theme"
-import { tui } from "@/kilocode/cli/logo"
+import { tui } from "@/oynx/cli/logo"
 
 // Shadow markers (rendered chars in parens):
 // _ = full shadow cell (space with bg=shadow)

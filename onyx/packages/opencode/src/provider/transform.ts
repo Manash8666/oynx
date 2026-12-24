@@ -4,9 +4,9 @@ import type { JSONSchema7 } from "@ai-sdk/provider"
 import type * as Provider from "./provider"
 import type * as ModelsDev from "@opencode-ai/core/models-dev"
 import { iife } from "@/util/iife"
-import { kiloProviderOptions } from "@/kilocode/provider-options"
-import { isLing } from "@/kilocode/model-match" // onyx_change
-import { reasoningSummary } from "@/kilocode/provider/reasoning-summary" // onyx_change
+import { kiloProviderOptions } from "@/oynx/provider-options"
+import { isLing } from "@/oynx/model-match" // onyx_change
+import { reasoningSummary } from "@/oynx/provider/reasoning-summary" // onyx_change
 
 type Modality = NonNullable<ModelsDev.Model["modalities"]>["input"][number]
 

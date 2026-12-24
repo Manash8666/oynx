@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "bun:test"
-import { startParentWatchdog } from "../../src/kilocode/parent-watchdog"
+import { startParentWatchdog } from "../../src/oynx/parent-watchdog"
 
 describe("startParentWatchdog", () => {
   afterEach(() => {

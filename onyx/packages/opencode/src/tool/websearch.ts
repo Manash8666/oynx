@@ -2,7 +2,7 @@ import { Effect, Option, Schema } from "effect" // onyx_change - Option added fo
 import { HttpClient } from "effect/unstable/http"
 import * as Tool from "./tool"
 import * as McpWebSearch from "./mcp-websearch"
-import * as KiloExa from "@/kilocode/tool/websearch-kilo-exa" // onyx_change - Kilo-REST Exa transport
+import * as KiloExa from "@/oynx/tool/websearch-kilo-exa" // onyx_change - Kilo-REST Exa transport
 import DESCRIPTION from "./websearch.txt"
 import { checksum } from "@opencode-ai/core/util/encode"
 import { InstallationVersion } from "@opencode-ai/core/installation/version"

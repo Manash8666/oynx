@@ -1,6 +1,6 @@
 import { expect, spyOn, test } from "bun:test"
 import { clearInFlightCache } from "../../../src/kilo-sessions/inflight-cache"
-import { KiloShutdown } from "../../../src/kilocode/cli/shutdown"
+import { KiloShutdown } from "../../../src/oynx/cli/shutdown"
 
 test("KiloSessions drains queued ingest before instance disposal", async () => {
   const token = process.env.KILO_API_KEY

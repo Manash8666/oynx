@@ -15,7 +15,7 @@ import { provideTestInstance, provideTmpdirInstance, TestInstance, tmpdir } from
 import { awaitWithTimeout, testEffect } from "../lib/effect"
 import { type InstanceContext } from "../../src/project/instance-context"
 import { Flag } from "@opencode-ai/core/flag/flag" // onyx_change
-import { TsCheck } from "../../src/kilocode/ts-check" // onyx_change
+import { TsCheck } from "../../src/oynx/ts-check" // onyx_change
 
 // onyx_change - Typescript.spawn ignores ctx, so a cast is fine here.
 const fakeCtx = {} as InstanceContext

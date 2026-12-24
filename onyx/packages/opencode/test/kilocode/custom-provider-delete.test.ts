@@ -11,7 +11,7 @@
 import { describe, expect, it } from "bun:test"
 import * as Config from "../../src/config/config"
 import { Schema } from "effect"
-import { KilocodeConfig } from "../../src/kilocode/config/config"
+import { KilocodeConfig } from "../../src/oynx/config/config"
 
 describe("Config.Info — null sentinels for custom provider deletes", () => {
   it("accepts a null model value inside a provider", () => {

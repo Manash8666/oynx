@@ -1,4 +1,4 @@
-import { ControlTokenError, createControlTokenCache, createControlTokenClient } from "@/kilocode/cloud/control-token"
+import { ControlTokenError, createControlTokenCache, createControlTokenClient } from "@/oynx/cloud/control-token"
 import { expect, test } from "bun:test"
 import { Redacted } from "effect"
 import { createHash } from "node:crypto"

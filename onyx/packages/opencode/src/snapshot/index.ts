@@ -15,14 +15,14 @@ import { Global } from "@opencode-ai/core/global"
 import { Info } from "@opencode-ai/schema/file-diff"
 // onyx_change start
 import { Flag } from "@opencode-ai/core/flag/flag"
-import { DiffFull } from "../kilocode/snapshot/diff-full"
-import { KiloSnapshotTrack } from "../kilocode/snapshot/track"
-import { KiloSnapshotPrepare } from "../kilocode/snapshot/prepare"
-import { KiloSnapshotMaterialize } from "../kilocode/snapshot/materialize"
+import { DiffFull } from "../oynx/snapshot/diff-full"
+import { KiloSnapshotTrack } from "../oynx/snapshot/track"
+import { KiloSnapshotPrepare } from "../oynx/snapshot/prepare"
+import { KiloSnapshotMaterialize } from "../oynx/snapshot/materialize"
 import type { MessageID, SessionID } from "../session/schema"
 import { withStatics } from "@opencode-ai/core/schema"
 import { zod } from "@opencode-ai/core/effect-zod"
-import { KiloSnapshotLock } from "../kilocode/snapshot/lock"
+import { KiloSnapshotLock } from "../oynx/snapshot/lock"
 // onyx_change end
 
 export const Patch = Schema.Struct({

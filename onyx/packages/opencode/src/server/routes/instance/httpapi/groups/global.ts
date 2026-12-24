@@ -5,7 +5,7 @@ import { InstanceDisposed } from "@/server/event"
 import { BusEvent } from "@/bus/bus-event" // onyx_change - include legacy Kilo events until they migrate to EventV2
 import "@opencode-ai/core/account"
 import "@/server/event"
-import "@/kilocode/indexing-event" // onyx_change - register indexing.status before HttpApi event schemas
+import "@/oynx/indexing-event" // onyx_change - register indexing.status before HttpApi event schemas
 import { Schema } from "effect"
 import { HttpApi, HttpApiEndpoint, HttpApiError, HttpApiGroup, HttpApiSchema, OpenApi } from "effect/unstable/httpapi" // onyx_change - HttpApiSchema for the bodyless upgrade payload
 import semver from "semver"

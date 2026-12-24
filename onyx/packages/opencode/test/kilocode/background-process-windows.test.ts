@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { BackgroundProcessWindows } from "@/kilocode/background-process/windows"
+import { BackgroundProcessWindows } from "@/oynx/background-process/windows"
 import { Shell } from "@opencode-ai/core/shell"
 import { isRecord } from "@/util/record"
 import { spawn } from "child_process"
@@ -28,7 +28,7 @@ async function until(check: () => boolean, message: string, timeout = 5_000) {
 // Runs `leader` inside a fresh job in its own process (joining a job cannot be undone), waits for
 // the leader to exit, then reports the members left behind and kills them.
 async function contained(dir: string, leader: { file: string; args: string[] }) {
-  const source = path.resolve(import.meta.dirname, "../../src/kilocode/background-process/windows.ts")
+  const source = path.resolve(import.meta.dirname, "../../src/oynx/background-process/windows.ts")
   const script = path.join(dir, "job.ts")
   await Bun.write(
     script,
@@ -71,7 +71,7 @@ console.log(JSON.stringify({ leader: leader.pid, before, after: job.members() })
 describe.skipIf(process.platform !== "win32")("BackgroundProcessWindows", () => {
   test("reports STATUS_PROCESS_IS_TERMINATING without failing the native probe", async () => {
     await using tmp = await tmpdir()
-    const source = path.resolve(import.meta.dirname, "../../src/kilocode/background-process/windows.ts")
+    const source = path.resolve(import.meta.dirname, "../../src/oynx/background-process/windows.ts")
     const file = path.join(tmp.path, "terminating.ts")
     await Bun.write(
       file,

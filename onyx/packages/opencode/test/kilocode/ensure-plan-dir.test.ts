@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import fs from "fs/promises"
 import path from "path"
-import { KiloSessionPrompt } from "../../src/kilocode/session/prompt"
+import { KiloSessionPrompt } from "../../src/oynx/session/prompt"
 import { tmpdir } from "../fixture/fixture"
 
 describe("KiloSessionPrompt.ensurePlanDir", () => {

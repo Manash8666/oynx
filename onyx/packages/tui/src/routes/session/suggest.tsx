@@ -1,2 +1,2 @@
 // onyx_change - new file
-export { SuggestPrompt } from "@/kilocode/suggestion/tui/prompt"
+export { SuggestPrompt } from "@/oynx/suggestion/tui/prompt"

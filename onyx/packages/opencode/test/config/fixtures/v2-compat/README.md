@@ -24,7 +24,7 @@ config file set is `kilo.jsonc`, `kilo.json`, `opencode.jsonc`, and `opencode.js
 (and last-resort) candidate. The `update-project` fixtures below assume that path.
 
 Kilo divergence (onyx_change): Kilo's merge utilities call `stripNulls`, which drops objects left empty after removing
-null delete sentinels (`packages/opencode/src/kilocode/config/config.ts`). The decoded patch for `agent.reviewer.disable`
+null delete sentinels (`packages/opencode/src/oynx/config/config.ts`). The decoded patch for `agent.reviewer.disable`
 therefore loses its empty `options` and `permission` objects in the written `v1-overrides` outputs. The in-memory
 `-normalized.json` output still shows them because decoding the saved document reapplies those V1 schema defaults. This is
 intentional Kilo behavior, not a merge defect.

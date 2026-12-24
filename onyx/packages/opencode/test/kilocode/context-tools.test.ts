@@ -10,7 +10,7 @@ import { Session } from "../../src/session/session"
 import { SessionCompaction } from "../../src/session/compaction"
 import { Tool } from "@/tool/tool"
 import { Truncate } from "@/tool/truncate"
-import { CompactTool, ContextInfoTool } from "../../src/kilocode/tool/context"
+import { CompactTool, ContextInfoTool } from "../../src/oynx/tool/context"
 import { disposeAllInstances } from "../fixture/fixture"
 import { testEffect } from "../lib/effect"
 

@@ -1,5 +1,5 @@
 import { test, expect, describe } from "bun:test"
-import { ModesMigrator } from "../../src/kilocode/modes-migrator"
+import { ModesMigrator } from "../../src/oynx/modes-migrator"
 import { tmpdir } from "../fixture/fixture"
 import path from "path"
 

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { z } from "zod/v4"
 import type { ModelMessage } from "ai"
-import { KiloMessageDiagnostics } from "@/kilocode/session/message-diagnostics"
+import { KiloMessageDiagnostics } from "@/oynx/session/message-diagnostics"
 import { LLMAISDK } from "@/session/llm/ai-sdk"
 import { Effect, Exit } from "effect"
 

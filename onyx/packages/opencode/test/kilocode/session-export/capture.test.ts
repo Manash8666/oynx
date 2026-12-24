@@ -1,6 +1,6 @@
 import { describe, test, expect, beforeEach } from "bun:test"
-import { Capture } from "@/kilocode/session-export/capture"
-import { resetEligibility } from "@/kilocode/session-export/eligibility"
+import { Capture } from "@/oynx/session-export/capture"
+import { resetEligibility } from "@/oynx/session-export/eligibility"
 import { ProviderV2 } from "@opencode-ai/core/provider"
 import { ModelV2 } from "@opencode-ai/core/model"
 import { MessageID, SessionID } from "@/session/schema"

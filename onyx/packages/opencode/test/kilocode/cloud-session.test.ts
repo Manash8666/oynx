@@ -1,5 +1,5 @@
 import { describe, expect, test, mock } from "bun:test"
-import { importCloudSession, reportCloudImportError } from "../../src/kilocode/cloud-session"
+import { importCloudSession, reportCloudImportError } from "../../src/oynx/cloud-session"
 
 const errorMock = mock()
 mock.module("@/cli/ui", () => ({ UI: { error: errorMock } }))

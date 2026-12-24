@@ -1,9 +1,9 @@
 import { Agent } from "@/agent/agent"
-import { KiloSessionPrompt } from "@/kilocode/session/prompt" // onyx_change
-import { GoalPolicy } from "@/kilocode/session/goal/policy" // onyx_change
-import type { Goal } from "@/kilocode/session/goal/runner" // onyx_change
-import { MemoryMarker } from "@/kilocode/memory/marker" // onyx_change
-import { BoardNotice } from "@/kilocode/board/notice" // onyx_change
+import { KiloSessionPrompt } from "@/oynx/session/prompt" // onyx_change
+import { GoalPolicy } from "@/oynx/session/goal/policy" // onyx_change
+import type { Goal } from "@/oynx/session/goal/runner" // onyx_change
+import { MemoryMarker } from "@/oynx/memory/marker" // onyx_change
+import { BoardNotice } from "@/oynx/board/notice" // onyx_change
 import { SessionV1 } from "@opencode-ai/core/v1/session"
 import { Provider } from "@/provider/provider"
 import { ProviderTransform } from "@/provider/transform"
@@ -24,15 +24,15 @@ import { Session } from "./session"
 import { SessionProcessor } from "./processor"
 import { PartID } from "./schema"
 import { EffectBridge } from "@/effect/bridge"
-import * as SandboxPolicy from "@/kilocode/sandbox/policy" // onyx_change
+import * as SandboxPolicy from "@/oynx/sandbox/policy" // onyx_change
 import { ProviderV2 } from "@opencode-ai/core/provider"
 import { ModelV2 } from "@opencode-ai/core/model"
 // onyx_change start
 import { Config } from "@/config/config"
-import { PermissionProvenance } from "@/kilocode/permission/provenance"
-import { McpApps } from "@/kilocode/mcp/apps"
-import { BoardEnabled } from "@/kilocode/board/enabled"
-import { KiloCodeMode } from "@/kilocode/tool/code-mode" // onyx_change
+import { PermissionProvenance } from "@/oynx/permission/provenance"
+import { McpApps } from "@/oynx/mcp/apps"
+import { BoardEnabled } from "@/oynx/board/enabled"
+import { KiloCodeMode } from "@/oynx/tool/code-mode" // onyx_change
 // onyx_change end
 import { isRecord } from "@/util/record"
 import { RuntimeFlags } from "@/effect/runtime-flags"

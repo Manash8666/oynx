@@ -52,7 +52,7 @@ describe("Markdown bidirectional rendering contract", () => {
         fnv1a: (text) => text,
         KiloTheme: { name: "Kilo" },
       }))
-      mock.module("./src/kilocode/mermaid/markdown-mermaid", () => ({
+      mock.module("./src/oynx/mermaid/markdown-mermaid", () => ({
         cleanupMermaidActions: () => {},
         hasMermaid: () => false,
         preserveMermaid: () => false,

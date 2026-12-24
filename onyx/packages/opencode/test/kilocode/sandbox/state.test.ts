@@ -12,9 +12,9 @@ import { assertNetwork, assertWrite, enabled as sandboxed } from "@oynx/sandbox"
 import { Bus } from "@/bus"
 import { GlobalBus } from "@/bus/global"
 import { Config } from "@/config/config"
-import * as Network from "@/kilocode/sandbox/network"
-import * as SandboxPolicy from "@/kilocode/sandbox/policy"
-import { SandboxStore } from "@/kilocode/sandbox/store"
+import * as Network from "@/oynx/sandbox/network"
+import * as SandboxPolicy from "@/oynx/sandbox/policy"
+import { SandboxStore } from "@/oynx/sandbox/store"
 import { SessionID } from "@/session/schema"
 import { TestInstance } from "../../fixture/fixture"
 import { testEffect } from "../../lib/effect"
@@ -45,8 +45,8 @@ test("refreshes the session snapshot after a backend restart", async () => {
     'import { Database } from "@opencode-ai/core/database/database"',
     'import { AppNodeBuilder } from "@opencode-ai/core/effect/app-node-builder"',
     'import { InstanceRef } from "@/effect/instance-ref"',
-    'import * as SandboxPolicy from "@/kilocode/sandbox/policy"',
-    'import { SandboxStore } from "@/kilocode/sandbox/store"',
+    'import * as SandboxPolicy from "@/oynx/sandbox/policy"',
+    'import { SandboxStore } from "@/oynx/sandbox/store"',
     'import { SessionID } from "@/session/schema"',
     "const directory = process.env.TEST_DIRECTORY",
     'const context = { directory, worktree: directory, project: { id: "sandbox-restart", worktree: directory, vcs: "git", time: { created: 0, updated: 0 }, sandboxes: [] } }',
@@ -118,7 +118,7 @@ posix("canonicalizes a symlinked policy state root", async () => {
   const link = path.join(root, "state")
   await fs.mkdir(target)
   await fs.symlink(target, link)
-  const script = 'import { SandboxStore } from "@/kilocode/sandbox/store"; console.log(SandboxStore.root)'
+  const script = 'import { SandboxStore } from "@/oynx/sandbox/store"; console.log(SandboxStore.root)'
 
   try {
     const result = Bun.spawnSync([process.execPath, "-e", script], {
@@ -158,7 +158,7 @@ linux("reports configured network namespace availability", async () => {
     'import { Database } from "@opencode-ai/core/database/database"',
     'import { AppNodeBuilder } from "@opencode-ai/core/effect/app-node-builder"',
     'import { InstanceRef } from "@/effect/instance-ref"',
-    'import * as SandboxPolicy from "@/kilocode/sandbox/policy"',
+    'import * as SandboxPolicy from "@/oynx/sandbox/policy"',
     'import { SessionID } from "@/session/schema"',
     "const directory = process.cwd()",
     'const context = { directory, worktree: directory, project: { id: "sandbox-status", worktree: directory, vcs: "git", time: { created: 0, updated: 0 }, sandboxes: [] } }',

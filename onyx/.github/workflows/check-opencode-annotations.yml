@@ -7,7 +7,7 @@ on:
       - "github/**"
       - "packages/extensions/**"
       - "packages/kilo-*/**"
-      - "packages/*/src/kilocode/**"
+      - "packages/*/src/oynx/**"
       - "packages/*/src/kilo-*/**"
       - "packages/plugin-atomic-chat/**"
       - "packages/opencode/**"

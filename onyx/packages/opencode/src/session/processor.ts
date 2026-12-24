@@ -1,7 +1,7 @@
 import { LayerNode } from "@opencode-ai/core/effect/layer-node"
 import { PermissionV1 } from "@opencode-ai/core/v1/permission"
 import { Image } from "@/image/image"
-import { KiloAttachment } from "@/kilocode/session/attachment" // onyx_change
+import { KiloAttachment } from "@/oynx/session/attachment" // onyx_change
 import { SessionV1 } from "@opencode-ai/core/v1/session"
 import { Cause, Deferred, Effect, Exit, Layer, Context, Scope, Schema } from "effect"
 import * as Stream from "effect/Stream"
@@ -23,14 +23,14 @@ import { SessionSummary } from "./summary"
 import type { Provider } from "@/provider/provider"
 import { Question } from "@/question"
 // onyx_change start
-import { KiloSessionProcessor, type ReviewTelemetry } from "@/kilocode/session/processor"
-import { PermissionProvenance } from "@/kilocode/permission/provenance" // onyx_change
-import { KiloToolInput } from "@/kilocode/session/tool-input" // onyx_change
-import { KiloSessionOverflow } from "@/kilocode/session/overflow"
-import { KiloRoutedModel } from "@/kilocode/session/routed-model"
-import { KiloResponseMetadata } from "@/kilocode/session/response-metadata"
-import { KiloReasoningReplay } from "@/kilocode/session/reasoning-replay"
-import { Suggestion } from "@/kilocode/suggestion"
+import { KiloSessionProcessor, type ReviewTelemetry } from "@/oynx/session/processor"
+import { PermissionProvenance } from "@/oynx/permission/provenance" // onyx_change
+import { KiloToolInput } from "@/oynx/session/tool-input" // onyx_change
+import { KiloSessionOverflow } from "@/oynx/session/overflow"
+import { KiloRoutedModel } from "@/oynx/session/routed-model"
+import { KiloResponseMetadata } from "@/oynx/session/response-metadata"
+import { KiloReasoningReplay } from "@/oynx/session/reasoning-replay"
+import { Suggestion } from "@/oynx/suggestion"
 // onyx_change end
 import { errorMessage } from "@/util/error"
 import { isRecord } from "@/util/record"

@@ -5,28 +5,28 @@ import path from "path"
 import fs from "node:fs" // onyx_change
 import { SessionV1 } from "@opencode-ai/core/v1/session"
 import os from "os"
-import { KiloSessionPrompt } from "@/kilocode/session/prompt" // onyx_change
-import { KiloAttachment } from "@/kilocode/session/attachment" // onyx_change
-import { unavailable } from "@/kilocode/provider/catalog-recovery" // onyx_change
-import { BoardContext } from "@/kilocode/board/context" // onyx_change
-import { SKILL_SHELL_DISABLED, SKILL_SHELL_UNTRUSTED } from "@/kilocode/skills/display" // onyx_change
-import { KiloSessionMessageOrder } from "@/kilocode/session/message-order" // onyx_change
-import { KiloSessionPromptQueue } from "@/kilocode/session/prompt-queue" // onyx_change
-import { KiloSession } from "@/kilocode/session" // onyx_change
-import { KiloSessionTitle } from "@/kilocode/session/title" // onyx_change
-import { SessionTranscript } from "@/kilocode/session/transcript" // onyx_change
-import { KiloCostPropagation } from "@/kilocode/session/cost-propagation" // onyx_change
-import { KiloSessionProcessor } from "@/kilocode/session/processor" // onyx_change
-import * as KiloWorkflowVariant from "@/kilocode/session/workflow-variant" // onyx_change
-import { KiloSessionOverflow } from "@/kilocode/session/overflow" // onyx_change
-import { KiloReference } from "@/kilocode/reference/contains" // onyx_change
-import { KiloReadObject } from "@/kilocode/tool/read-object" // onyx_change
-import { isInterrupted } from "@/kilocode/effect/cause" // onyx_change
-import * as SandboxPolicy from "@/kilocode/sandbox/policy" // onyx_change
-import { CommandTimeout } from "@/kilocode/command-timeout" // onyx_change
-import { Suggestion } from "@/kilocode/suggestion" // onyx_change
+import { KiloSessionPrompt } from "@/oynx/session/prompt" // onyx_change
+import { KiloAttachment } from "@/oynx/session/attachment" // onyx_change
+import { unavailable } from "@/oynx/provider/catalog-recovery" // onyx_change
+import { BoardContext } from "@/oynx/board/context" // onyx_change
+import { SKILL_SHELL_DISABLED, SKILL_SHELL_UNTRUSTED } from "@/oynx/skills/display" // onyx_change
+import { KiloSessionMessageOrder } from "@/oynx/session/message-order" // onyx_change
+import { KiloSessionPromptQueue } from "@/oynx/session/prompt-queue" // onyx_change
+import { KiloSession } from "@/oynx/session" // onyx_change
+import { KiloSessionTitle } from "@/oynx/session/title" // onyx_change
+import { SessionTranscript } from "@/oynx/session/transcript" // onyx_change
+import { KiloCostPropagation } from "@/oynx/session/cost-propagation" // onyx_change
+import { KiloSessionProcessor } from "@/oynx/session/processor" // onyx_change
+import * as KiloWorkflowVariant from "@/oynx/session/workflow-variant" // onyx_change
+import { KiloSessionOverflow } from "@/oynx/session/overflow" // onyx_change
+import { KiloReference } from "@/oynx/reference/contains" // onyx_change
+import { KiloReadObject } from "@/oynx/tool/read-object" // onyx_change
+import { isInterrupted } from "@/oynx/effect/cause" // onyx_change
+import * as SandboxPolicy from "@/oynx/sandbox/policy" // onyx_change
+import { CommandTimeout } from "@/oynx/command-timeout" // onyx_change
+import { Suggestion } from "@/oynx/suggestion" // onyx_change
 import { Question } from "@/question" // onyx_change
-import { BUILTIN_COMMANDS } from "@/kilocode/session/builtin-commands" // onyx_change
+import { BUILTIN_COMMANDS } from "@/oynx/session/builtin-commands" // onyx_change
 import { zod } from "@opencode-ai/core/effect-zod" // onyx_change
 import { withStatics } from "@opencode-ai/core/schema" // onyx_change
 import { SessionID, MessageID, PartID } from "./schema"
@@ -74,32 +74,32 @@ import { SessionEvent } from "@opencode-ai/core/session/event" // onyx_change
 import { SessionMessage } from "@opencode-ai/core/session/message" // onyx_change
 import { InstanceState } from "@/effect/instance-state"
 import { InstanceRef } from "@/effect/instance-ref"
-import { Instance } from "@/kilocode/instance"
+import { Instance } from "@/oynx/instance"
 import { EffectBridge } from "@/effect/bridge"
 import { TaskTool, type TaskPromptOps } from "@/tool/task"
 import { assertExternalDirectoryEffect } from "@/tool/external-directory" // onyx_change
 import { SessionRunState } from "./run-state"
-import { SessionDrain } from "@/kilocode/session/drain" // onyx_change
+import { SessionDrain } from "@/oynx/session/drain" // onyx_change
 import { RuntimeFlags } from "@/effect/runtime-flags"
 import { EventV2Bridge } from "@/event-v2-bridge"
 import { Database } from "@opencode-ai/core/database/database"
 import { ModelV2 } from "@opencode-ai/core/model"
 import { ProviderV2 } from "@opencode-ai/core/provider"
-import * as KiloConfiguredReference from "@/kilocode/reference" // onyx_change
+import * as KiloConfiguredReference from "@/oynx/reference" // onyx_change
 import { eq } from "drizzle-orm"
 import { SessionTable } from "@opencode-ai/core/session/sql"
 import { SessionReminders } from "./reminders"
 import { SessionTools } from "./tools"
 import { LLMEvent } from "@opencode-ai/llm"
 import { RepositoryCache } from "@opencode-ai/core/repository-cache" // onyx_change
-import { SessionResume } from "@/kilocode/session-resume" // onyx_change
-import { SessionResumeImport } from "@/kilocode/session-resume/import" // onyx_change
-import { KiloSessionContinuation } from "@/kilocode/session/continuation" // onyx_change
-import { KiloSessionControl } from "@/kilocode/session/control" // onyx_change
-import { KiloSessionSteering } from "@/kilocode/session/steering" // onyx_change
-import { Goal } from "@/kilocode/session/goal/runner" // onyx_change
-import { GoalPolicy } from "@/kilocode/session/goal/policy" // onyx_change
-import { GoalState } from "@/kilocode/session/goal/state" // onyx_change
+import { SessionResume } from "@/oynx/session-resume" // onyx_change
+import { SessionResumeImport } from "@/oynx/session-resume/import" // onyx_change
+import { KiloSessionContinuation } from "@/oynx/session/continuation" // onyx_change
+import { KiloSessionControl } from "@/oynx/session/control" // onyx_change
+import { KiloSessionSteering } from "@/oynx/session/steering" // onyx_change
+import { Goal } from "@/oynx/session/goal/runner" // onyx_change
+import { GoalPolicy } from "@/oynx/session/goal/policy" // onyx_change
+import { GoalState } from "@/oynx/session/goal/state" // onyx_change
 
 // @ts-ignore
 globalThis.AI_SDK_LOG_WARNINGS = false

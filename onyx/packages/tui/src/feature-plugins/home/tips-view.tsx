@@ -1,7 +1,7 @@
 import type { TuiPluginApi } from "@kilocode/plugin/tui"
 import { createMemo, For, type Accessor } from "solid-js"
 import { DEFAULT_THEMES, useTheme } from "../../context/theme"
-import { KILO_TIPS } from "@/kilocode/cli/cmd/tui/feature-plugins/home/tips" // onyx_change
+import { KILO_TIPS } from "@/oynx/cli/cmd/tui/feature-plugins/home/tips" // onyx_change
 import { useCommandShortcut } from "../../keymap"
 
 type TipPart = { text: string; highlight: boolean }

@@ -1,4 +1,4 @@
-import { AllowEverythingPermission } from "@/kilocode/permission/allow-everything" // onyx_change
+import { AllowEverythingPermission } from "@/oynx/permission/allow-everything" // onyx_change
 import { PermissionV1 } from "@opencode-ai/core/v1/permission"
 import { Permission } from "@/permission"
 // onyx_change start

@@ -5,7 +5,7 @@ import semver from "semver"
 import { Filesystem } from "@/util/filesystem"
 import { isRecord } from "@/util/record"
 import { Npm } from "@opencode-ai/core/npm"
-import { isGitPluginSpec, resolveGitPluginTarget } from "@/kilocode/plugin/git-source" // onyx_change
+import { isGitPluginSpec, resolveGitPluginTarget } from "@/oynx/plugin/git-source" // onyx_change
 
 // Old npm package names for plugins that are now built-in
 export const DEPRECATED_PLUGIN_PACKAGES = ["opencode-openai-codex-auth", "opencode-copilot-auth"]

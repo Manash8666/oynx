@@ -1,6 +1,6 @@
 import { Auth } from "@/auth"
-import * as Attachments from "@/kilocode/server/hosted-attachments"
-import { provider as kiloCloud } from "@/kilocode/session-hosting/kilo-cloud"
+import * as Attachments from "@/oynx/server/hosted-attachments"
+import { provider as kiloCloud } from "@/oynx/session-hosting/kilo-cloud"
 import * as HttpApiServer from "@/server/routes/instance/httpapi/server"
 import { afterAll, afterEach, beforeEach, describe, expect, test } from "bun:test"
 import { ConfigProvider, Effect, Layer } from "effect"

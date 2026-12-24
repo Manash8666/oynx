@@ -29,7 +29,7 @@ export const ServeCommand = effectCmd({
     // onyx_change start - graceful signal shutdown
     // yield* Effect.never
     const { InstanceRuntime } = yield* Effect.promise(() => import("../../project/instance-runtime"))
-    const { startParentWatchdog } = yield* Effect.promise(() => import("../../kilocode/parent-watchdog"))
+    const { startParentWatchdog } = yield* Effect.promise(() => import("../../oynx/parent-watchdog"))
     const { KiloSessions } = yield* Effect.promise(() => import("@/kilo-sessions/kilo-sessions"))
     yield* Effect.promise(
       () =>

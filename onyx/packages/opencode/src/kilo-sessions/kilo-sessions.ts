@@ -3,7 +3,7 @@ import { BusEvent } from "@/bus/bus-event"
 import { GlobalBus } from "@/bus/global"
 import { Provider } from "@/provider/provider"
 import { Session } from "@/session/session"
-import { KiloSession } from "@/kilocode/session"
+import { KiloSession } from "@/oynx/session"
 import { SessionID } from "@/session/schema"
 import { ProviderV2 } from "@opencode-ai/core/provider"
 import { ModelV2 } from "@opencode-ai/core/model"
@@ -22,7 +22,7 @@ import { Context, Effect, Layer, Schema } from "effect"
 import { KILO_API_BASE } from "@oynx/gateway"
 import { Config } from "@/config/config"
 import { InstanceState } from "@/effect/instance-state"
-import { Instance } from "@/kilocode/instance"
+import { Instance } from "@/oynx/instance"
 import { iife } from "@/util/iife"
 import { Vcs } from "@/project/vcs"
 import { Git } from "@/git"
@@ -51,22 +51,22 @@ import {
   markAutoTitle,
   markRenameAdopted,
 } from "@/kilo-sessions/rename-adoptions"
-import { KiloSessionTitle } from "@/kilocode/session/title"
-import { resolveDerivedSessionStatus, type DerivedSessionStatus } from "@/kilocode/session/scheduled"
-import { Wakeup } from "@/kilocode/wakeup"
+import { KiloSessionTitle } from "@/oynx/session/title"
+import { resolveDerivedSessionStatus, type DerivedSessionStatus } from "@/oynx/session/scheduled"
+import { Wakeup } from "@/oynx/wakeup"
 import { SessionStatus } from "@/session/status"
 import { Telemetry } from "@oynx/telemetry"
 import { Question } from "@/question"
 import { Permission } from "@/permission"
 import { withTimeout } from "@/util/timeout"
 import { Snapshot } from "@/snapshot"
-import { cumulativeSessionDiff } from "@/kilocode/session-portability/cumulative-diff"
+import { cumulativeSessionDiff } from "@/oynx/session-portability/cumulative-diff"
 import { LayerNode } from "@opencode-ai/core/effect/layer-node"
 import { AppNodeBuilder } from "@opencode-ai/core/effect/app-node-builder" // onyx_change
-import { KiloShutdown } from "@/kilocode/cli/shutdown"
+import { KiloShutdown } from "@/oynx/cli/shutdown"
 
 async function provide<R>(input: { directory: string; fn: () => R }): Promise<R> {
-  const { provide } = await import("@/kilocode/instance")
+  const { provide } = await import("@/oynx/instance")
   return provide(input)
 }
 
@@ -1210,7 +1210,7 @@ export namespace KiloSessions {
         // module graph, mirroring the lazy cancelPrompt pattern.
         importFromCloud: async (cloneId, opts) => {
           const [{ CloudSessionImportInProcess }, { AppRuntime }] = await Promise.all([
-            import("@/kilocode/server/import-cloud-session-in-process"),
+            import("@/oynx/server/import-cloud-session-in-process"),
             import("@/effect/app-runtime"),
           ])
           const { session, diffs, directory } = await AppRuntime.runPromise(

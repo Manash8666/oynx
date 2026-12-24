@@ -13,7 +13,7 @@ import {
   UnsupportedOAuthError,
 } from "../groups/mcp"
 // onyx_change end
-import { McpApps } from "@/kilocode/mcp/apps" // onyx_change
+import { McpApps } from "@/oynx/mcp/apps" // onyx_change
 
 export const mcpHandlers = HttpApiBuilder.group(InstanceHttpApi, "mcp", (handlers) =>
   Effect.gen(function* () {
@@ -127,7 +127,7 @@ export const mcpHandlers = HttpApiBuilder.group(InstanceHttpApi, "mcp", (handler
       return true
     })
 
-    // onyx_change start - MCP Apps experimental resource/tool endpoints; logic lives in @/kilocode/mcp/apps
+    // onyx_change start - MCP Apps experimental resource/tool endpoints; logic lives in @/oynx/mcp/apps
     const readResource = McpApps.readResource(mcp, flags)
     const callTool = McpApps.callTool(mcp, flags)
     // onyx_change end

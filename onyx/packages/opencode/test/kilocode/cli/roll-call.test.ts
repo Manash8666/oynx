@@ -1,6 +1,6 @@
 import { test, expect, describe } from "bun:test"
 import { Provider } from "../../../src/provider/provider"
-import { formatTable, formatMarkdown, handle, isTextModel, outputLimit } from "../../../src/kilocode/cli/cmd/roll-call"
+import { formatTable, formatMarkdown, handle, isTextModel, outputLimit } from "../../../src/oynx/cli/cmd/roll-call"
 
 const base = {
   input: { text: false, audio: false, image: false, video: false, pdf: false },

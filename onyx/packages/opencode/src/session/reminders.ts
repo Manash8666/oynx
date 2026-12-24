@@ -1,7 +1,7 @@
 import { SessionV1 } from "@opencode-ai/core/v1/session"
 import { Effect } from "effect"
 import { Agent } from "@/agent/agent"
-import { KiloModeReminders } from "@/kilocode/session/mode-reminders" // onyx_change
+import { KiloModeReminders } from "@/oynx/session/mode-reminders" // onyx_change
 import { Session } from "./session"
 
 export const apply = Effect.fn("SessionReminders.apply")(function* (input: {

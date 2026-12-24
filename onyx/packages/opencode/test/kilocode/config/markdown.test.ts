@@ -2,7 +2,7 @@ import path from "node:path"
 import { expect, test } from "bun:test"
 import { ConfigMarkdown } from "@/config/markdown"
 import { ConfigVariable } from "@/config/variable"
-import { KilocodeMarkdown } from "@/kilocode/config/markdown"
+import { KilocodeMarkdown } from "@/oynx/config/markdown"
 import { tmpdir } from "../../fixture/fixture"
 
 test("preserves dollar-prefixed placeholders in project markdown", async () => {

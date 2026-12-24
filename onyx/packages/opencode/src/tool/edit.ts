@@ -19,10 +19,10 @@ import { assertExternalDirectoryEffect } from "./external-directory"
 import { FSUtil } from "@opencode-ai/core/fs-util"
 import * as Bom from "@/util/bom"
 import { filterDiagnostics } from "./diagnostics" // onyx_change
-import { ConfigValidation } from "../kilocode/config-validation" // onyx_change
-import * as EncodedIO from "../kilocode/tool/encoded-io" // onyx_change
-import * as Encoding from "../kilocode/encoding" // onyx_change
-import { assertMutablePath } from "../kilocode/agent-manager/protection" // onyx_change
+import { ConfigValidation } from "../oynx/config-validation" // onyx_change
+import * as EncodedIO from "../oynx/tool/encoded-io" // onyx_change
+import * as Encoding from "../oynx/encoding" // onyx_change
+import { assertMutablePath } from "../oynx/agent-manager/protection" // onyx_change
 
 const MAX_DIFF_CONTENT = 500_000 // onyx_change
 

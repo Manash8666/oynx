@@ -7,7 +7,7 @@ import {
   mergeScheduled,
   resolveDerivedSessionStatus,
   scheduledInfo,
-} from "@/kilocode/session/scheduled"
+} from "@/oynx/session/scheduled"
 
 const id = (value: string) => SessionID.make(value)
 

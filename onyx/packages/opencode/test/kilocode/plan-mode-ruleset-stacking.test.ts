@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { Permission } from "../../src/permission"
-import { PermissionProvenance } from "../../src/kilocode/permission/provenance"
-import { KiloSessionPrompt } from "../../src/kilocode/session/prompt"
+import { PermissionProvenance } from "../../src/oynx/permission/provenance"
+import { KiloSessionPrompt } from "../../src/oynx/session/prompt"
 
 /** Plan agent permission in the shape patchAgents produces: the edit guard appears several times. */
 function planAgentPermission() {

@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from "bun:test"
 import { mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
-import { CommandFiles } from "../../src/kilocode/command-files"
+import { CommandFiles } from "../../src/oynx/command-files"
 import type { Command } from "../../src/command"
 
 const roots: string[] = []

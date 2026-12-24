@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test"
 import path from "path"
-import { Daemon } from "../../src/kilocode/daemon/daemon"
-import { DaemonClient } from "../../src/kilocode/daemon/client"
+import { Daemon } from "../../src/oynx/daemon/daemon"
+import { DaemonClient } from "../../src/oynx/daemon/client"
 import { tmpdir } from "../fixture/fixture"
 
 const original = {
@@ -254,7 +254,7 @@ describe("daemon manager", () => {
       await Daemon.start(input)
       const ready = path.join(tmp.path, "foreground-ready")
       const release = path.join(tmp.path, "foreground-release")
-      const source = path.join(process.cwd(), "src/kilocode/daemon/daemon.ts")
+      const source = path.join(process.cwd(), "src/oynx/daemon/daemon.ts")
       const script = `
         import { Daemon } from ${JSON.stringify(source)}
         await Daemon.foreground(async () => {

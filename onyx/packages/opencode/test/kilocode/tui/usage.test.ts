@@ -4,7 +4,7 @@ import {
   formatRateValue,
   hasMetrics,
   throughputLabel,
-} from "../../../src/kilocode/plugins/model-usage"
+} from "../../../src/oynx/plugins/model-usage"
 
 const step = (metrics: { generation?: number }) => ({
   metrics: { source: "computed" as const, ...metrics },

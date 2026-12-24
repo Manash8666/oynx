@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { KiloRpc } from "../../../src/kilocode/util/rpc"
+import { KiloRpc } from "../../../src/oynx/util/rpc"
 import { withTimeout } from "../../../src/util/timeout"
 
 /**

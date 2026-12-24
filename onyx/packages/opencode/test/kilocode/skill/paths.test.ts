@@ -7,7 +7,7 @@ import { RuntimeFlags } from "../../../src/effect/runtime-flags"
 import { CrossSpawnSpawner } from "@opencode-ai/core/cross-spawn-spawner"
 import { provideTmpdirInstance, testInstanceStoreLayer } from "../../fixture/fixture"
 import { testEffect } from "../../lib/effect"
-import * as SkillPaths from "../../../src/kilocode/skill/paths"
+import * as SkillPaths from "../../../src/oynx/skill/paths"
 
 const node = AppNodeBuilder.build(CrossSpawnSpawner.node)
 const skills = AppNodeBuilder.build(Skill.node, [

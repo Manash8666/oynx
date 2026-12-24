@@ -20,8 +20,8 @@ import {
   Npm as KiloNpm,
   Release as KiloRelease,
   Scoop as KiloScoop,
-} from "@/kilocode/installation"
-import { latest as kiloLatest } from "@/kilocode/installation/latest"
+} from "@/oynx/installation"
+import { latest as kiloLatest } from "@/oynx/installation/latest"
 // onyx_change end
 import { InstallationEvent } from "@opencode-ai/schema/installation-event"
 

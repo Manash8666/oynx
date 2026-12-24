@@ -2,8 +2,8 @@ import { afterEach, describe, expect, test } from "bun:test"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { appendSessionDiffs, mergeSessionDiffs } from "../../src/kilocode/session-portability/cumulative-diff"
-import { extractSessionDiffs, restoreSessionDiffs } from "../../src/kilocode/session-portability/session-diff-restore"
+import { appendSessionDiffs, mergeSessionDiffs } from "../../src/oynx/session-portability/cumulative-diff"
+import { extractSessionDiffs, restoreSessionDiffs } from "../../src/oynx/session-portability/session-diff-restore"
 import { fetchCloudSessionForImport } from "@oynx/gateway"
 
 const dirs: string[] = []

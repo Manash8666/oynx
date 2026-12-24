@@ -16,7 +16,7 @@ import {
   WithParts,
 } from "@opencode-ai/core/v1/session"
 
-export { EditorContext } from "@/kilocode/editor-context" // onyx_change
+export { EditorContext } from "@/oynx/editor-context" // onyx_change
 import { NamedError } from "@opencode-ai/core/util/error"
 import { APICallError, convertToModelMessages, LoadAPIKeyError, type ModelMessage, type UIMessage } from "ai"
 import { Database } from "@opencode-ai/core/database/database"
@@ -37,11 +37,11 @@ import type { SystemError } from "bun"
 import type { Provider } from "@/provider/provider"
 import { Snapshot } from "@/snapshot" // onyx_change
 import { SessionNetwork } from "./network" // onyx_change
-import { CodexAuthExpiredError } from "@/kilocode/provider/codex-refresh" // onyx_change
-import { KiloSessionMessageOrder } from "@/kilocode/session/message-order" // onyx_change
-import { KiloPartLifecycle } from "@/kilocode/session/part-lifecycle" // onyx_change
-import * as TextStream from "@/kilocode/text-stream" // onyx_change
-import { BoardNotice } from "@/kilocode/board/notice" // onyx_change
+import { CodexAuthExpiredError } from "@/oynx/provider/codex-refresh" // onyx_change
+import { KiloSessionMessageOrder } from "@/oynx/session/message-order" // onyx_change
+import { KiloPartLifecycle } from "@/oynx/session/part-lifecycle" // onyx_change
+import * as TextStream from "@/oynx/text-stream" // onyx_change
+import { BoardNotice } from "@/oynx/board/notice" // onyx_change
 import { Effect, Schema } from "effect"
 
 /** Error shape thrown by Bun's fetch() when gzip/br decompression fails mid-stream */

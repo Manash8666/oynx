@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { plain, session, supports, tui } from "../../src/kilocode/cli/logo"
+import { plain, session, supports, tui } from "../../src/oynx/cli/logo"
 
 describe("kilocode logo", () => {
   test("allows remote terminals", () => {

@@ -1,5 +1,5 @@
 import { test, expect, describe } from "bun:test"
-import { McpMigrator } from "../../src/kilocode/mcp-migrator"
+import { McpMigrator } from "../../src/oynx/mcp-migrator"
 import { tmpdir } from "../fixture/fixture"
 import path from "path"
 

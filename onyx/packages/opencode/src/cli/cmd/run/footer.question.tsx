@@ -41,7 +41,7 @@ import {
   questionTabs,
   questionTotal,
 } from "./question.shared"
-import { questionAdvance } from "@/kilocode/cli/cmd/run/question.shared" // onyx_change
+import { questionAdvance } from "@/oynx/cli/cmd/run/question.shared" // onyx_change
 import { footerWidthPolicy } from "./footer.width"
 import type { RunFooterTheme } from "./theme"
 import type { QuestionReject, QuestionReply } from "./types"

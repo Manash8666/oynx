@@ -1,7 +1,7 @@
 import { NamedError } from "@opencode-ai/core/util/error"
 import { errorFormat } from "@/util/error"
 import { isRecord } from "@/util/record"
-import { unavailable } from "@/kilocode/provider/catalog-recovery" // onyx_change
+import { unavailable } from "@/oynx/provider/catalog-recovery" // onyx_change
 
 type ConfigIssue = { message: string; path: string[] }
 

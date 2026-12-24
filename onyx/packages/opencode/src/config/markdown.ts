@@ -1,7 +1,7 @@
 import matter from "gray-matter"
 import { Filesystem } from "@/util/filesystem"
 import { FrontmatterError } from "@opencode-ai/core/v1/config/error"
-import { KilocodeMarkdown } from "../kilocode/config/markdown" // onyx_change
+import { KilocodeMarkdown } from "../oynx/config/markdown" // onyx_change
 
 export const FILE_REGEX = /(?<![\w`])@(\.?[^\s`,.]*(?:\.[^\s`,.]+)*)/g
 export const SHELL_REGEX = /!`([^`]+)`/g

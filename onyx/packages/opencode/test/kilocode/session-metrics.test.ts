@@ -1,6 +1,6 @@
 // onyx_change - new file
 import { describe, expect, test } from "bun:test"
-import { computeMetrics, formatRate } from "@/kilocode/session/metrics"
+import { computeMetrics, formatRate } from "@/oynx/session/metrics"
 
 const tokens = {
   input: 100,

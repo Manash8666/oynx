@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { opencodeSessionHeaders } from "@/kilocode/provider/opencode-session-headers"
+import { opencodeSessionHeaders } from "@/oynx/provider/opencode-session-headers"
 
 describe("opencodeSessionHeaders", () => {
   test("attaches x-opencode-session for opencode-managed providers", () => {

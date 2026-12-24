@@ -1,6 +1,6 @@
 import { Auth } from "@/auth"
-import { PROVIDER, provider as kiloCloud } from "@/kilocode/session-hosting/kilo-cloud"
-import type { HostedSessionID, NativeRequest } from "@/kilocode/session-hosting/types"
+import { PROVIDER, provider as kiloCloud } from "@/oynx/session-hosting/kilo-cloud"
+import type { HostedSessionID, NativeRequest } from "@/oynx/session-hosting/types"
 import { expect } from "bun:test"
 import { Effect, Layer } from "effect"
 import { testEffect } from "../../lib/effect"

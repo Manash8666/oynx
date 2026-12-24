@@ -4,7 +4,7 @@ import { createBindingLookup } from "@opentui/keymap/extras"
 import { Schema } from "effect"
 import { createComponent, createContext, type JSX, useContext } from "solid-js" // onyx_change
 import { TuiKeybind } from "./keybind"
-import { KiloTitleIcon } from "@/kilocode/cli/cmd/tui/title-icon" // onyx_change
+import { KiloTitleIcon } from "@/oynx/cli/cmd/tui/title-icon" // onyx_change
 
 export const AttentionSoundName = Schema.Literals([
   "default",

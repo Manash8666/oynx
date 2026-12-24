@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { preserveVariant, resolvePreservedVariant } from "@/kilocode/cli/cmd/run/variant"
+import { preserveVariant, resolvePreservedVariant } from "@/oynx/cli/cmd/run/variant"
 
 describe("Onyx CLI variant preservation", () => {
   test("keeps exact variants across supported families", () => {

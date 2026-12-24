@@ -14,7 +14,7 @@ import { Flock } from "@opencode-ai/core/util/flock"
 import { isRecord } from "@/util/record"
 
 import { parsePluginSpecifier, readPackageThemes, readPluginPackage, resolvePluginTarget } from "./shared"
-import { pluginIdentity } from "@/kilocode/marketplace/plugin-spec" // onyx_change
+import { pluginIdentity } from "@/oynx/marketplace/plugin-spec" // onyx_change
 
 type Mode = "noop" | "add" | "replace"
 type Kind = "server" | "tui"

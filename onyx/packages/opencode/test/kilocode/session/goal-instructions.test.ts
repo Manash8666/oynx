@@ -1,11 +1,11 @@
 import { expect, test } from "bun:test"
-import { GoalInstructions } from "@/kilocode/session/goal/instructions"
-import backgroundProcess from "@/kilocode/tool/background-process.txt"
-import cancelWakeup from "@/kilocode/tool/cancel-wakeup.txt"
-import cronCreate from "@/kilocode/tool/cron-create.txt"
-import cronDelete from "@/kilocode/tool/cron-delete.txt"
-import cronList from "@/kilocode/tool/cron-list.txt"
-import scheduleWakeup from "@/kilocode/tool/schedule-wakeup.txt"
+import { GoalInstructions } from "@/oynx/session/goal/instructions"
+import backgroundProcess from "@/oynx/tool/background-process.txt"
+import cancelWakeup from "@/oynx/tool/cancel-wakeup.txt"
+import cronCreate from "@/oynx/tool/cron-create.txt"
+import cronDelete from "@/oynx/tool/cron-delete.txt"
+import cronList from "@/oynx/tool/cron-list.txt"
+import scheduleWakeup from "@/oynx/tool/schedule-wakeup.txt"
 
 // A scheduled wait must read as a normal goal action that suspends the goal, not
 // as a blocker that ends it. These are the model-facing texts that say so.

@@ -10,14 +10,14 @@ import { Heap } from "@/cli/heap"
 import { AppRuntime } from "@/effect/app-runtime"
 import { Effect } from "effect"
 import { disposeAllInstancesAndEmitGlobalDisposed } from "@/server/global-lifecycle"
-import { KiloLog } from "@/kilocode/log" // onyx_change
+import { KiloLog } from "@/oynx/log" // onyx_change
 import * as Log from "@opencode-ai/core/util/log" // onyx_change
 import { ensureProcessMetadata } from "@opencode-ai/core/util/opencode-process" // onyx_change
-import { createWorkerRemoteExit } from "@/kilocode/cli/cmd/tui/remote-exit-worker" // onyx_change
+import { createWorkerRemoteExit } from "@/oynx/cli/cmd/tui/remote-exit-worker" // onyx_change
 import { createWorkerShutdown } from "@/cli/tui/worker-shutdown" // onyx_change
 import { KiloSessions } from "@/kilo-sessions/kilo-sessions" // onyx_change
-import { KiloRpc } from "@/kilocode/util/rpc" // onyx_change
-import { WorkerConsole } from "@/kilocode/cli/cmd/tui/worker-console" // onyx_change
+import { KiloRpc } from "@/oynx/util/rpc" // onyx_change
+import { WorkerConsole } from "@/oynx/cli/cmd/tui/worker-console" // onyx_change
 
 // onyx_change start - queue parent requests before the await below; KiloRpc.listen replays them
 KiloRpc.arm()

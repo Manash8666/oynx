@@ -11,9 +11,9 @@ import { Filesystem } from "@/util/filesystem"
 import type { GlobalEvent } from "@kilocode/sdk/v2"
 import type { EventSource } from "@opencode-ai/tui/context/sdk"
 import { writeHeapSnapshot } from "v8"
-import type { StartInput } from "@/kilocode/cli/cmd/tui/thread" // onyx_change - runtime imports deferred into handlers
+import type { StartInput } from "@/oynx/cli/cmd/tui/thread" // onyx_change - runtime imports deferred into handlers
 import { win32InstallCtrlCGuard } from "@opencode-ai/tui/terminal-win32"
-import { validate as validateSession } from "@/kilocode/cli/cmd/tui" // onyx_change
+import { validate as validateSession } from "@/oynx/cli/cmd/tui" // onyx_change
 // onyx_change start - correlate the TUI worker with its parent process
 import {
   KILO_PROCESS_ROLE,
@@ -22,9 +22,9 @@ import {
   sanitizedProcessEnv,
 } from "@opencode-ai/core/util/opencode-process"
 // onyx_change end
-import type { RemoteExitBridgeClient } from "@/kilocode/cli/cmd/tui/remote-exit-bridge" // onyx_change - runtime import deferred
+import type { RemoteExitBridgeClient } from "@/oynx/cli/cmd/tui/remote-exit-bridge" // onyx_change - runtime import deferred
 import type { Exit } from "@opencode-ai/tui/context/exit" // onyx_change
-import { KiloRpc } from "@/kilocode/util/rpc" // onyx_change - gates requests on worker readiness
+import { KiloRpc } from "@/oynx/util/rpc" // onyx_change - gates requests on worker readiness
 
 declare global {
   const KILO_WORKER_PATH: string
@@ -43,7 +43,7 @@ export async function runEmbeddedRemoteExitBridge(input: {
   done: Promise<unknown>
   timeoutMs?: number
 }) {
-  const { createParentRemoteExitBridge } = await import("@/kilocode/cli/cmd/tui/remote-exit-bridge")
+  const { createParentRemoteExitBridge } = await import("@/oynx/cli/cmd/tui/remote-exit-bridge")
   const timeoutMs = input.timeoutMs ?? 5_000
   const bridge = createParentRemoteExitBridge(input.client, input.exit)
   let ready = false
@@ -265,10 +265,10 @@ export const TuiThreadCommand = cmd({
 
     // onyx_change start - lazy Kilo implementations so other CLI commands
     // don't pay their module cost at startup
-    const { importCloudSession, localSessionID, validateCloudFork, reportCloudImportError } = await import("@/kilocode/cloud-session")
-    const { KiloTuiThreadDaemon } = await import("@/kilocode/cli/cmd/tui/thread")
-    const { preload } = await import("@/kilocode/cli/cmd/tui")
-    const { resolveTuiDirectory } = await import("@/kilocode/cli/cmd/tui-worktree")
+    const { importCloudSession, localSessionID, validateCloudFork, reportCloudImportError } = await import("@/oynx/cloud-session")
+    const { KiloTuiThreadDaemon } = await import("@/oynx/cli/cmd/tui/thread")
+    const { preload } = await import("@/oynx/cli/cmd/tui")
+    const { resolveTuiDirectory } = await import("@/oynx/cli/cmd/tui-worktree")
     // onyx_change end
     const unguard = win32InstallCtrlCGuard()
     const shutdown = {

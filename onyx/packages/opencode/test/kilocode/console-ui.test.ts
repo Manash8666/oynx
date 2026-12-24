@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from "bun:test"
 import path from "path"
 import { mkdir } from "fs/promises"
 import { tmpdir } from "../fixture/fixture"
-import { ConsoleAssets } from "../../src/kilocode/console/assets"
+import { ConsoleAssets } from "../../src/oynx/console/assets"
 
 const original = process.env.KILO_CONSOLE_ASSET_DIR
 

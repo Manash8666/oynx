@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { Schema } from "effect"
-import { MarketplaceListResult } from "../../src/kilocode/marketplace/schema"
+import { MarketplaceListResult } from "../../src/oynx/marketplace/schema"
 
 const encode = Schema.encodeUnknownSync(MarketplaceListResult)
 

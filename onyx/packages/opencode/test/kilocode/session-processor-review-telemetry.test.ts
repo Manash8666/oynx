@@ -1,6 +1,6 @@
 // onyx_change - new file
 import { describe, expect, test } from "bun:test"
-import { KiloSessionProcessor } from "../../src/kilocode/session/processor"
+import { KiloSessionProcessor } from "../../src/oynx/session/processor"
 import type { MessageV2 } from "../../src/session/message-v2"
 
 const REVIEW_COMMANDS = ["review"] as const

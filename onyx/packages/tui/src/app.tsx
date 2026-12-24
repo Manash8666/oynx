@@ -58,10 +58,10 @@ import { Session } from "./routes/session"
 import { PromptHistoryProvider } from "./component/prompt/history"
 import { FrecencyProvider } from "./component/prompt/frecency"
 import { PromptStashProvider } from "./component/prompt/stash"
-import { NudgeProvider } from "@/kilocode/cli/cmd/tui/context/nudge" // onyx_change
+import { NudgeProvider } from "@/oynx/cli/cmd/tui/context/nudge" // onyx_change
 import { DialogAlert } from "./ui/dialog-alert"
 import { DialogConfirm } from "./ui/dialog-confirm"
-import { DialogHeadlessLink } from "@/kilocode/cli/cmd/tui/component/dialog-headless-link" // onyx_change
+import { DialogHeadlessLink } from "@/oynx/cli/cmd/tui/component/dialog-headless-link" // onyx_change
 import { ToastProvider, useToast } from "./ui/toast"
 import { KVProvider, useKV } from "./context/kv"
 import * as Model from "./util/model"
@@ -89,9 +89,9 @@ import * as TuiAudio from "./audio"
 import { win32DisableProcessedInput, win32FlushInputBuffer } from "./terminal-win32"
 import { destroyRenderer } from "./util/renderer"
 import { cliErrorMessage, errorFormat } from "./util/error"
-import * as KiloApp from "@/kilocode/cli/cmd/tui/app" // onyx_change
-import { kitty, resetTerminalState } from "@/kilocode/cli/cmd/tui/util/terminal" // onyx_change
-import { hasDisplay } from "@/kilocode/cli/cmd/tui/util/display" // onyx_change
+import * as KiloApp from "@/oynx/cli/cmd/tui/app" // onyx_change
+import { kitty, resetTerminalState } from "@/oynx/cli/cmd/tui/util/terminal" // onyx_change
+import { hasDisplay } from "@/oynx/cli/cmd/tui/util/display" // onyx_change
 
 registerOpencodeSpinner()
 

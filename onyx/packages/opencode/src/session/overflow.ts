@@ -4,7 +4,7 @@ import { SessionV1 } from "@opencode-ai/core/v1/session"
 import type { Provider } from "@/provider/provider"
 import { ProviderTransform } from "@/provider/transform"
 import type { MessageV2 } from "./message-v2"
-import { KiloSessionOverflow } from "@/kilocode/session/overflow" // onyx_change
+import { KiloSessionOverflow } from "@/oynx/session/overflow" // onyx_change
 
 const COMPACTION_BUFFER = 20_000
 

@@ -5,8 +5,8 @@ import { ModelCache } from "./model-cache"
 import * as Core from "@opencode-ai/core/models-dev"
 import { Context, Effect, Layer } from "effect"
 import { AI_SDK_PROVIDERS, KILO_OPENROUTER_BASE, PROMPTS } from "@oynx/gateway"
-import { overlay } from "@/kilocode/anaconda-desktop/provider"
-import { compatible, organization, token } from "@/kilocode/provider/catalog"
+import { overlay } from "@/oynx/anaconda-desktop/provider"
+import { compatible, organization, token } from "@/oynx/provider/catalog"
 import { LayerNode } from "@opencode-ai/core/effect/layer-node"
 import { AppNodeBuilder } from "@opencode-ai/core/effect/app-node-builder" // onyx_change
 

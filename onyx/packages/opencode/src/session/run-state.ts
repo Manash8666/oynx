@@ -8,8 +8,8 @@ import { Effect, Latch, Layer, Scope, Context } from "effect"
 import { Session } from "./session"
 import { SessionID } from "./schema"
 import { SessionStatus } from "./status"
-import { SessionDrain } from "@/kilocode/session/drain" // onyx_change
-import { KiloSessionTurn } from "@/kilocode/session/turn" // onyx_change
+import { SessionDrain } from "@/oynx/session/drain" // onyx_change
+import { KiloSessionTurn } from "@/oynx/session/turn" // onyx_change
 
 export interface Interface {
   readonly assertNotBusy: (sessionID: SessionID) => Effect.Effect<void, Session.BusyError>

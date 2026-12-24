@@ -35,13 +35,13 @@ import { useArgs } from "./args"
 import { batch, createEffect, on, onMount } from "solid-js" // onyx_change
 import path from "path"
 import { useKV } from "./kv"
-import { handleSuggestionEvent } from "@/kilocode/suggestion/tui/sync" // onyx_change
+import { handleSuggestionEvent } from "@/oynx/suggestion/tui/sync" // onyx_change
 import { at, recent, slot } from "../kilocode/message-order" // onyx_change
 import { useToast } from "../ui/toast" // onyx_change
 import { collector } from "../kilocode/notices" // onyx_change
 import { errorMessage } from "../util/error" // onyx_change
 import { usePermission } from "./permission"
-import { GoalSync } from "@/kilocode/cli/cmd/tui/goal-sync" // onyx_change
+import { GoalSync } from "@/oynx/cli/cmd/tui/goal-sync" // onyx_change
 
 const emptyConsoleState: ConsoleState = {
   consoleManagedProviders: [],

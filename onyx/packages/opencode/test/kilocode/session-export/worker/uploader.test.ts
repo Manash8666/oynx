@@ -2,9 +2,9 @@ import { describe, test, expect, beforeEach, afterEach } from "bun:test"
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { Storage } from "@/kilocode/session-export/worker/storage"
-import { Uploader, backoffFor } from "@/kilocode/session-export/worker/uploader"
-import { Config } from "@/kilocode/session-export/config"
+import { Storage } from "@/oynx/session-export/worker/storage"
+import { Uploader, backoffFor } from "@/oynx/session-export/worker/uploader"
+import { Config } from "@/oynx/session-export/config"
 
 describe("Uploader", () => {
   let dir: string

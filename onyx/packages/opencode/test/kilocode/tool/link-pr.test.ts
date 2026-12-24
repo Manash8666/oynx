@@ -29,7 +29,7 @@ const recordSessionLink = mock(async (sessionId: string, record: SessionPrLink, 
 
 const recorder = spyOn(realPrLink, "recordSessionLink").mockImplementation(recordSessionLink)
 
-const { LinkPrTool } = await import("@/kilocode/tool/link-pr")
+const { LinkPrTool } = await import("@/oynx/tool/link-pr")
 
 const agentInfo = {
   name: "code",
@@ -267,7 +267,7 @@ describe("link_pr tool", () => {
     // Imported lazily: the registry pulls the kilo-sessions module, whose own
     // migration is owned by another slice, so this import must not stop the
     // session-scoped link_pr tests above from running.
-    const { KiloToolRegistry } = await import("@/kilocode/tool/registry")
+    const { KiloToolRegistry } = await import("@/oynx/tool/registry")
     const built = await Effect.runPromise(
       Effect.gen(function* () {
         const linkPr = yield* LinkPrTool

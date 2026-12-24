@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { Schema } from "effect"
 import { Provider } from "../../src/provider/provider"
-import { patchModelsDevModel } from "../../src/kilocode/provider/provider"
+import { patchModelsDevModel } from "../../src/oynx/provider/provider"
 
 describe("Kilo provider model metadata", () => {
   test("preserves Auto Efficient routing models from Models.dev data", () => {

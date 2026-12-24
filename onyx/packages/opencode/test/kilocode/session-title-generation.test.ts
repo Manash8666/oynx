@@ -4,7 +4,7 @@ import { ProviderTransform } from "@/provider/transform"
 import { ProviderV2 } from "@opencode-ai/core/provider"
 import { ModelV2 } from "@opencode-ai/core/model"
 import { SessionID } from "@/session/schema"
-import { KiloSessionPrompt } from "@/kilocode/session/prompt"
+import { KiloSessionPrompt } from "@/oynx/session/prompt"
 
 function model(id: string, reasoning = true): Model {
   return {

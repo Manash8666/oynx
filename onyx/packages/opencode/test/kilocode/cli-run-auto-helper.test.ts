@@ -1,6 +1,6 @@
 // onyx_change - new file
 import { describe, expect, test } from "bun:test"
-import { KiloRunAuto } from "../../src/kilocode/cli/run-auto"
+import { KiloRunAuto } from "../../src/oynx/cli/run-auto"
 
 describe("KiloRunAuto", () => {
   test("tracks task child sessions without allowing unrelated sessions", () => {

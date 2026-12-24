@@ -1,14 +1,14 @@
 import { SessionV1 } from "@opencode-ai/core/v1/session"
 import { Effect, Layer, Schema } from "effect"
 import { expect } from "bun:test"
-import { create } from "../../../src/kilocode/session-hosting/registry"
-import { key } from "../../../src/kilocode/session-hosting/types"
+import { create } from "../../../src/oynx/session-hosting/registry"
+import { key } from "../../../src/oynx/session-hosting/types"
 import {
   HostedFailure,
   ProviderID,
   type Availability,
   type Provider,
-} from "../../../src/kilocode/session-hosting/types"
+} from "../../../src/oynx/session-hosting/types"
 import { testEffect } from "../../lib/effect"
 
 const it = testEffect(Layer.empty)

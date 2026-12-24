@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import type { Config } from "@/config/config"
-import { sanitizeProjectMcpHeaders } from "@/kilocode/config/mcp-headers"
-import { KilocodeConfig } from "@/kilocode/config/config"
+import { sanitizeProjectMcpHeaders } from "@/oynx/config/mcp-headers"
+import { KilocodeConfig } from "@/oynx/config/config"
 
 function isRemote(
   m: NonNullable<Config.Info["mcp"]>[string] | undefined,

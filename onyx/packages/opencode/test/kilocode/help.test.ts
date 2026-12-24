@@ -1,7 +1,7 @@
 import { describe, test, expect } from "bun:test"
 import path from "path"
 import yargs from "yargs"
-import { generateHelp, generateCommandTable } from "../../src/kilocode/help"
+import { generateHelp, generateCommandTable } from "../../src/oynx/help"
 import { AcpCommand } from "../../src/cli/cmd/acp"
 import { McpCommand } from "../../src/cli/cmd/mcp"
 import { RunCommand } from "../../src/cli/cmd/run"
@@ -22,11 +22,11 @@ import { RemoteCommand } from "../../src/cli/cmd/remote"
 import { ConfigCommand as ConfigCLICommand } from "../../src/cli/cmd/config"
 import { PluginCommand } from "../../src/cli/cmd/plug"
 import { DbCommand } from "../../src/cli/cmd/db"
-import { HelpCommand } from "../../src/kilocode/help-command"
-import { ProfileCommand } from "../../src/kilocode/cli/cmd/profile"
-import { DaemonCommand } from "../../src/kilocode/cli/cmd/daemon"
-import { KiloConsoleCommand } from "../../src/kilocode/cli/cmd/console"
-import { CloudCommand } from "../../src/kilocode/cli/cmd/cloud"
+import { HelpCommand } from "../../src/oynx/help-command"
+import { ProfileCommand } from "../../src/oynx/cli/cmd/profile"
+import { DaemonCommand } from "../../src/oynx/cli/cmd/daemon"
+import { KiloConsoleCommand } from "../../src/oynx/cli/cmd/console"
+import { CloudCommand } from "../../src/oynx/cli/cmd/cloud"
 
 // Stand-in for TuiThreadCommand — the real one imports @opentui/solid which
 // doesn't resolve in the test environment. Only command/describe matter here.
@@ -232,8 +232,8 @@ describe("generateCommandTable", () => {
 describe("Onyx CLI customizations are wired into index.ts", () => {
   const file = (rel: string) => Bun.file(path.resolve(import.meta.dir, rel)).text()
   const INDEX = "../../src/index.ts"
-  const SETUP = "../../src/kilocode/cli/setup.ts"
-  const BARREL = "../../src/kilocode/commands.ts"
+  const SETUP = "../../src/oynx/cli/setup.ts"
+  const BARREL = "../../src/oynx/commands.ts"
 
   test("CLI is branded `onyx`, not `opencode`", async () => {
     const index = await file(INDEX)

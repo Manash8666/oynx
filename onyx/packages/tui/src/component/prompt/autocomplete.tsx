@@ -17,7 +17,7 @@ import { useLocation } from "../../context/location"
 import { useTheme, selectedForeground } from "../../context/theme"
 import { SplitBorder } from "../../ui/border"
 import { useTerminalDimensions } from "@opentui/solid"
-import { slashDisplay } from "@/kilocode/cli/cmd/command-display" // onyx_change
+import { slashDisplay } from "@/oynx/cli/cmd/command-display" // onyx_change
 import { KiloSteer } from "../../kilocode/steer" // onyx_change - subagent views have no slash commands
 import { createSessionPart, sessionMentionText } from "../../kilocode/session-mentions" // onyx_change
 import { DialogSessionMention } from "../../kilocode/dialog-session-mention" // onyx_change

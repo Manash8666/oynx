@@ -1,5 +1,5 @@
 import { test, expect, describe } from "bun:test"
-import { WorkflowsMigrator } from "../../src/kilocode/workflows-migrator"
+import { WorkflowsMigrator } from "../../src/oynx/workflows-migrator"
 import { tmpdir } from "../fixture/fixture"
 import path from "path"
 

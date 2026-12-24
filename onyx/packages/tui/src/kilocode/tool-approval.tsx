@@ -1,6 +1,6 @@
 import type { RGBA } from "@opentui/core"
 import { Show } from "solid-js"
-import type { PermissionProvenance } from "@/kilocode/permission/provenance"
+import type { PermissionProvenance } from "@/oynx/permission/provenance"
 import type { ToolState } from "@kilocode/sdk/v2"
 
 /** `state.metadata` off any tool state, including the pending variant that lacks the field. */

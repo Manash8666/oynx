@@ -31,9 +31,9 @@ import { ModelCache } from "@/provider/model-cache" // onyx_change
 import { Provider } from "@/provider/provider"
 import { Question } from "@/question"
 // onyx_change start
-import { Notebook } from "@/kilocode/notebook/service"
-import { AgentManager } from "@/kilocode/agent-manager/service"
-import { KiloViewers } from "@/kilocode/presence/service"
+import { Notebook } from "@/oynx/notebook/service"
+import { AgentManager } from "@/oynx/agent-manager/service"
+import { KiloViewers } from "@/oynx/presence/service"
 // onyx_change end
 import { SessionCompaction } from "@/session/compaction"
 import { Instruction } from "@/session/instruction"
@@ -42,8 +42,8 @@ import { SessionProcessor } from "@/session/processor"
 import { SessionPrompt } from "@/session/prompt"
 import { SessionRevert } from "@/session/revert"
 import { SessionRunState } from "@/session/run-state"
-import { SessionDrain } from "@/kilocode/session/drain" // onyx_change
-import { Wakeup } from "@/kilocode/wakeup" // onyx_change
+import { SessionDrain } from "@/oynx/session/drain" // onyx_change
+import { Wakeup } from "@/oynx/wakeup" // onyx_change
 import { Session } from "@/session/session"
 import { SessionStatus } from "@/session/status"
 import { SessionSummary } from "@/session/summary"
@@ -115,7 +115,7 @@ import { handlers } from "@opencode-ai/server/handlers"
 import {
   layer as referenceReconcilerLayer,
   locations as locationServiceMapLayer,
-} from "@/kilocode/server/reference-reconciler" // onyx_change
+} from "@/oynx/server/reference-reconciler" // onyx_change
 import { buildLocationServiceMap, LocationServiceMap } from "@opencode-ai/core/location-services"
 import { layer as locationLayer } from "@opencode-ai/server/location"
 import { sessionLocationLayer } from "@opencode-ai/server/middleware/session-location"
@@ -126,7 +126,7 @@ import { workspaceHandlers } from "./handlers/workspace"
 import {
   provide as provideKiloHttpApiHandlers,
   provideListener as provideKiloListenerRoutes,
-} from "@/kilocode/server/httpapi/server"
+} from "@/oynx/server/httpapi/server"
 // onyx_change end
 import { instanceContextLayer } from "./middleware/instance-context"
 import { workspaceRoutingLayer } from "./middleware/workspace-routing"

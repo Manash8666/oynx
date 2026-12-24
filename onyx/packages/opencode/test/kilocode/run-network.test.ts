@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, mock, spyOn, test } from "bun:test"
 import * as SDK from "@kilocode/sdk/v2"
 import { RunCommand } from "@/cli/cmd/run"
-import { KiloRunDrain } from "@/kilocode/cli/run-drain"
+import { KiloRunDrain } from "@/oynx/cli/run-drain"
 
 const actual = { ...SDK }
 

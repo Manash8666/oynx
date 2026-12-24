@@ -13,10 +13,10 @@ import {
   type CustomRouterListResponse,
   type FetchLike,
 } from "@oynx/gateway"
-import { KiloCustomRouter } from "@/kilocode/auto-routing/router"
-import { clientEntry, linkChoice } from "@/kilocode/auto-routing/entries"
-import { openaiMessages, openaiTools } from "@/kilocode/auto-routing/messages"
-import { KiloRoutedModel } from "@/kilocode/session/routed-model"
+import { KiloCustomRouter } from "@/oynx/auto-routing/router"
+import { clientEntry, linkChoice } from "@/oynx/auto-routing/entries"
+import { openaiMessages, openaiTools } from "@/oynx/auto-routing/messages"
+import { KiloRoutedModel } from "@/oynx/session/routed-model"
 
 const KILO = ProviderV2.ID.make("kilo")
 

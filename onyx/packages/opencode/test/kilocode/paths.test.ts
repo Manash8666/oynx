@@ -1,5 +1,5 @@
 import { test, expect, describe } from "bun:test"
-import { KilocodePaths } from "../../src/kilocode/paths"
+import { KilocodePaths } from "../../src/oynx/paths"
 import { tmpdir } from "../fixture/fixture"
 import path from "path"
 import fs from "fs/promises"

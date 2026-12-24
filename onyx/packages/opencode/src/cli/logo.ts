@@ -1,5 +1,5 @@
 // onyx_change start
-import { plain } from "../kilocode/cli/logo"
+import { plain } from "../oynx/cli/logo"
 
 export const logo = {
   left: ["", "", ""],

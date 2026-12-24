@@ -14,9 +14,9 @@ import { InstanceState } from "@/effect/instance-state"
 import { trimDiff, buildFileDiff } from "./edit" // onyx_change
 import { assertExternalDirectoryEffect } from "./external-directory"
 import { filterDiagnostics } from "./diagnostics" // onyx_change
-import { ConfigValidation } from "../kilocode/config-validation" // onyx_change
-import * as EncodedIO from "../kilocode/tool/encoded-io" // onyx_change
-import { assertMutablePath } from "../kilocode/agent-manager/protection" // onyx_change
+import { ConfigValidation } from "../oynx/config-validation" // onyx_change
+import * as EncodedIO from "../oynx/tool/encoded-io" // onyx_change
+import { assertMutablePath } from "../oynx/agent-manager/protection" // onyx_change
 import * as Bom from "@/util/bom"
 
 const MAX_PROJECT_DIAGNOSTICS_FILES = 5

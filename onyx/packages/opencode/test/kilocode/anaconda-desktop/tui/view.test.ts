@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import type { AnacondaDesktopStatus } from "@kilocode/sdk/v2"
-import { DOWNLOAD_URL } from "../../../../src/kilocode/anaconda-desktop/domain"
-import { setupView } from "../../../../src/kilocode/anaconda-desktop/tui/model"
+import { DOWNLOAD_URL } from "../../../../src/oynx/anaconda-desktop/domain"
+import { setupView } from "../../../../src/oynx/anaconda-desktop/tui/model"
 
 const ready = (toolcall: "supported" | "unsupported" | "unknown" = "supported"): AnacondaDesktopStatus => ({
   type: "ready",

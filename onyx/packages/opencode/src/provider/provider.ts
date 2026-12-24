@@ -11,7 +11,7 @@ import { Plugin } from "../plugin"
 import { serviceUse } from "@opencode-ai/core/effect/service-use"
 import { type LanguageModelV3 } from "@ai-sdk/provider"
 import * as ModelsDev from "./models" // onyx_change - assemble dynamic Kilo models around upstream core catalog
-import { failure } from "@/kilocode/provider/catalog-recovery" // onyx_change
+import { failure } from "@/oynx/provider/catalog-recovery" // onyx_change
 import { Auth } from "../auth"
 import { Env } from "../env"
 import { InstallationVersion } from "@opencode-ai/core/installation/version"
@@ -48,9 +48,9 @@ import {
   buildTimeoutSignal,
   requestTimeout,
   wrapFirstByte,
-} from "@/kilocode/provider/provider"
-import * as ModelsRefresh from "@/kilocode/provider/models-refresh"
-import { bedrockAuth, providerKey, vertexAuth, vertexCredentials, vertexOptions } from "@/kilocode/provider/cloud-auth"
+} from "@/oynx/provider/provider"
+import * as ModelsRefresh from "@/oynx/provider/models-refresh"
+import { bedrockAuth, providerKey, vertexAuth, vertexCredentials, vertexOptions } from "@/oynx/provider/cloud-auth"
 // onyx_change end
 import { ProviderError } from "./error"
 

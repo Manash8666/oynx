@@ -1,7 +1,7 @@
 import { createOpenAICompatible } from "@ai-sdk/openai-compatible"
 import { generateText, streamText, type ModelMessage } from "ai"
 import { describe, expect, test } from "bun:test"
-import { vertexOptions } from "@/kilocode/provider/cloud-auth"
+import { vertexOptions } from "@/oynx/provider/cloud-auth"
 
 const messages: ModelMessage[] = [
   {

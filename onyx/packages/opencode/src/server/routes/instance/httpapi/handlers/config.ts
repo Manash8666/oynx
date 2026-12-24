@@ -1,11 +1,11 @@
 import { Config } from "@/config/config"
 // onyx_change start - preserve Kilo API default model overlay
-import { recommend } from "@/kilocode/provider/catalog"
+import { recommend } from "@/oynx/provider/catalog"
 import { Auth } from "@/auth"
 import { Option } from "effect"
 import { ProviderV2 } from "@opencode-ai/core/provider"
 import { ModelV2 } from "@opencode-ai/core/model"
-import { filterPromptTrainingModels, nonEmptyProviders } from "@/kilocode/provider/model-filter"
+import { filterPromptTrainingModels, nonEmptyProviders } from "@/oynx/provider/model-filter"
 // onyx_change end
 import { Provider } from "@/provider/provider"
 import * as InstanceState from "@/effect/instance-state"

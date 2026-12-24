@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import * as KiloAgent from "@/kilocode/agent"
+import * as KiloAgent from "@/oynx/agent"
 import { Permission } from "@/permission"
 
 const flags = { experimentalSharedAgentBoard: false }

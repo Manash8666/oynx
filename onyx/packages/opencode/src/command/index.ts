@@ -7,12 +7,12 @@ import { Effect, Layer, Context, Schema } from "effect"
 import { Config } from "@/config/config"
 import { MCP } from "../mcp"
 import { Skill } from "../skill"
-import { reviewCommand } from "@/kilocode/review/command" // onyx_change
-import { apply as applyOverride, type Override } from "@/kilocode/command/override" // onyx_change
-import * as Reserved from "@/kilocode/command/reserved" // onyx_change
+import { reviewCommand } from "@/oynx/review/command" // onyx_change
+import { apply as applyOverride, type Override } from "@/oynx/command/override" // onyx_change
+import * as Reserved from "@/oynx/command/reserved" // onyx_change
 import PROMPT_INITIALIZE from "./template/initialize.txt"
 import { LegacyEvent } from "@opencode-ai/schema/legacy-event"
-import { SessionResume } from "@/kilocode/session-resume" // onyx_change
+import { SessionResume } from "@/oynx/session-resume" // onyx_change
 
 type State = {
   commands: Record<string, Info>

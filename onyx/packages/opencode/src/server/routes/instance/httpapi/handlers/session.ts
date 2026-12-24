@@ -1,12 +1,12 @@
 import { Image } from "@/image/image" // onyx_change - classify user image validation defects
-import { busyMessage, isBusy } from "@/kilocode/database/sqlite-error" // onyx_change
-import { KiloAttachment } from "@/kilocode/session/attachment" // onyx_change - synchronous precheck for undecodable attachments
-import { KiloSessionHttpApi } from "@/kilocode/server/httpapi/session-fork" // onyx_change
-import { KiloSessionPromptQueue } from "@/kilocode/session/prompt-queue" // onyx_change
-import { mergeScheduled } from "@/kilocode/session/scheduled" // onyx_change
-import { Wakeup } from "@/kilocode/wakeup" // onyx_change
+import { busyMessage, isBusy } from "@/oynx/database/sqlite-error" // onyx_change
+import { KiloAttachment } from "@/oynx/session/attachment" // onyx_change - synchronous precheck for undecodable attachments
+import { KiloSessionHttpApi } from "@/oynx/server/httpapi/session-fork" // onyx_change
+import { KiloSessionPromptQueue } from "@/oynx/session/prompt-queue" // onyx_change
+import { mergeScheduled } from "@/oynx/session/scheduled" // onyx_change
+import { Wakeup } from "@/oynx/wakeup" // onyx_change
 import { PermissionV1 } from "@opencode-ai/core/v1/permission"
-import { KiloViewers } from "@/kilocode/presence/service" // onyx_change
+import { KiloViewers } from "@/oynx/presence/service" // onyx_change
 import { Agent } from "@/agent/agent"
 import { SessionV1 } from "@opencode-ai/core/v1/session"
 import { EventV2Bridge } from "@/event-v2-bridge"

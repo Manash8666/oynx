@@ -7,7 +7,7 @@ import { useSDK } from "../../context/sdk" // onyx_change
 import { createStore } from "solid-js/store"
 import { useRoute } from "../../context/route"
 import { useEvent } from "../../context/event" // onyx_change
-import { RemoteIndicator } from "@/kilocode/remote-tui" // onyx_change
+import { RemoteIndicator } from "@/oynx/remote-tui" // onyx_change
 
 export function Footer() {
   const { theme } = useTheme()

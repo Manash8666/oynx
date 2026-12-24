@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import type { ToastOptions } from "../../src/ui/toast"
-import { collector, combine, type Notice } from "../../src/kilocode/notices"
+import { collector, combine, type Notice } from "../../src/oynx/notices"
 
 const commands: Notice = { title: "Commands Unavailable", message: "kilo server GET /command → 500" }
 const config: Notice = { title: "Config Warning", message: "Configuration is invalid at kilo.json" }

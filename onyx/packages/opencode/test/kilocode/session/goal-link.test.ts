@@ -2,9 +2,9 @@ import { describe, expect, test } from "bun:test"
 import type { SessionV1 } from "@opencode-ai/core/v1/session"
 import { Effect, Exit } from "effect"
 import { SessionID } from "@/session/schema"
-import { GoalLink } from "@/kilocode/session/goal/link"
-import { GoalPolicy } from "@/kilocode/session/goal/policy"
-import { GoalState } from "@/kilocode/session/goal/state"
+import { GoalLink } from "@/oynx/session/goal/link"
+import { GoalPolicy } from "@/oynx/session/goal/policy"
+import { GoalState } from "@/oynx/session/goal/state"
 
 const part = (tool: string, state: unknown) =>
   ({ type: "tool", tool, state }) as unknown as typeof SessionV1.ToolPart.Type

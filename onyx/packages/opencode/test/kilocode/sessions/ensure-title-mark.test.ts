@@ -29,7 +29,7 @@ import {
   markAutoTitle,
 } from "../../../src/kilo-sessions/rename-adoptions"
 import { KiloSessions } from "../../../src/kilo-sessions/kilo-sessions"
-import { KiloSessionTitle } from "../../../src/kilocode/session/title"
+import { KiloSessionTitle } from "../../../src/oynx/session/title"
 import { LSP } from "../../../src/lsp/lsp"
 import { MCP } from "../../../src/mcp"
 import { Permission } from "../../../src/permission"

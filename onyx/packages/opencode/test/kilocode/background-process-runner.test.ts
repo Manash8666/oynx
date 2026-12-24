@@ -1,6 +1,6 @@
 import { describe, expect, spyOn, test } from "bun:test"
-import { BackgroundProcessRunner } from "@/kilocode/background-process/runner"
-import { BackgroundProcessWindows } from "@/kilocode/background-process/windows"
+import { BackgroundProcessRunner } from "@/oynx/background-process/runner"
+import { BackgroundProcessWindows } from "@/oynx/background-process/windows"
 import { Process } from "@/util/process"
 import * as child from "child_process"
 import { once } from "node:events"

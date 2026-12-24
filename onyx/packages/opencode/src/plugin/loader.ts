@@ -12,7 +12,7 @@ import { ConfigPlugin } from "@/config/plugin"
 import { ConfigPluginV1 } from "@opencode-ai/core/v1/config/plugin"
 import { InstallationVersion } from "@opencode-ai/core/installation/version"
 import { isIndexingPlugin } from "@oynx/indexing/detect" // onyx_change
-import { isAtomicChatPlugin } from "@/kilocode/atomic-chat-feature" // onyx_change
+import { isAtomicChatPlugin } from "@/oynx/atomic-chat-feature" // onyx_change
 
 export namespace PluginLoader {
   // A normalized plugin declaration derived from config before any filesystem or npm work happens.

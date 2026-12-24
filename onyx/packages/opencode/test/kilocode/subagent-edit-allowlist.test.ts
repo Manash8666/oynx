@@ -5,8 +5,8 @@ import type { ConfigPermissionV1 } from "@opencode-ai/core/v1/config/permission"
 import { Effect } from "effect"
 import { Agent } from "../../src/agent/agent"
 import { deriveSubagentSessionPermission } from "../../src/agent/subagent-permissions"
-import { PermissionAllowlist } from "../../src/kilocode/permission/allowlist"
-import { KiloTask } from "../../src/kilocode/tool/task"
+import { PermissionAllowlist } from "../../src/oynx/permission/allowlist"
+import { KiloTask } from "../../src/oynx/tool/task"
 import { Permission } from "../../src/permission"
 import {
   disposeAllInstances,

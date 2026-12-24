@@ -6,16 +6,16 @@ import { Provider } from "@/provider/provider"
 import { mapValues, pickBy } from "remeda" // onyx_change
 import { ModelCache } from "@/provider/model-cache" // onyx_change
 import { Auth } from "@/auth" // onyx_change
-import { organization, recommend } from "@/kilocode/provider/catalog" // onyx_change
+import { organization, recommend } from "@/oynx/provider/catalog" // onyx_change
 import { ModelV2 } from "@opencode-ai/core/model" // onyx_change
 import { Option } from "effect" // onyx_change
 import {
   disposeAllInstancesAfterProviderAuthCallback,
   invalidatePresence,
-} from "@/kilocode/server/provider-auth-lifecycle" // onyx_change
-import { providerMetadata } from "@/kilocode/provider/metadata" // onyx_change
-import { filterPromptTrainingModels } from "@/kilocode/provider/model-filter" // onyx_change
-import { overlay as overlayAnacondaDesktop } from "@/kilocode/anaconda-desktop/provider" // onyx_change
+} from "@/oynx/server/provider-auth-lifecycle" // onyx_change
+import { providerMetadata } from "@/oynx/provider/metadata" // onyx_change
+import { filterPromptTrainingModels } from "@/oynx/provider/model-filter" // onyx_change
+import { overlay as overlayAnacondaDesktop } from "@/oynx/anaconda-desktop/provider" // onyx_change
 import { Effect, Schema } from "effect"
 import { HttpServerRequest, HttpServerResponse } from "effect/unstable/http"
 import { HttpApiBuilder } from "effect/unstable/httpapi"

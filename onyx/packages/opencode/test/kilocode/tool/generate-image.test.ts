@@ -6,7 +6,7 @@ import {
   ensureExtension,
   IMAGE_MODELS,
   DEFAULT_MODEL,
-} from "../../../src/kilocode/tool/generate-image"
+} from "../../../src/oynx/tool/generate-image"
 
 describe("generate-image response parser", () => {
   test("extracts PNG from data URL in choices[0].message.images[0]", () => {

@@ -1,5 +1,5 @@
 import { test, expect, describe } from "bun:test"
-import { RulesMigrator } from "../../src/kilocode/rules-migrator"
+import { RulesMigrator } from "../../src/oynx/rules-migrator"
 import { tmpdir } from "../fixture/fixture"
 import path from "path"
 import fs from "fs/promises"

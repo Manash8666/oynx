@@ -9,8 +9,8 @@ import { createDialogProviderOptions, DialogProvider } from "./dialog-provider"
 import { DialogVariant } from "./dialog-variant"
 import type { Model } from "@kilocode/sdk/v2" // onyx_change
 import { useConnected } from "./use-connected"
-import { ModelInfoPanel } from "@/kilocode/components/model-info-panel" // onyx_change
-import { FreeModelDisclosure } from "@/kilocode/components/free-model-disclosure" // onyx_change
+import { ModelInfoPanel } from "@/oynx/components/model-info-panel" // onyx_change
+import { FreeModelDisclosure } from "@/oynx/components/free-model-disclosure" // onyx_change
 import { buildModelPickerOptions, rankProviderOptions } from "../kilocode/model-picker" // onyx_change
 
 export function DialogModel(props: { providerID?: string }) {

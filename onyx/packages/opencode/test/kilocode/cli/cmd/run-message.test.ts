@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
-import { KiloRun } from "../../../../src/kilocode/cli/cmd/run"
-import { buildRunMessage } from "../../../../src/kilocode/cli/cmd/run-message"
+import { KiloRun } from "../../../../src/oynx/cli/cmd/run"
+import { buildRunMessage } from "../../../../src/oynx/cli/cmd/run-message"
 
 describe("KiloRun", () => {
   test("prefers a configured command over an endpoint-backed built-in", async () => {

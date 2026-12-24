@@ -5,7 +5,7 @@ import { Global } from "@opencode-ai/core/global"
 import { Effect, Layer, Context, Option, Schema } from "effect"
 import { FSUtil } from "@opencode-ai/core/fs-util"
 import { EffectFlock } from "@opencode-ai/core/util/effect-flock"
-import * as Invalidation from "../kilocode/mcp/invalidation" // onyx_change
+import * as Invalidation from "../oynx/mcp/invalidation" // onyx_change
 
 export const Tokens = Schema.Struct({
   accessToken: Schema.mutableKey(Schema.String),

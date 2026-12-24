@@ -3,15 +3,15 @@ import { Effect, Schema } from "effect"
 import { EffectBridge } from "../effect/bridge"
 import * as Tool from "./tool"
 import { Git } from "../git"
-import { Instance } from "../kilocode/instance"
+import { Instance } from "../oynx/instance"
 import { Locale } from "../util/locale"
 import { Filesystem } from "../util/filesystem" // onyx_change
-import { WorktreeFamily } from "../kilocode/worktree-family" // onyx_change
+import { WorktreeFamily } from "../oynx/worktree-family" // onyx_change
 import { Session } from "../session/session" // onyx_change
 import { SessionID } from "../session/schema" // onyx_change
-import { RecallSearch } from "../kilocode/session/recall-search" // onyx_change
-import { SessionTranscript } from "../kilocode/session/transcript" // onyx_change
-import { KiloSessionPromptQueue } from "../kilocode/session/prompt-queue" // onyx_change
+import { RecallSearch } from "../oynx/session/recall-search" // onyx_change
+import { SessionTranscript } from "../oynx/session/transcript" // onyx_change
+import { KiloSessionPromptQueue } from "../oynx/session/prompt-queue" // onyx_change
 import DESCRIPTION from "./recall.txt"
 
 const Parameters = Schema.Struct({

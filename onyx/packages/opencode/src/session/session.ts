@@ -34,16 +34,16 @@ import type { Provider } from "@/provider/provider"
 import { Permission } from "@/permission"
 import { Global } from "@opencode-ai/core/global"
 // onyx_change start - Kilo session behavior extensions
-import { BackgroundProcess } from "@/kilocode/background-process"
-import * as SandboxInheritance from "@/kilocode/sandbox/inheritance"
-import { KiloSession } from "@/kilocode/session"
-import { forkWriter } from "@/kilocode/session/fork"
-import { GoalState } from "@/kilocode/session/goal/state"
-import { kiloSessionFork } from "@/kilocode/session/fork-command"
-import { KiloSessionEvent } from "@/kilocode/session/event"
-import { SessionExport } from "@/kilocode/session-export"
-import * as SandboxPolicy from "@/kilocode/sandbox/policy"
-import { carryForkDiff } from "@/kilocode/session-portability/cumulative-diff" // onyx_change
+import { BackgroundProcess } from "@/oynx/background-process"
+import * as SandboxInheritance from "@/oynx/sandbox/inheritance"
+import { KiloSession } from "@/oynx/session"
+import { forkWriter } from "@/oynx/session/fork"
+import { GoalState } from "@/oynx/session/goal/state"
+import { kiloSessionFork } from "@/oynx/session/fork-command"
+import { KiloSessionEvent } from "@/oynx/session/event"
+import { SessionExport } from "@/oynx/session-export"
+import * as SandboxPolicy from "@/oynx/sandbox/policy"
+import { carryForkDiff } from "@/oynx/session-portability/cumulative-diff" // onyx_change
 // onyx_change end
 import { Effect, Layer, Option, Context, Schema, Types } from "effect"
 import { NonNegativeInt, optionalOmitUndefined } from "@opencode-ai/core/schema"
@@ -955,7 +955,7 @@ export const layer: Layer.Layer<
         // arm closure, wait record, and queued fire); its armed timers settle on
         // the next fire instead of holding per-session state for the process life.
         yield* Effect.promise(() =>
-          import("@/kilocode/session/goal/link").then((m) => m.GoalLink.release(input.sessionID)),
+          import("@/oynx/session/goal/link").then((m) => m.GoalLink.release(input.sessionID)),
         )
         // onyx_change end
       }

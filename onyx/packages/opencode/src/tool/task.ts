@@ -11,20 +11,20 @@ import { deriveSubagentSessionPermission } from "../agent/subagent-permissions"
 import type { SessionPrompt } from "../session/prompt"
 import { Config } from "@/config/config"
 import { Provider } from "@/provider/provider" // onyx_change
-import { SessionDrain } from "@/kilocode/session/drain" // onyx_change
+import { SessionDrain } from "@/oynx/session/drain" // onyx_change
 import { EventV2Bridge } from "@/event-v2-bridge" // onyx_change
-import { KiloTask } from "../kilocode/tool/task" // onyx_change
-import { KiloTaskBackgroundProcess } from "../kilocode/tool/task-background-process" // onyx_change
-import { KiloCostPropagation } from "../kilocode/session/cost-propagation" // onyx_change
-import { KiloSessionProcessor } from "../kilocode/session/processor" // onyx_change
-import { KiloSession } from "../kilocode/session" // onyx_change
-import { resumeHint } from "../kilocode/task-resume" // onyx_change
+import { KiloTask } from "../oynx/tool/task" // onyx_change
+import { KiloTaskBackgroundProcess } from "../oynx/tool/task-background-process" // onyx_change
+import { KiloCostPropagation } from "../oynx/session/cost-propagation" // onyx_change
+import { KiloSessionProcessor } from "../oynx/session/processor" // onyx_change
+import { KiloSession } from "../oynx/session" // onyx_change
+import { resumeHint } from "../oynx/task-resume" // onyx_change
 import { errorMessage } from "@/util/error" // onyx_change
 import { Effect, Exit, Schema, Scope } from "effect"
 import { Cause } from "effect" // onyx_change
 import { EffectBridge } from "@/effect/bridge"
 import { RuntimeFlags } from "@/effect/runtime-flags"
-import * as SandboxPolicy from "@/kilocode/sandbox/policy" // onyx_change
+import * as SandboxPolicy from "@/oynx/sandbox/policy" // onyx_change
 import { Database } from "@opencode-ai/core/database/database"
 
 export interface TaskPromptOps {

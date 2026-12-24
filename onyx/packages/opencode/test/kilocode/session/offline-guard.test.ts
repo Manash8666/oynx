@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test"
 import { Cause, Effect, Exit } from "effect"
-import { KiloSessionProcessor } from "@/kilocode/session/processor"
+import { KiloSessionProcessor } from "@/oynx/session/processor"
 import { SessionNetwork } from "@/session/network"
 import { SessionRetry } from "@/session/retry"
 import { MessageV2 } from "@/session/message-v2"

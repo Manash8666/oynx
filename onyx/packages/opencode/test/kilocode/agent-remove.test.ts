@@ -4,7 +4,7 @@ import { mkdir, rm } from "fs/promises"
 import path from "path"
 import { Global } from "@opencode-ai/core/global"
 import { parse as parseJsonc } from "jsonc-parser"
-import { RemoveError, remove } from "../../src/kilocode/agent"
+import { RemoveError, remove } from "../../src/oynx/agent"
 import type { Info as AgentInfo } from "../../src/agent/agent"
 import { tmpdir } from "../fixture/fixture"
 

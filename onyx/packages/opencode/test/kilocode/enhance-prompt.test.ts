@@ -1,5 +1,5 @@
 import { describe, it, expect } from "bun:test"
-import { clean, INSTRUCTION } from "../../src/kilocode/enhance-prompt"
+import { clean, INSTRUCTION } from "../../src/oynx/enhance-prompt"
 
 describe("enhance-prompt", () => {
   describe("instruction", () => {

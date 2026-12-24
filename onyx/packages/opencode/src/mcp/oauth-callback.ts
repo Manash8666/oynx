@@ -3,7 +3,7 @@ import { createServer } from "http"
 import { escapeHtml } from "@/util/html"
 import * as Log from "@opencode-ai/core/util/log" // onyx_change
 import { OAUTH_CALLBACK_PORT, OAUTH_CALLBACK_PATH, parseRedirectUri } from "./oauth-provider"
-import * as KiloOAuthCallback from "../kilocode/mcp-oauth-callback" // onyx_change
+import * as KiloOAuthCallback from "../oynx/mcp-oauth-callback" // onyx_change
 
 const log = Log.create({ service: "mcp.oauth-callback" }) // onyx_change
 

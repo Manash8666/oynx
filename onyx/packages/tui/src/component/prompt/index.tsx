@@ -24,7 +24,7 @@ import { useSDK } from "../../context/sdk"
 import { useRoute } from "../../context/route"
 import { useProject } from "../../context/project"
 import { useSync } from "../../context/sync"
-import { useNudge } from "@/kilocode/cli/cmd/tui/context/nudge" // onyx_change
+import { useNudge } from "@/oynx/cli/cmd/tui/context/nudge" // onyx_change
 import { useEvent } from "../../context/event"
 import { editorSelectionKey, useEditorContext, type EditorSelection } from "../../context/editor"
 import { normalizePromptContent, openEditor } from "../../editor"
@@ -55,18 +55,18 @@ import { DialogSkill } from "../dialog-skill"
 import { DialogWorkspaceUnavailable } from "../dialog-workspace-unavailable"
 import { useArgs } from "../../context/args"
 // onyx_change start
-import { KiloSessionTuiSync } from "@/kilocode/session/tui-sync"
-import { slashMatches } from "@/kilocode/cli/cmd/command-display"
-import { createCostAlertController } from "@/kilocode/cli/cmd/tui/cost-alert"
-import { MemoryPrompt } from "@/kilocode/cli/cmd/tui/component/memory-prompt"
-import { GoalPrompt } from "@/kilocode/cli/cmd/tui/component/goal"
+import { KiloSessionTuiSync } from "@/oynx/session/tui-sync"
+import { slashMatches } from "@/oynx/cli/cmd/command-display"
+import { createCostAlertController } from "@/oynx/cli/cmd/tui/cost-alert"
+import { MemoryPrompt } from "@/oynx/cli/cmd/tui/component/memory-prompt"
+import { GoalPrompt } from "@/oynx/cli/cmd/tui/component/goal"
 import { KiloSteer } from "../../kilocode/steer"
 import { SteerLabel, useSubagent } from "../../kilocode/steer-label"
 // onyx_change end
 import { KILO_BASE_MODE, useBindings, useCommandShortcut, useLeaderActive, useOpencodeKeymap } from "../../keymap"
 import { useTuiConfig } from "../../config"
 // onyx_change start - vim modal editing for the prompt
-import { useVim, VimModeIndicator, vimToggleCommand } from "@/kilocode/cli/cmd/tui/component/prompt"
+import { useVim, VimModeIndicator, vimToggleCommand } from "@/oynx/cli/cmd/tui/component/prompt"
 // onyx_change end
 import { usePromptWorkspace } from "./workspace"
 import { usePromptMove } from "./move"

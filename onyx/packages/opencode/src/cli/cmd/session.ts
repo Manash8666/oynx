@@ -4,8 +4,8 @@ import { cmd } from "./cmd"
 import { effectCmd, fail } from "../effect-cmd"
 import { Session } from "@/session/session"
 import { SessionStatus } from "@/session/status" // onyx_change
-import { Wakeup } from "@/kilocode/wakeup" // onyx_change
-import { futureDueFor, mergeScheduled } from "@/kilocode/session/scheduled" // onyx_change
+import { Wakeup } from "@/oynx/wakeup" // onyx_change
+import { futureDueFor, mergeScheduled } from "@/oynx/session/scheduled" // onyx_change
 import { SessionID } from "../../session/schema"
 import { UI } from "../ui"
 import { Locale } from "@/util/locale"
