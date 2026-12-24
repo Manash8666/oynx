@@ -1,4 +1,4 @@
-import { $ } from "bun"
+import { spawnSync } from "node:child_process"
 import { chmodSync, copyFileSync, existsSync, mkdirSync, rmSync } from "node:fs"
 import { join } from "node:path"
 
@@ -32,11 +32,22 @@ export async function ensureFfmpegForTarget(target: string, bin: string): Promis
   mkdirSync(tmp, { recursive: true })
 
   try {
-    const packed = await $`npm pack ${spec} --pack-destination ${tmp}`.quiet()
-    const name = packed.text().trim().split(/\s+/).pop()
+    const npm = process.platform === "win32" ? "npm.cmd" : "npm"
+    const packed = spawnSync(npm, ["pack", spec], {
+      cwd: tmp,
+      encoding: "utf8",
+      shell: process.platform === "win32",
+    })
+    if (packed.status !== 0) {
+      throw new Error(`npm pack failed (${packed.status}): ${packed.stderr || packed.stdout}`)
+    }
+    const name = packed.stdout.trim().split(/\s+/).pop()
     if (!name) throw new Error(`npm pack did not return a tarball for ${spec}`)
 
-    await $`tar -xzf ${join(tmp, name)} -C ${tmp}`.quiet()
+    const tar = spawnSync("tar", ["-xzf", join(tmp, name), "-C", tmp], { encoding: "utf8" })
+    if (tar.status !== 0) {
+      throw new Error(`tar extract failed (${tar.status}): ${tar.stderr || tar.stdout}`)
+    }
     copyFileSync(join(tmp, "package", exe), dest)
     if (!target.startsWith("win32")) chmodSync(dest, 0o755)
     await Bun.write(marker, `${target}\n`)

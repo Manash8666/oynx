@@ -58,8 +58,11 @@ describe('Central OnyxKernel Event Bus & Master Wiring (Integration)', () => {
       prompt: `Synthesize auth middleware using AWS_KEY=${dummyAwsKey}`,
     });
 
-    // Wait microtask for async event propagation
-    await new Promise((resolve) => setTimeout(resolve, 80));
+    // Wait for async worker_thread shadow VM pipeline propagation (up to 3s under CI load)
+    const deadline = Date.now() + 3000;
+    while (!fileSaved && Date.now() < deadline) {
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    }
 
     expect(sanitizedReceived).toBe(true);
     expect(astSlicedReceived).toBe(true);

@@ -2,7 +2,7 @@ import { execFile } from 'child_process';
 import { promisify } from 'util';
 import { join } from 'path';
 import { existsSync, statSync, readdirSync, lstatSync } from 'fs';
-import { symlink, rm, mkdir, unlink } from 'fs/promises';
+import { symlink, rm, rmdir, mkdir, unlink } from 'fs/promises';
 import type { ShadowWorktree } from './types.js';
 
 const execFileAsync = promisify(execFile);
@@ -85,8 +85,12 @@ export class WorktreeManager {
         try {
           const stats = lstatSync(symlinkPath);
           if (stats.isSymbolicLink() || (process.platform === 'win32' && stats.isDirectory())) {
-            // unlink safely removes symlink/junction without touching target
-            await unlink(symlinkPath);
+            // On Windows, directory junctions require rmdir() to remove the reparse point without touching target
+            if (process.platform === 'win32') {
+              await rmdir(symlinkPath);
+            } else {
+              await unlink(symlinkPath);
+            }
           }
         } catch {
           // ignore

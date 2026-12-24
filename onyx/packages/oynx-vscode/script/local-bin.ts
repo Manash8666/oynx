@@ -87,7 +87,7 @@ async function cliInputs() {
   }
 
   // The CLI build embeds the console even though it is not a package dependency.
-  for (const dir of [opencodeDir, join(packagesDir, "kilo-console")]) {
+  for (const dir of [opencodeDir, join(packagesDir, "onyx-console")]) {
     const pkg: Package = await Bun.file(join(dir, "package.json")).json()
     if (!pkg.name) throw new Error(`Workspace package at ${dir} has no name`)
     visit(pkg.name)
@@ -198,7 +198,7 @@ async function findKiloBinaryInOpencodeDist(): Promise<string | null> {
 
   // Prefer the binary matching the current platform (e.g. cli-darwin-arm64)
   const tag = platformTag()
-  const preferred = join(distDir, `@kilocode`, tag, "bin", binName)
+  const preferred = join(distDir, `@onyx`, tag, "bin", binName)
   try {
     statSync(preferred)
     if (!hasTreeSitterResources(preferred) || !hasKiloSandboxWorker(preferred)) return null
