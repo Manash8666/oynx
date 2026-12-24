@@ -1,4 +1,4 @@
-/** Webview messages handled by `KiloProvider.handleMcpMessage`, routed ahead of the main message switch. */
+/** Webview messages handled by `OynxProvider.handleMcpMessage`, routed ahead of the main message switch. */
 export const MCP_MESSAGE_TYPES = new Set([
   "removeMcp",
   "requestMcpStatus",

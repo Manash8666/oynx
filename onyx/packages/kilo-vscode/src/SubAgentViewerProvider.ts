@@ -1,5 +1,5 @@
 import * as vscode from "vscode"
-import { KiloProvider } from "./KiloProvider"
+import { OynxProvider } from "./OynxProvider"
 import type { KiloConnectionService } from "./services/cli-backend"
 
 /**
@@ -8,12 +8,12 @@ import type { KiloConnectionService } from "./services/cli-backend"
  * Each child session ID maps to at most one panel — calling openPanel()
  * again with the same ID reveals the existing panel.
  *
- * Uses a full KiloProvider so the viewer has backend connectivity
+ * Uses a full OynxProvider so the viewer has backend connectivity
  * (messages, parts, SSE events) identical to the sidebar.
  */
 export class SubAgentViewerProvider implements vscode.Disposable {
   private panels = new Map<string, vscode.WebviewPanel>()
-  private providers = new Map<string, KiloProvider>()
+  private providers = new Map<string, OynxProvider>()
 
   constructor(
     private readonly extensionUri: vscode.Uri,
@@ -42,7 +42,7 @@ export class SubAgentViewerProvider implements vscode.Disposable {
       dark: vscode.Uri.joinPath(this.extensionUri, "assets", "icons", "kilo-dark.svg"),
     }
 
-    const provider = new KiloProvider(this.extensionUri, this.connectionService, this.context, {
+    const provider = new OynxProvider(this.extensionUri, this.connectionService, this.context, {
       hideTopBar: true,
       tabTitle: (title) => {
         panel.title = title

@@ -17,7 +17,7 @@ import type { GitOps } from "../../src/agent-manager/GitOps"
 import type { Host } from "../../src/agent-manager/host"
 
 const ROOT = path.resolve(import.meta.dir, "../..")
-const KILO_PROVIDER_FILE = path.join(ROOT, "src/KiloProvider.ts")
+const KILO_PROVIDER_FILE = path.join(ROOT, "src/OynxProvider.ts")
 const EDIT_PREVIEW_PANEL_FILE = path.join(ROOT, "webview-ui/agent-manager/EditPreviewPanel.tsx")
 const CSS_FILES = [
   path.join(ROOT, "webview-ui/agent-manager/agent-manager.css"),
@@ -1038,10 +1038,10 @@ describe("Agent Manager Webview — non-git sessionsLoaded fix", () => {
 })
 
 // ---------------------------------------------------------------------------
-// KiloProvider — pendingSessionRefresh race condition fix
+// OynxProvider — pendingSessionRefresh race condition fix
 // ---------------------------------------------------------------------------
 
-describe("KiloProvider — pending session refresh on reconnect", () => {
+describe("OynxProvider — pending session refresh on reconnect", () => {
   const provider = fs.readFileSync(KILO_PROVIDER_FILE, "utf-8")
   const utils = fs.readFileSync(path.join(ROOT, "src/kilo-provider-utils.ts"), "utf-8")
 

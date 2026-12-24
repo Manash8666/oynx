@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test"
 
 // vscode mock is provided by the shared preload (tests/setup/vscode-mock.ts)
-const { KiloProvider } = await import("../../src/KiloProvider")
+const { OynxProvider } = await import("../../src/OynxProvider")
 
 type State = "connecting" | "connected" | "disconnected" | "error"
 
@@ -65,7 +65,7 @@ function connection(online = true, custom?: unknown) {
 }
 
 function provider(service: ReturnType<typeof connection>, root = () => "/repo") {
-  return new KiloProvider({} as never, service as never, undefined, {
+  return new OynxProvider({} as never, service as never, undefined, {
     rootDirectory: root,
   }) as unknown as Internals
 }
@@ -88,7 +88,7 @@ function stub(internal: Internals) {
   internal.startStatsPolling = () => {}
 }
 
-describe("KiloProvider providers on reconnect", () => {
+describe("OynxProvider providers on reconnect", () => {
   it("recovers providers against the selected project without reconnecting", async () => {
     let dir = "/unavailable"
     const requests: string[] = []

@@ -1,7 +1,7 @@
 import * as vscode from "vscode"
 import { basename } from "node:path"
 import { realpathSync } from "node:fs"
-import { KiloProvider } from "./KiloProvider"
+import { OynxProvider } from "./OynxProvider"
 import { AgentManagerProvider } from "./agent-manager/AgentManagerProvider"
 import { VscodeHost } from "./agent-manager/vscode-host"
 import { DiffViewerProvider } from "./diff/DiffViewerProvider"
@@ -97,7 +97,7 @@ export async function activate(context: vscode.ExtensionContext) {
   // One MCP OAuth sign-in service for the whole extension (sidebar, Kilo tabs, Settings, Marketplace).
   // Initialize it eagerly so its MCP OAuth URL subscriptions and `onUrl`
   // fallback are wired up exactly once, instead of racing whichever
-  // KiloProvider happens to construct first.
+  // OynxProvider happens to construct first.
   mcpAuth(connectionService, { onUrl: showAuthUrl })
 
   // Manages the built-in Playwright MCP server for ordinary sessions. This is
@@ -167,7 +167,7 @@ export async function activate(context: vscode.ExtensionContext) {
   // NOTE: The editor/title toolbar for tab panels intentionally omits Agent Manager
   // and Marketplace buttons (unlike the sidebar). Too many icons causes VS Code to
   // collapse them into a "..." overflow menu, hiding important buttons like Settings.
-  const tabPanels = new Map<vscode.WebviewPanel, KiloProvider>()
+  const tabPanels = new Map<vscode.WebviewPanel, OynxProvider>()
   const activeTabProvider = () => {
     for (const [panel, p] of tabPanels) {
       if (panel.active) return p
@@ -181,10 +181,10 @@ export async function activate(context: vscode.ExtensionContext) {
 
   // Keep the concrete chat when focus moves to the editor to select code.
   // SurfaceFocus alone cannot distinguish multiple Kilo editor tabs.
-  let chat: KiloProvider | AgentManagerProvider | undefined
+  let chat: OynxProvider | AgentManagerProvider | undefined
 
   // Create the provider with shared service
-  const provider = new KiloProvider(context.extensionUri, connectionService, context, {
+  const provider = new OynxProvider(context.extensionUri, connectionService, context, {
     focusContext: "kilo-code.new.sidebarFocused",
     onFocused: () => {
       focus.gained("sidebar")
@@ -299,7 +299,7 @@ export async function activate(context: vscode.ExtensionContext) {
   // Register the webview view provider for the sidebar.
   // retainContextWhenHidden keeps the webview alive when switching to other sidebar panels.
   context.subscriptions.push(
-    vscode.window.registerWebviewViewProvider(KiloProvider.viewType, provider, {
+    vscode.window.registerWebviewViewProvider(OynxProvider.viewType, provider, {
       webviewOptions: { retainContextWhenHidden: true },
     }),
   )
@@ -482,7 +482,7 @@ export async function activate(context: vscode.ExtensionContext) {
   )
 
   const attach = (panel: vscode.WebviewPanel) => {
-    const tabProvider = new KiloProvider(context.extensionUri, connectionService, context, {
+    const tabProvider = new OynxProvider(context.extensionUri, connectionService, context, {
       tabTitle: panelTitleHandler(panel),
       topBarSurface: "tab",
       onFocused: () => {
@@ -631,7 +631,7 @@ export async function activate(context: vscode.ExtensionContext) {
   // resolve their target from the last focused surface rather than from panel
   // activation alone.
   const taskTarget = () =>
-    closeTaskTarget<KiloProvider | AgentManagerProvider>({
+    closeTaskTarget<OynxProvider | AgentManagerProvider>({
       focused: focus.current(),
       sidebar: provider,
       tab: activeTabProvider(),
@@ -880,7 +880,7 @@ export async function activate(context: vscode.ExtensionContext) {
         const sessionId = sessionMatch?.[1]
         if (sessionId) {
           console.log("[Kilo New] URI handler: opening cloud session:", sessionId)
-          await vscode.commands.executeCommand(`${KiloProvider.viewType}.focus`)
+          await vscode.commands.executeCommand(`${OynxProvider.viewType}.focus`)
           provider.openCloudSession(sessionId)
           return
         }
@@ -891,7 +891,7 @@ export async function activate(context: vscode.ExtensionContext) {
         const agent = params.get("agent") || undefined
         if (!modelID && !agent) return
         console.log("[Kilo New] URI handler: applying linked Kilo selection:", { modelID, agent })
-        await vscode.commands.executeCommand(`${KiloProvider.viewType}.focus`)
+        await vscode.commands.executeCommand(`${OynxProvider.viewType}.focus`)
         provider.selectKiloModel(modelID, agent)
       },
     }),
@@ -948,6 +948,45 @@ export async function activate(context: vscode.ExtensionContext) {
         `Unslopped active file: ${res.scoreBefore}/100 -> ${res.scoreAfter}/100 (${res.changes.join(", ")})`,
       )
     }),
+    vscode.commands.registerCommand("kilo-code.new.pentagiAudit", async () => {
+      const editor = vscode.window.activeTextEditor
+      if (!editor) {
+        void vscode.window.showInformationMessage("Open a workspace file to run PentAGI Authorized AppSec Audit.")
+        return
+      }
+      const { auditDocumentPentagi } = await import("./pentagi")
+      const report = auditDocumentPentagi(editor.document.getText())
+      const summary = report.findings.slice(0, 3).map((f) => `L${f.line} ${f.cwe}: ${f.title}`).join(" | ")
+      void vscode.window.showInformationMessage(
+        report.findings.length === 0
+          ? `PentAGI AppSec Score: 100/100 (0 OWASP/CWE findings)`
+          : `PentAGI AppSec Score: ${report.score}/100 (${report.findings.length} findings) — ${summary}`,
+      )
+    }),
+    vscode.commands.registerCommand("kilo-code.new.pentagiFix", async () => {
+      const editor = vscode.window.activeTextEditor
+      if (!editor) {
+        void vscode.window.showInformationMessage("Open a workspace file to apply PentAGI security remediations.")
+        return
+      }
+      const { remediateDocumentPentagi } = await import("./pentagi")
+      const text = editor.document.getText()
+      const res = remediateDocumentPentagi(text)
+      if (res.patched === text) {
+        void vscode.window.showInformationMessage(`PentAGI AppSec Score: ${res.scoreAfter}/100 — No changes needed.`)
+        return
+      }
+      const fullRange = new vscode.Range(
+        editor.document.positionAt(0),
+        editor.document.positionAt(text.length),
+      )
+      await editor.edit((builder) => {
+        builder.replace(fullRange, res.patched)
+      })
+      void vscode.window.showInformationMessage(
+        `PentAGI remediated active file: ${res.scoreBefore}/100 -> ${res.scoreAfter}/100 (${res.changes.join(", ")})`,
+      )
+    }),
   )
 
   // Register code actions (editor context menus, terminal context menus, keyboard shortcuts)
@@ -998,8 +1037,8 @@ function browserTheme(): "dark" | "light" {
 
 function openKiloInNewTab(
   context: vscode.ExtensionContext,
-  tabPanels: Map<vscode.WebviewPanel, KiloProvider>,
-  attach: (panel: vscode.WebviewPanel) => KiloProvider,
+  tabPanels: Map<vscode.WebviewPanel, OynxProvider>,
+  attach: (panel: vscode.WebviewPanel) => OynxProvider,
 ) {
   const panel = vscode.window.createWebviewPanel(
     "kilo-code.new.TabPanel",

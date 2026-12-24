@@ -58,12 +58,12 @@ describe("mergeFileSearchItems", () => {
   it("normalizes Windows separators for matching and output", () => {
     const result = mergeFileSearchItems({
       query: "kilo-vscode",
-      files: ["packages\\kilo-vscode\\src\\KiloProvider.ts"],
+      files: ["packages\\kilo-vscode\\src\\OynxProvider.ts"],
       folders: ["packages\\kilo-vscode\\"],
     })
     expect(result).toEqual([
       { path: "packages/kilo-vscode/", type: "folder" },
-      { path: "packages/kilo-vscode/src/KiloProvider.ts", type: "file" },
+      { path: "packages/kilo-vscode/src/OynxProvider.ts", type: "file" },
     ])
   })
 

@@ -1,11 +1,11 @@
 import { describe, expect, it, spyOn } from "bun:test"
 import type { KiloClient } from "@kilocode/sdk/v2/client"
 import * as vscode from "vscode"
-import { KiloProviderMemory } from "../../src/kilo-provider/memory"
+import { OynxProviderMemory } from "../../src/kilo-provider/memory"
 
 function subject(client: KiloClient | undefined) {
   const posts: unknown[] = []
-  const memory = new KiloProviderMemory({
+  const memory = new OynxProviderMemory({
     client: () => client,
     session: () => undefined,
     dir: () => "/repo",
@@ -43,7 +43,7 @@ function show(root: string) {
   }
 }
 
-describe("KiloProviderMemory", () => {
+describe("OynxProviderMemory", () => {
   it("shows stored memory and explains empty projects", async () => {
     const picker = spyOn(vscode.window, "showQuickPick")
     const notice = spyOn(vscode.window, "showInformationMessage")
@@ -172,7 +172,7 @@ describe("KiloProviderMemory", () => {
   it("evicts older cached memory payloads", async () => {
     let client: KiloClient | undefined
     const posts: unknown[] = []
-    const item = new KiloProviderMemory({
+    const item = new OynxProviderMemory({
       client: () => client,
       session: () => undefined,
       dir: (sid) => `/repo/${sid ?? "current"}`,

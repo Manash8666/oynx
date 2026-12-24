@@ -18,7 +18,7 @@ export async function interceptMessage(
     ? await ctx.before(msg).catch((e) => (console.error("[Kilo New] interceptor error:", e), null))
     : msg
   if (next === null) {
-    // Permission messages are handled by KiloProvider, never by an interceptor.
+    // Permission messages are handled by OynxProvider, never by an interceptor.
     // A failed project route must release the webview's submitting state.
     if (msg.type === "permissionResponse" && typeof msg.permissionId === "string") {
       ctx.post({ type: "permissionError", permissionID: msg.permissionId })

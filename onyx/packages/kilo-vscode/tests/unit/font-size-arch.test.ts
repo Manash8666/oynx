@@ -24,7 +24,7 @@ const TARGETS = [
 ]
 
 const WATCHED_PROVIDERS = [
-  path.join(ROOT, "src/KiloProvider.ts"),
+  path.join(ROOT, "src/OynxProvider.ts"),
   path.join(ROOT, "src/diff/DiffViewerProvider.ts"),
   path.join(ROOT, "src/DiffVirtualProvider.ts"),
   path.join(ROOT, "src/MarketplacePanelProvider.ts"),

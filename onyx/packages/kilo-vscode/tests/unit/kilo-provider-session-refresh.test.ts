@@ -8,7 +8,7 @@ import {
 import { createSessionPageState } from "../../src/kilo-provider/session-page"
 
 // vscode mock is provided by the shared preload (tests/setup/vscode-mock.ts)
-const { KiloProvider } = await import("../../src/KiloProvider")
+const { OynxProvider } = await import("../../src/OynxProvider")
 
 type State = "connecting" | "connected" | "disconnected" | "error"
 
@@ -133,7 +133,7 @@ function createConnection(client: ReturnType<typeof createClient>) {
   }
 }
 
-describe("KiloProvider pending session refresh", () => {
+describe("OynxProvider pending session refresh", () => {
   it("syncs startup state without reading legacy credentials or exposing legacy actions", async () => {
     const client = createClient()
     const connection = createConnection(client)
@@ -149,7 +149,7 @@ describe("KiloProvider pending session refresh", () => {
         },
       },
     }
-    const provider = new KiloProvider({} as never, connection as never, ctx as never)
+    const provider = new OynxProvider({} as never, connection as never, ctx as never)
     const internal = provider as unknown as ProviderInternals
     const sent: unknown[] = []
     internal.connectionState = "connected"
@@ -179,7 +179,7 @@ describe("KiloProvider pending session refresh", () => {
     const connection = createConnection(client)
     await connection.connect()
     let active = "a"
-    const provider = new KiloProvider({} as never, connection as never, undefined, {
+    const provider = new OynxProvider({} as never, connection as never, undefined, {
       rootDirectory: () => `/repo/${active}`,
       projectQualifier: () => ({ projectId: active }),
     })
@@ -211,7 +211,7 @@ describe("KiloProvider pending session refresh", () => {
     const connection = createConnection(client)
     await connection.connect()
     let active = "a"
-    const provider = new KiloProvider({} as never, connection as never, undefined, {
+    const provider = new OynxProvider({} as never, connection as never, undefined, {
       rootDirectory: () => `/repo/${active}`,
       projectQualifier: () => ({ projectId: active }),
     })
@@ -480,7 +480,7 @@ describe("KiloProvider pending session refresh", () => {
   it("flushes deferred refresh in initializeConnection without relying on connected event callback", async () => {
     const client = createClient()
     const connection = createConnection(client)
-    const provider = new KiloProvider({} as never, connection as never)
+    const provider = new OynxProvider({} as never, connection as never)
     const internal = provider as unknown as ProviderInternals
 
     provider.setSessionDirectory("ses_1", "/worktree")
@@ -497,7 +497,7 @@ describe("KiloProvider pending session refresh", () => {
   it("does not post not-connected errors while still connecting", async () => {
     const client = createClient()
     const connection = createConnection(client)
-    const provider = new KiloProvider({} as never, connection as never)
+    const provider = new OynxProvider({} as never, connection as never)
     const internal = provider as unknown as ProviderInternals
     const sent: unknown[] = []
 
@@ -526,7 +526,7 @@ describe("KiloProvider pending session refresh", () => {
     client.kilocode.wakeups = async () => ({ data: [{ sessionID: "s1", pending: 2 }] })
     const connection = createConnection(client)
     await connection.connect()
-    const provider = new KiloProvider({} as never, connection as never)
+    const provider = new OynxProvider({} as never, connection as never)
     const internal = provider as unknown as ProviderInternals
     const sent: unknown[] = []
     internal.connectionState = "connected"
@@ -548,7 +548,7 @@ describe("KiloProvider pending session refresh", () => {
     const connection = createConnection(client)
     connection.getKnownDirectories = () => ["/repo", "/good"]
     await connection.connect()
-    const provider = new KiloProvider({} as never, connection as never)
+    const provider = new OynxProvider({} as never, connection as never)
     const internal = provider as unknown as ProviderInternals
     const sent: unknown[] = []
     internal.connectionState = "connected"
@@ -574,7 +574,7 @@ describe("KiloProvider pending session refresh", () => {
     client.kilocode.wakeups = () => pending.promise
     const connection = createConnection(client)
     await connection.connect()
-    const provider = new KiloProvider({} as never, connection as never)
+    const provider = new OynxProvider({} as never, connection as never)
     const internal = provider as unknown as ProviderInternals
     const sent: unknown[] = []
     internal.connectionState = "connected"

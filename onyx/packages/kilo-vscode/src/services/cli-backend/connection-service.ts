@@ -84,7 +84,7 @@ async function drainNetworkWaits(client: KiloClient, dir: string) {
 
 /**
  * Shared connection service that owns the single ServerManager, KiloClient (SDK), and SdkSSEAdapter.
- * Multiple KiloProvider instances subscribe to it for SSE events and state changes.
+ * Multiple OynxProvider instances subscribe to it for SSE events and state changes.
  */
 export class KiloConnectionService {
   readonly sandboxPreference: SandboxPreference
@@ -529,7 +529,7 @@ export class KiloConnectionService {
   }
 
   /**
-   * Subscribe to notification dismiss events broadcast from any KiloProvider. Returns unsubscribe function.
+   * Subscribe to notification dismiss events broadcast from any OynxProvider. Returns unsubscribe function.
    */
   onNotificationDismissed(listener: NotificationDismissListener): () => void {
     this.notificationDismissListeners.add(listener)
@@ -539,7 +539,7 @@ export class KiloConnectionService {
   }
 
   /**
-   * Broadcast a notification dismiss event to all subscribed KiloProvider instances.
+   * Broadcast a notification dismiss event to all subscribed OynxProvider instances.
    */
   notifyNotificationDismissed(notificationId: string): void {
     for (const listener of this.notificationDismissListeners) {
@@ -567,7 +567,7 @@ export class KiloConnectionService {
   }
 
   /**
-   * Subscribe to language change events broadcast from any KiloProvider. Returns unsubscribe function.
+   * Subscribe to language change events broadcast from any OynxProvider. Returns unsubscribe function.
    */
   onLanguageChanged(listener: LanguageChangeListener): () => void {
     this.languageChangeListeners.add(listener)
@@ -577,7 +577,7 @@ export class KiloConnectionService {
   }
 
   /**
-   * Broadcast a language change event to all subscribed KiloProvider instances.
+   * Broadcast a language change event to all subscribed OynxProvider instances.
    */
   notifyLanguageChanged(locale: string): void {
     for (const listener of this.languageChangeListeners) {
@@ -586,7 +586,7 @@ export class KiloConnectionService {
   }
 
   /**
-   * Subscribe to profile change events broadcast from any KiloProvider. Returns unsubscribe function.
+   * Subscribe to profile change events broadcast from any OynxProvider. Returns unsubscribe function.
    */
   onProfileChanged(listener: ProfileChangeListener): () => void {
     this.profileChangeListeners.add(listener)
@@ -596,7 +596,7 @@ export class KiloConnectionService {
   }
 
   /**
-   * Broadcast a profile change event to all subscribed KiloProvider instances.
+   * Broadcast a profile change event to all subscribed OynxProvider instances.
    */
   notifyProfileChanged(data: unknown): void {
     for (const listener of this.profileChangeListeners) {
@@ -605,7 +605,7 @@ export class KiloConnectionService {
   }
 
   /**
-   * Subscribe to favorites change events broadcast from any KiloProvider. Returns unsubscribe function.
+   * Subscribe to favorites change events broadcast from any OynxProvider. Returns unsubscribe function.
    */
   onFavoritesChanged(listener: FavoritesChangeListener): () => void {
     this.favoritesChangeListeners.add(listener)
@@ -615,7 +615,7 @@ export class KiloConnectionService {
   }
 
   /**
-   * Broadcast a favorites change event to all subscribed KiloProvider instances.
+   * Broadcast a favorites change event to all subscribed OynxProvider instances.
    */
   notifyFavoritesChanged(favorites: Array<{ providerID: string; modelID: string }>): void {
     for (const listener of this.favoritesChangeListeners) {
@@ -624,7 +624,7 @@ export class KiloConnectionService {
   }
 
   /**
-   * Subscribe to model-selector expand/collapse changes broadcast from any KiloProvider. Returns unsubscribe function.
+   * Subscribe to model-selector expand/collapse changes broadcast from any OynxProvider. Returns unsubscribe function.
    */
   onModelSelectorExpandedChanged(listener: ModelSelectorExpandedListener): () => void {
     this.modelSelectorExpandedListeners.add(listener)
@@ -634,7 +634,7 @@ export class KiloConnectionService {
   }
 
   /**
-   * Broadcast a model-selector expand/collapse change to all subscribed KiloProvider instances.
+   * Broadcast a model-selector expand/collapse change to all subscribed OynxProvider instances.
    */
   notifyModelSelectorExpandedChanged(value: boolean): void {
     for (const listener of this.modelSelectorExpandedListeners) {
@@ -656,7 +656,7 @@ export class KiloConnectionService {
 
   /**
    * Register a callback that returns workspace directories tracked by a
-   * KiloProvider (root + worktree dirs). Used by drainPendingPrompts() to
+   * OynxProvider (root + worktree dirs). Used by drainPendingPrompts() to
    * cover all active Instance directories across every provider.
    */
   registerDirectoryProvider(provider: DirectoryProvider): () => void {
@@ -674,7 +674,7 @@ export class KiloConnectionService {
 
   /**
    * Reject all pending permission requests and questions across every
-   * directory known to any currently-mounted KiloProvider.
+   * directory known to any currently-mounted OynxProvider.
    *
    * Must be called before operations that trigger Instance.disposeAll()
    * (e.g. config save) to prevent orphaned Promises from freezing

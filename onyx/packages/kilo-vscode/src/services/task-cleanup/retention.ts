@@ -145,7 +145,7 @@ export class RetentionService {
 
 let shared: RetentionService | undefined
 
-/** One trigger per extension host, shared by every KiloProvider instance. */
+/** One trigger per extension host, shared by every OynxProvider instance. */
 export function retention(connection: KiloConnectionService, context: vscode.ExtensionContext): RetentionService {
   return (shared ??= new RetentionService(connection, context))
 }

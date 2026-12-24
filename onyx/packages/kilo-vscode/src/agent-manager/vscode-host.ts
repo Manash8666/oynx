@@ -15,7 +15,7 @@ import { ProjectRouteService } from "./project/route"
 import { repoName, validateCloneUrl } from "./project/clone"
 import { samePath } from "./project/paths"
 import type { KiloConnectionService } from "../services/cli-backend"
-import { KiloProvider } from "../KiloProvider"
+import { OynxProvider } from "../OynxProvider"
 import { PLATFORM, SNAPSHOT_INITIALIZATION } from "./constants"
 import { keybindings, watchKeybindings } from "../kilo-provider/shortcut-context"
 import { DiffVirtualProvider } from "../DiffVirtualProvider"
@@ -128,7 +128,7 @@ export class VscodeHost implements Host {
       frameSrc: ["localhost", "127.0.0.1"].map((host) => `http://${host}:*`).join(" "),
     })
 
-    const provider = new KiloProvider(this.extensionUri, this.connectionService, this.context, {
+    const provider = new OynxProvider(this.extensionUri, this.connectionService, this.context, {
       tabTitle: (title) => {
         panel.title = title
       },

@@ -1,5 +1,5 @@
 /**
- * Permission handlers — extracted from KiloProvider.
+ * Permission handlers — extracted from OynxProvider.
  *
  * Manages permission responses (once/always/reject) and recovery of
  * pending permissions after SSE reconnections. No vscode dependency.
@@ -110,7 +110,7 @@ export async function handlePermissionResponse(
   const dir = ctx.getPermissionDirectory(permissionId) ?? (target ? ctx.getWorkspaceDirectory(target) : undefined)
   const claimed = ctx.isPermissionResponseClaimed?.(permissionId) ?? false
   if (!target || (!dir && !claimed) || (ctx.getPermissionSession?.(permissionId) && target !== sessionID)) {
-    console.error("[Kilo New] KiloProvider: Unknown permission route")
+    console.error("[Kilo New] OynxProvider: Unknown permission route")
     ctx.postMessage({ type: "permissionError", permissionID: permissionId })
     return
   }
@@ -143,7 +143,7 @@ export async function handlePermissionResponse(
         void fetchAndSendPendingPermissions(ctx)
         return { kind: "stale" }
       }
-      console.error("[Kilo New] KiloProvider: Failed to respond to permission:", error)
+      console.error("[Kilo New] OynxProvider: Failed to respond to permission:", error)
       return { kind: "error" }
     }
     ctx.clearPermissionDirectory(permissionId)
@@ -151,7 +151,7 @@ export async function handlePermissionResponse(
   }
 
   const result = await run(permissionId, target, action).catch((error: unknown) => {
-    console.error("[Kilo New] KiloProvider: Failed to process permission response:", error)
+    console.error("[Kilo New] OynxProvider: Failed to process permission response:", error)
     return { kind: "error" } as const
   })
   if (result.kind === "error") {
@@ -195,7 +195,7 @@ export async function fetchAndSendPendingPermissions(ctx: PermissionContext): Pr
             (result) => result.data,
           )
         } catch (error) {
-          console.error(`[Kilo New] KiloProvider: Failed to fetch pending permissions for ${dir}:`, error)
+          console.error(`[Kilo New] OynxProvider: Failed to fetch pending permissions for ${dir}:`, error)
           continue
         }
         valid.add(dir)
@@ -229,6 +229,6 @@ export async function fetchAndSendPendingPermissions(ctx: PermissionContext): Pr
       return
     }
   } catch (error) {
-    console.error("[Kilo New] KiloProvider: Failed to fetch pending permissions:", error)
+    console.error("[Kilo New] OynxProvider: Failed to fetch pending permissions:", error)
   }
 }

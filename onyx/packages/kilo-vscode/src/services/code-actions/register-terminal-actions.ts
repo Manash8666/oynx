@@ -1,12 +1,12 @@
 import * as vscode from "vscode"
-import type { KiloProvider } from "../../KiloProvider"
+import type { OynxProvider } from "../../OynxProvider"
 import type { AgentManagerProvider } from "../../agent-manager/AgentManagerProvider"
 import { createPrompt } from "./support-prompt"
 import { getTerminalContents } from "../terminal/context"
 
 export function registerTerminalActions(
   context: vscode.ExtensionContext,
-  provider: KiloProvider,
+  provider: OynxProvider,
   agentManager?: AgentManagerProvider,
 ): void {
   const target = () => (agentManager?.isActive() ? agentManager : provider)

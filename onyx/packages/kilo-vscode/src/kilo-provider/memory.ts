@@ -11,7 +11,7 @@ const CACHE_LIMIT = 8
 const STORED_LIMIT = 16
 const NO_PROJECT = "No active project for memory. Open a file in the target folder to manage its memory."
 
-export type KiloProviderMemoryMessage = {
+export type OynxProviderMemoryMessage = {
   operation: MemoryOperation
   sessionID?: string
   mode?: "status" | "on" | "off"
@@ -23,7 +23,7 @@ export type KiloProviderMemoryMessage = {
   section?: string
 }
 
-export type KiloProviderMemoryInput = {
+export type OynxProviderMemoryInput = {
   client(): KiloClient | undefined
   session(): Session | undefined
   /** Project directory for memory operations, or undefined when project scope is disabled. */
@@ -62,7 +62,7 @@ function stored(text: string) {
     })
 }
 
-function request(input: Record<string, unknown>): { value: KiloProviderMemoryMessage } | { error: string } {
+function request(input: Record<string, unknown>): { value: OynxProviderMemoryMessage } | { error: string } {
   const op = operation(input.operation)
   if (!op) return { error: "Unknown memory operation" }
   const source = file(input.file)
@@ -82,11 +82,11 @@ function request(input: Record<string, unknown>): { value: KiloProviderMemoryMes
   }
 }
 
-export class KiloProviderMemory {
+export class OynxProviderMemory {
   private readonly cached = new Map<string, unknown>()
   private tail = Promise.resolve()
 
-  constructor(private readonly input: KiloProviderMemoryInput) {}
+  constructor(private readonly input: OynxProviderMemoryInput) {}
 
   private cache(dir: string, msg: unknown) {
     this.cached.delete(dir)
@@ -181,7 +181,7 @@ export class KiloProviderMemory {
       this.cache(directory, msg)
       this.input.post(msg)
     } catch (err) {
-      console.error("[Kilo New] KiloProvider: Failed to fetch memory:", err)
+      console.error("[Kilo New] OynxProvider: Failed to fetch memory:", err)
       this.input.post({
         type: "memoryLoaded",
         sessionID,
@@ -273,7 +273,7 @@ export class KiloProviderMemory {
         matchOnDetail: true,
       })
     } catch (err) {
-      console.error("[Kilo New] KiloProvider: Failed to show memory:", err)
+      console.error("[Kilo New] OynxProvider: Failed to show memory:", err)
       this.input.post({
         type: "memoryLoaded",
         sessionID,
@@ -282,7 +282,7 @@ export class KiloProviderMemory {
     }
   }
 
-  run(message: KiloProviderMemoryMessage): Promise<boolean> {
+  run(message: OynxProviderMemoryMessage): Promise<boolean> {
     return this.serial(() => this.execute(message))
   }
 
@@ -306,7 +306,7 @@ export class KiloProviderMemory {
     })
   }
 
-  private async execute(message: KiloProviderMemoryMessage): Promise<boolean> {
+  private async execute(message: OynxProviderMemoryMessage): Promise<boolean> {
     const client = this.input.client()
     if (!client) {
       this.input.post({
@@ -376,7 +376,7 @@ export class KiloProviderMemory {
       }
       return true
     } catch (err) {
-      console.error("[Kilo New] KiloProvider: Failed memory operation:", err)
+      console.error("[Kilo New] OynxProvider: Failed memory operation:", err)
       this.input.post({
         type: "memoryOperationResult",
         operation: message.operation,
@@ -388,7 +388,7 @@ export class KiloProviderMemory {
     }
   }
 
-  private async action(api: MemoryApi, directory: string, message: KiloProviderMemoryMessage) {
+  private async action(api: MemoryApi, directory: string, message: OynxProviderMemoryMessage) {
     const op = message.operation
     if (op === "enable") return (await api.enable({ directory }, { throwOnError: true })).data
     if (op === "status") return (await api.status({ directory }, { throwOnError: true })).data
@@ -402,7 +402,7 @@ export class KiloProviderMemory {
     return this.forget(api, directory, message)
   }
 
-  private async remember(api: MemoryApi, directory: string, message: KiloProviderMemoryMessage) {
+  private async remember(api: MemoryApi, directory: string, message: OynxProviderMemoryMessage) {
     const text = message.text?.trim()
     if (!text) throw new Error("Memory text is required")
     return (
@@ -420,7 +420,7 @@ export class KiloProviderMemory {
     ).data
   }
 
-  private async correct(api: MemoryApi, directory: string, message: KiloProviderMemoryMessage) {
+  private async correct(api: MemoryApi, directory: string, message: OynxProviderMemoryMessage) {
     const text = message.text?.trim()
     if (!text) throw new Error("Correction text is required")
     return (
@@ -436,7 +436,7 @@ export class KiloProviderMemory {
     ).data
   }
 
-  private async forget(api: MemoryApi, directory: string, message: KiloProviderMemoryMessage) {
+  private async forget(api: MemoryApi, directory: string, message: OynxProviderMemoryMessage) {
     const query = message.query?.trim()
     if (!query) throw new Error("Forget query is required")
     return (await api.forget({ directory, query, sessionID: message.sessionID }, { throwOnError: true })).data
@@ -449,12 +449,12 @@ export class KiloProviderMemory {
     return status
   }
 
-  private async purge(api: MemoryApi, directory: string, message: KiloProviderMemoryMessage) {
+  private async purge(api: MemoryApi, directory: string, message: OynxProviderMemoryMessage) {
     if (message.confirm !== true) throw new Error("Memory purge requires confirmation")
     return (await api.purge({ directory, confirm: true }, { throwOnError: true })).data
   }
 
-  private async auto(api: MemoryApi, directory: string, message: KiloProviderMemoryMessage) {
+  private async auto(api: MemoryApi, directory: string, message: OynxProviderMemoryMessage) {
     if (message.mode === "status") return (await retry(() => api.status({ directory }, { throwOnError: true }))).data
     if (message.mode === "on" || message.mode === "off") {
       return (await api.configure({ directory, autoConsolidate: message.mode === "on" }, { throwOnError: true })).data
