@@ -1,19 +1,41 @@
-import { createEffect, createMemo, createSignal, For, Match, Show, Switch, type Component, type JSX } from "solid-js"
+import {
+  createEffect,
+  createMemo,
+  createSignal,
+  createUniqueId,
+  For,
+  Match,
+  Show,
+  Switch,
+  type Component,
+  type JSX,
+} from "solid-js"
+import { Dynamic } from "solid-js/web"
 import stripAnsi from "strip-ansi"
+import { checksum } from "@opencode-ai/core/util/encode"
 import { getFilename } from "@opencode-ai/core/util/path"
+import { TextShimmer } from "@opencode-ai/ui/text-shimmer"
 import type { QuestionAnswer, QuestionInfo, Todo } from "@kilocode/sdk/v2"
 import { useData } from "../../context"
 import { useDialog } from "../../context/dialog"
 import { useFileComponent } from "../../context/file"
 import { useI18n } from "../../context/i18n"
+import { Accordion } from "../accordion"
+import { AgentAvatar, taskStatus } from "../agent-avatar"
 import { BasicTool, useToolApprovalLine } from "../basic-tool"
 import { Card } from "../card"
+import { ChartTool } from "../chart"
+import { DiffChanges } from "../diff-changes"
 import { FileIcon } from "../file-icon"
 import { Icon } from "../icon"
 import { ImagePreview } from "../image-preview"
 import { Markdown } from "../markdown"
+import type { ToolProps } from "../message-part"
 import { normalize } from "../session-diff"
 import { ShellRollingResults } from "../shell-rolling-results"
+import { StickyAccordionHeader } from "../sticky-accordion-header"
+import { useToolApproval } from "../tool-approval"
+import { readToolOpen, toolOpenKey } from "../tool-open-state"
 import { busy, createThrottledValue, TEXT_RENDER_THROTTLE_MS } from "../tool-utils"
 import { Tooltip } from "../tooltip"
 import { BashHighlightedOutput } from "./bash-output"
@@ -33,6 +55,7 @@ import {
 } from "./tool-primitives"
 import type { TodoItem, TodoView } from "./types"
 import {
+  agentTitle,
   getDiagnostics,
   processCarriageReturns,
   relativizeProjectPath,
@@ -41,7 +64,7 @@ import {
 } from "./utils"
 
 export interface BuiltinToolRegistryLike {
-  register(input: { name: string; render?: Component<any> }): void
+  register(input: { name: string; render?: Component<ToolProps> }): void
 }
 
 export interface BuiltinToolRendererDeps {
@@ -1137,7 +1160,6 @@ export function registerBuiltinToolRenderers(deps: BuiltinToolRendererDeps) {
     },
   })
 
-  import { ChartTool } from "./chart"
   ToolRegistry.register({
     name: "chart",
     render: ChartTool,
