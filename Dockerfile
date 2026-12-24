@@ -55,7 +55,7 @@ COPY src ./src
 COPY scripts ./scripts
 COPY onyx/packages/core ./onyx/packages/core
 COPY onyx/packages/llm ./onyx/packages/llm
-COPY onyx/packages/kilo-indexing ./onyx/packages/kilo-indexing
+COPY onyx/packages/oynx-indexing ./onyx/packages/oynx-indexing
 
 RUN useradd --create-home --shell /bin/bash onyx \
   && chown -R onyx:onyx /workspace

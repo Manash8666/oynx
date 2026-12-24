@@ -268,7 +268,7 @@ test("product-surface reviewers come from ranked commits that have write access"
   assert.deepEqual(result.reviewers, ["bob", "carl"])
   assert.deepEqual(result.sourcePrefixes, surfaceSourcePrefixes("gateway", map))
   assert.ok(seen.some((p) => p === "/repos/acme/kilo/commits?path=packages%2Foynx-gateway%2F&per_page=100"))
-  assert.match(result.note, /packages\/kilo-gateway\//)
+  assert.match(result.note, /packages\/oynx-gateway\//)
   assert.match(result.note, /half-life 180 days/)
   assert.match(result.note, /write/)
 })
