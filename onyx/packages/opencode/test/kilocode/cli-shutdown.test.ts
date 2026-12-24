@@ -16,7 +16,7 @@ mock.module("@opencode-ai/core/installation/version", () => ({
   InstallationVersion: "test",
 }))
 
-mock.module("@kilocode/kilo-telemetry", () => ({
+mock.module("@oynx/telemetry", () => ({
   Telemetry: {
     async init() {
       calls.push("telemetry:init")

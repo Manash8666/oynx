@@ -13,6 +13,7 @@ import {
   DevAliasCommand,
   DevSetupCommand,
   KiloConsoleCommand,
+  PentagiCommand,
   ProfileCommand,
   PtySmokeCommand,
   RemoteCommand,
@@ -55,6 +56,7 @@ export namespace KiloCli {
       .command(ConfigCLICommand)
       .command(WorktreeCommand)
       .command(UnslopCommand)
+      .command(PentagiCommand)
     if (process.env.KILO_PTY_SMOKE === "1") cli.command(PtySmokeCommand)
     if (InstallationBuildKind !== "release") cli.command(DevSetupCommand).command(DevAliasCommand)
     // Safe self-reference: `cli` is a typed parameter and yargs `.command()` returns the same
@@ -97,7 +99,7 @@ export namespace KiloCli {
       : await app!.AppRuntime.runPromise((await import("@/config/config")).Config.Service.use((c) => c.getGlobal()))
 
     const { Global } = await import("@opencode-ai/core/global")
-    const { Telemetry } = await import("@kilocode/kilo-telemetry")
+    const { Telemetry } = await import("@oynx/telemetry")
     await Telemetry.init({
       dataPath: Global.Path.data,
       version: InstallationVersion,
@@ -138,7 +140,7 @@ export namespace KiloCli {
   // Runs from the `finally` block on every exit path.
   export async function shutdown(): Promise<void> {
     if (info) return
-    const { Telemetry } = await import("@kilocode/kilo-telemetry")
+    const { Telemetry } = await import("@oynx/telemetry")
     const code = typeof process.exitCode === "number" ? process.exitCode : undefined
     Telemetry.trackCliExit(code)
     const { SessionExport } = await import("@/kilocode/session-export")

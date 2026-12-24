@@ -4,7 +4,7 @@ import { Effect, Layer, Record, Result, Schema, Context } from "effect"
 import { NonNegativeInt } from "@opencode-ai/core/schema"
 import { Global } from "@opencode-ai/core/global"
 import { FSUtil } from "@opencode-ai/core/fs-util"
-import { Telemetry } from "@kilocode/kilo-telemetry" // onyx_change
+import { Telemetry } from "@oynx/telemetry" // onyx_change
 
 export const OAUTH_DUMMY_KEY = "kilo-oauth-dummy-key" // onyx_change
 

@@ -137,7 +137,7 @@ test("unmatched doc and source paths fall to other", () => {
   assert.equal(surfaceForDoc("packages/kilo-docs/pages/never-seen/new.md", map), OTHER)
   assert.equal(surfaceForDoc("packages/kilo-docs/pages/index.tsx", map), OTHER)
   assert.equal(surfaceForDoc("docs/jetbrains-vscode-settings-parity.md", map), OTHER)
-  assert.equal(surfaceForSource("packages/kilo-telemetry/src/index.ts", map), OTHER)
+  assert.equal(surfaceForSource("packages/oynx-telemetry/src/index.ts", map), OTHER)
   assert.equal(surfaceForDoc("README.md", map), OTHER)
 
   assert.ok(otherDocPrefixes(map).includes("packages/kilo-docs/pages/community/"))

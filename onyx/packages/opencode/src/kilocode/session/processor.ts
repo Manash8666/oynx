@@ -1,5 +1,5 @@
 // onyx_change - new file
-import { Telemetry, type ReviewCommand } from "@kilocode/kilo-telemetry"
+import { Telemetry, type ReviewCommand } from "@oynx/telemetry"
 import { SessionNetwork } from "@/session/network"
 import type { SessionID } from "@/session/schema"
 import type { SessionStatus } from "@/session/status"

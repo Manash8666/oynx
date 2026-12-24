@@ -2,7 +2,7 @@ import { createRequire } from "node:module"
 import fs from "node:fs/promises"
 import path from "node:path"
 
-const require = createRequire(path.resolve(import.meta.dirname, "../../../kilo-sandbox/package.json"))
+const require = createRequire(path.resolve(import.meta.dirname, "../../../oynx-sandbox/package.json"))
 
 export namespace KiloSandboxNetwork {
   export const relay = "kilo-sandbox-network-relay.js"
@@ -10,7 +10,7 @@ export namespace KiloSandboxNetwork {
 
   export async function bundle() {
     const result = await Bun.build({
-      entrypoints: ["../kilo-sandbox/src/kilo-sandbox-network-relay.ts"],
+      entrypoints: ["../oynx-sandbox/src/kilo-sandbox-network-relay.ts"],
       target: "bun",
       format: "esm",
       minify: true,

@@ -1,10 +1,18 @@
-import { describe, test, expect, spyOn } from "bun:test"
+import { describe, test, expect, spyOn, beforeAll, afterAll } from "bun:test"
 import { Client } from "../client.js"
 import { Telemetry } from "../telemetry.js"
 
 const timeout = "Timeout while shutting down PostHog. Some events may not have been sent."
 
 describe("Telemetry.shutdown timeout (#9788)", () => {
+  const previousKey = process.env.POSTHOG_API_KEY
+  beforeAll(() => {
+    process.env.POSTHOG_API_KEY = "test-posthog-key"
+  })
+  afterAll(() => {
+    if (previousKey === undefined) delete process.env.POSTHOG_API_KEY
+    else process.env.POSTHOG_API_KEY = previousKey
+  })
   test("passes timeoutMs through to PostHog.shutdown and skips unbounded explicit flush()", async () => {
     // Reproduces the CLI exit hang reported in #9788: when the PostHog endpoint
     // is unreachable (offline, firewall, DNS adblock resolving the host to

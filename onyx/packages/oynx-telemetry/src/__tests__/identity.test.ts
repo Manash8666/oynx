@@ -23,7 +23,7 @@ let dir: string
 
 beforeEach(() => {
   profileCalls = 0
-  dir = mkdtempSync(path.join(tmpdir(), "kilo-telemetry-identity-"))
+  dir = mkdtempSync(path.join(tmpdir(), "oynx-telemetry-identity-"))
   Identity.reset()
   Identity.setDataPath(dir)
 })

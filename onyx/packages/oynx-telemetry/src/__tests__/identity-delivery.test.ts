@@ -24,6 +24,7 @@ async function run(env: Record<string, string> = {}) {
     env: {
       ...process.env,
       KILO_TELEMETRY_LEVEL: "all",
+      POSTHOG_API_KEY: "test-posthog-key",
       KILO_APP_NAME: "kilo-cli",
       KILO_APP_VERSION: "",
       KILO_MACHINE_ID: "",

@@ -10,7 +10,7 @@ import { Array as Arr, Effect, Layer, Record, Result, Context, Schema } from "ef
 import { errorMessage } from "@/util/error" // onyx_change
 
 // onyx_change start
-import { Telemetry } from "@kilocode/kilo-telemetry"
+import { Telemetry } from "@oynx/telemetry"
 import { ModelCache } from "./model-cache"
 // onyx_change end
 

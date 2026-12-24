@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@kilocode/sandbox",
+  "name": "@oynx/sandbox",
   "version": "7.8.22",
   "type": "module",
   "license": "MIT",

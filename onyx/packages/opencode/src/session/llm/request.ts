@@ -24,7 +24,7 @@ import {
   HEADER_MACHINEID,
   HEADER_TASKID,
 } from "@kilocode/kilo-gateway"
-import { Identity } from "@kilocode/kilo-telemetry"
+import { Identity } from "@oynx/telemetry"
 import { KiloSession } from "@/kilocode/session"
 import { stripInternalOptions } from "@/kilocode/agent/options"
 import { KilocodeSystemPrompt } from "@/kilocode/system-prompt"

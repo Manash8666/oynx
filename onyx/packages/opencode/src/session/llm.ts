@@ -38,7 +38,7 @@ import { KiloCustomRouter } from "@/kilocode/auto-routing/router"
 import { openaiMessages, openaiTools } from "@/kilocode/auto-routing/messages"
 import { organization, token } from "@/kilocode/provider/catalog"
 import { KiloRoutedModel } from "@/kilocode/session/routed-model"
-import { Identity } from "@kilocode/kilo-telemetry"
+import { Identity } from "@oynx/telemetry"
 // onyx_change end
 import { EffectBridge } from "@/effect/bridge"
 import { RuntimeFlags } from "@/effect/runtime-flags"

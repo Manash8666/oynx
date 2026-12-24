@@ -34,7 +34,7 @@ const kiloVscodeDir = join(import.meta.dir, "..")
 const packagesDir = join(kiloVscodeDir, "..")
 const repoDir = join(packagesDir, "..")
 const opencodeDir = join(packagesDir, "opencode")
-const sandboxDir = join(packagesDir, "kilo-sandbox")
+const sandboxDir = join(packagesDir, "oynx-sandbox")
 const rootFile = join(repoDir, "package.json")
 
 const targetBinDir = join(kiloVscodeDir, "bin")

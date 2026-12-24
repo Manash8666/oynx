@@ -7,8 +7,8 @@ import os from "node:os"
 import path from "node:path"
 import { Effect, Stream } from "effect"
 import { ChildProcess, ChildProcessSpawner } from "effect/unstable/process"
-import { backendSupport, run, type Profile } from "@kilocode/sandbox"
-import { CurrentProxyFactory, startProxy, type ProxyFactory } from "@kilocode/sandbox"
+import { backendSupport, run, type Profile } from "@oynx/sandbox"
+import { CurrentProxyFactory, startProxy, type ProxyFactory } from "@oynx/sandbox"
 import { CrossSpawnSpawner } from "@opencode-ai/core/cross-spawn-spawner"
 import { AppNodeBuilder } from "@opencode-ai/core/effect/app-node-builder"
 
@@ -832,7 +832,7 @@ linux("rejects a Bubblewrap helper inside a writable root", async () => {
   const script = [
     'import { Effect } from "effect"',
     'import { ChildProcess, ChildProcessSpawner } from "effect/unstable/process"',
-    'import { backendSupport, run } from "@kilocode/sandbox"',
+    'import { backendSupport, run } from "@oynx/sandbox"',
     'import { CrossSpawnSpawner } from "@opencode-ai/core/cross-spawn-spawner"',
     "if (!backendSupport().available) process.exit(2)",
     `const profile = { filesystem: { allowWrite: [{ path: ${JSON.stringify(root.project)}, kind: "subtree" }], denyWrite: [], denyNames: [] }, network: { mode: "allow", allowedHosts: [] }, environment: { deny: [], set: {} } }`,
@@ -871,7 +871,7 @@ linux("reports network namespace support separately and fails deny mode closed",
   const script = [
     'import { Effect } from "effect"',
     'import { ChildProcess, ChildProcessSpawner } from "effect/unstable/process"',
-    'import { backendSupport, run } from "@kilocode/sandbox"',
+    'import { backendSupport, run } from "@oynx/sandbox"',
     'import { CrossSpawnSpawner } from "@opencode-ai/core/cross-spawn-spawner"',
     'const allow = backendSupport({ mode: "allow", allowedHosts: [] })',
     'const deny = backendSupport({ mode: "deny", allowedHosts: [] })',
@@ -898,7 +898,7 @@ linux("fails closed when Bubblewrap is unavailable", () => {
   const script = [
     'import { Effect } from "effect"',
     'import { ChildProcess, ChildProcessSpawner } from "effect/unstable/process"',
-    'import { backendSupport, run } from "@kilocode/sandbox"',
+    'import { backendSupport, run } from "@oynx/sandbox"',
     'import { CrossSpawnSpawner } from "@opencode-ai/core/cross-spawn-spawner"',
     "if (backendSupport().available) process.exit(2)",
     'const profile = { filesystem: { allowWrite: [], denyWrite: [], denyNames: [] }, network: { mode: "allow", allowedHosts: [] }, environment: { deny: [], set: {} } }',

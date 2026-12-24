@@ -5,7 +5,7 @@ import { InvalidGrantError } from "@modelcontextprotocol/sdk/server/auth/errors.
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js"
 import { ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js"
 import { LayerNode } from "@opencode-ai/core/effect/layer-node"
-import { Telemetry, type McpAuthCompletedProperties, type McpAuthStartedProperties } from "@kilocode/kilo-telemetry"
+import { Telemetry, type McpAuthCompletedProperties, type McpAuthStartedProperties } from "@oynx/telemetry"
 import { Cause, Deferred, Effect, Exit, Fiber, Layer } from "effect"
 import { Config } from "../../../src/config/config"
 import { EventV2Bridge } from "../../../src/event-v2-bridge"

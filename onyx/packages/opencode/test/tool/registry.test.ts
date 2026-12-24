@@ -18,7 +18,7 @@ import { ToolJsonSchema } from "@/tool/json-schema"
 import { MessageID, SessionID } from "@/session/schema"
 import { RuntimeFlags } from "@/effect/runtime-flags"
 import * as SandboxNetwork from "@/kilocode/sandbox/network" // onyx_change
-import { run as runSandbox, type Profile } from "@kilocode/sandbox" // onyx_change
+import { run as runSandbox, type Profile } from "@oynx/sandbox" // onyx_change
 import { ProviderV2 } from "@opencode-ai/core/provider"
 import { ModelV2 } from "@opencode-ai/core/model"
 import { MCP } from "@/mcp"

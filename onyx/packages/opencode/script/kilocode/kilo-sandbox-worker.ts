@@ -7,7 +7,7 @@ export namespace KiloSandboxWorker {
 
   export async function bundle() {
     const result = await Bun.build({
-      entrypoints: ["../kilo-sandbox/src/kilo-sandbox-mutation-worker.ts"],
+      entrypoints: ["../oynx-sandbox/src/kilo-sandbox-mutation-worker.ts"],
       target: "bun",
       format: "esm",
       minify: true,

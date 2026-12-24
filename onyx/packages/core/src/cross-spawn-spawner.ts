@@ -1,7 +1,7 @@
 import type * as Arr from "effect/Array"
 import { NodeFileSystem, NodeSink, NodeStream } from "@effect/platform-node"
 import * as NodePath from "@effect/platform-node/NodePath"
-import { prepareCommand as prepareSandbox } from "@kilocode/sandbox" // onyx_change
+import { prepareCommand as prepareSandbox } from "@oynx/sandbox" // onyx_change
 import { tap as tapStdio, tapped } from "./kilocode/stdio-tap" // onyx_change - Bun drops buffered stdio on close
 import * as SpawnExit from "./kilocode/spawn-exit" // onyx_change
 import * as SpawnValidation from "./kilocode/spawn-validation" // onyx_change

@@ -9,7 +9,7 @@
 // A server is identified only when its effective config matches a public marketplace method.
 
 import { Cause, Context, Effect, Exit } from "effect"
-import { Telemetry, type McpAuthCompletedProperties } from "@kilocode/kilo-telemetry"
+import { Telemetry, type McpAuthCompletedProperties } from "@oynx/telemetry"
 import * as Log from "@opencode-ai/core/util/log"
 import { fetchMcps } from "../marketplace/api"
 import { buildMcpEntry } from "../marketplace/mcp-entry"

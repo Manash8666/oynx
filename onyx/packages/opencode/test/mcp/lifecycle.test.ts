@@ -17,7 +17,7 @@ import { LayerNode } from "@opencode-ai/core/effect/layer-node"
 import { Cause, Effect, Exit } from "effect"
 import type { MCP as MCPNS } from "../../src/mcp/index"
 import * as SandboxNetwork from "../../src/kilocode/sandbox/network" // onyx_change
-import { run as runSandbox, type Profile } from "@kilocode/sandbox" // onyx_change
+import { run as runSandbox, type Profile } from "@oynx/sandbox" // onyx_change
 import { MCP } from "../../src/mcp/index"
 import { McpOAuthCallback } from "../../src/mcp/oauth-callback"
 import { TestInstance } from "../fixture/fixture"
