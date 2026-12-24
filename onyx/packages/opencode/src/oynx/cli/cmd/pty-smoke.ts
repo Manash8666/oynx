@@ -1,3 +1,4 @@
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import { cmd } from "@/cli/cmd/cmd"
 import { mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises"
 import os from "node:os"
@@ -52,7 +53,7 @@ export async function render(file: string, args: string[] = ["--pure"], timeout 
     KILO_PURE: "1",
     // A release binary logs at INFO, which is too coarse to locate a startup stall.
     // KiloLog.init reads this, so the log tail attached on failure shows every step.
-    KILO_LOG_LEVEL: process.env.KILO_PTY_SMOKE_LOG_LEVEL ?? "DEBUG",
+    KILO_LOG_LEVEL: readOynxEnv("OYNX_PTY_SMOKE_LOG_LEVEL", "KILO_PTY_SMOKE_LOG_LEVEL") ?? "DEBUG",
     // Must stay below IDLE_LIMIT so an unanswered worker call is reported in the log tail
     // instead of being cut off by the silence watchdog.
     KILO_RPC_HANDSHAKE_TIMEOUT: "8000",
@@ -72,7 +73,7 @@ export async function render(file: string, args: string[] = ["--pure"], timeout 
     TEMP: dir,
   })
 
-  const keep = process.env.KILO_PTY_SMOKE_KEEP === "1"
+  const keep = readOynxEnv("OYNX_PTY_SMOKE_KEEP", "KILO_PTY_SMOKE_KEEP") === "1"
   try {
     const cwd = path.join(dir, "project")
     await mkdir(cwd)
@@ -192,7 +193,7 @@ export const PtySmokeCommand = cmd({
   command: "__pty-smoke",
   describe: false,
   async handler() {
-    if (process.env.KILO_PTY_SMOKE !== "1") throw new Error("PTY smoke command is release-only")
+    if (readOynxEnv("OYNX_PTY_SMOKE", "KILO_PTY_SMOKE") !== "1") throw new Error("PTY smoke command is release-only")
     const { PtySmoke } = await import("@opencode-ai/core/oynx/pty/smoke")
     await PtySmoke.smoke()
     await render(process.execPath)

@@ -1,4 +1,5 @@
-const enabled = process.env.KILO_ACP_PROFILE === "1"
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
+const enabled = readOynxEnv("OYNX_ACP_PROFILE", "KILO_ACP_PROFILE") === "1"
 const started = performance.now()
 
 export function mark(name: string, fields?: Record<string, string | number | boolean | undefined>) {

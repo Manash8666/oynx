@@ -1,3 +1,4 @@
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import { getAuthOrgId, type OrgSource, type OrgState } from "./org-sources"
 export type { OrgState } from "./org-sources"
 
@@ -36,7 +37,7 @@ export function resetEligibility(): void {
 }
 
 export async function getActiveOrg(): Promise<OrgState> {
-  const env = process.env.KILO_ORG_ID?.trim()
+  const env = readOynxEnv("OYNX_ORG_ID", "KILO_ORG_ID")?.trim()
   if (env) return { type: "org", id: env }
   try {
     return await source()

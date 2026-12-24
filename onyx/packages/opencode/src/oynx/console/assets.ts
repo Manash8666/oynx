@@ -1,3 +1,4 @@
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import path from "path"
 import { existsSync } from "fs"
 import { readFile, stat } from "fs/promises"
@@ -35,7 +36,7 @@ export namespace ConsoleAssets {
   }
 
   async function dir() {
-    const override = process.env.KILO_CONSOLE_ASSET_DIR
+    const override = readOynxEnv("OYNX_CONSOLE_ASSET_DIR", "KILO_CONSOLE_ASSET_DIR")
     if (override && (await ready(override, false))) return override
 
     const copied = path.join(path.dirname(process.execPath), "console")

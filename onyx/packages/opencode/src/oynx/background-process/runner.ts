@@ -1,3 +1,4 @@
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import { KiloPtySelfCommand } from "@/oynx/pty/self-command"
 import { Filesystem } from "@/util/filesystem"
 import { Process } from "@/util/process"
@@ -270,7 +271,7 @@ export namespace BackgroundProcessRunner {
     let confirmation: number | undefined
     let warned = 0
     let walks = 0
-    const id = process.env.KILO_BACKGROUND_PROCESS_ID ?? input.token
+    const id = readOynxEnv("OYNX_BACKGROUND_PROCESS_ID", "KILO_BACKGROUND_PROCESS_ID") ?? input.token
     let seen = new Map<number, string>()
     void done.then(
       (value) => {

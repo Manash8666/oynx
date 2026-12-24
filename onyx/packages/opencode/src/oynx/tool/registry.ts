@@ -1,3 +1,4 @@
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import { RecallTool } from "../../tool/recall"
 import { GoalReportTool, GoalTool } from "../session/goal/tool"
 import { AgentManagerModelsTool } from "./agent-manager-models"
@@ -426,8 +427,8 @@ export namespace KiloToolRegistry {
     const memoryEnabled = yield* memoryToolsEnabled({ ctx })
     const browser = tools.some((tool) => tool.id === "browser_open")
       ? yield* Effect.gen(function* () {
-          const base = process.env.KILO_BROWSER_BROKER_URL
-          const token = process.env.KILO_BROWSER_BROKER_TOKEN
+          const base = readOynxEnv("OYNX_BROWSER_BROKER_URL", "KILO_BROWSER_BROKER_URL")
+          const token = readOynxEnv("OYNX_BROWSER_BROKER_TOKEN", "KILO_BROWSER_BROKER_TOKEN")
           if (!base || !token || !URL.canParse(base)) return false
           return yield* Network.available(new URL(base), token)
         })

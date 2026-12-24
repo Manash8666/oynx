@@ -11,6 +11,7 @@
 //
 // Lazy-initialized: the first call to trace() decides whether tracing is
 // active based on the env var, and subsequent calls return the cached result.
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import fs from "fs"
 import path from "path"
 import { Global } from "@opencode-ai/core/global"
@@ -55,7 +56,7 @@ export function trace(): Trace | undefined {
     return state || undefined
   }
 
-  if (!process.env.KILO_DIRECT_TRACE) {
+  if (!readOynxEnv("OYNX_DIRECT_TRACE", "KILO_DIRECT_TRACE")) {
     state = false
     return undefined
   }

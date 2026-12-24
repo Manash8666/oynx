@@ -1,4 +1,5 @@
 import * as vscode from "vscode"
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 
 const CHANNEL_NAME = "Onyx · Next Edit"
 
@@ -12,7 +13,7 @@ function getChannel(): vscode.OutputChannel {
 function debugEnabled(): boolean {
   // Toggled via env only — deliberately not a VSCode setting, to avoid adding
   // new autocomplete config (config is migrating to the backend).
-  return process.env.KILO_NES_DEBUG === "1"
+  return readOynxEnv("OYNX_NES_DEBUG", "KILO_NES_DEBUG") === "1"
 }
 
 /**

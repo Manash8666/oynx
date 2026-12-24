@@ -1,3 +1,4 @@
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import os from "os"
 import path from "path"
 import { unique } from "remeda"
@@ -170,7 +171,7 @@ export namespace KilocodeConfigSources {
 
   function envContentSources(): Pending[] {
     const sources: Pending[] = []
-    if (process.env.KILO_CONFIG_CONTENT) {
+    if (readOynxEnv("OYNX_CONFIG_CONTENT", "KILO_CONFIG_CONTENT")) {
       sources.push({
         kind: "env-content",
         scope: "env",
@@ -275,8 +276,8 @@ export namespace KilocodeConfigSources {
   function runtimeSources(): Pending[] {
     return [
       runtimeSource("KILO_PERMISSION", Flag.KILO_PERMISSION, "Runtime permission overlay."),
-      runtimeSource("KILO_DISABLE_AUTOCOMPACT", process.env.KILO_DISABLE_AUTOCOMPACT, "Disables automatic compaction."),
-      runtimeSource("KILO_DISABLE_PRUNE", process.env.KILO_DISABLE_PRUNE, "Disables tool-output pruning."),
+      runtimeSource("KILO_DISABLE_AUTOCOMPACT", readOynxEnv("OYNX_DISABLE_AUTOCOMPACT", "KILO_DISABLE_AUTOCOMPACT"), "Disables automatic compaction."),
+      runtimeSource("KILO_DISABLE_PRUNE", readOynxEnv("OYNX_DISABLE_PRUNE", "KILO_DISABLE_PRUNE"), "Disables tool-output pruning."),
     ].filter((item): item is Pending => item !== undefined)
   }
 

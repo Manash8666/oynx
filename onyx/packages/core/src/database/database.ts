@@ -9,6 +9,7 @@ import { isAbsolute, join } from "path"
 import { existsSync } from "fs" // onyx_change
 import { DbPreflight } from "../oynx/db-preflight" // onyx_change
 import { ensure as compat } from "../oynx/database-compat" // onyx_change
+import { readOynxEnv } from "../oynx/env"
 import { DatabaseMigration } from "./migration"
 import { InstallationChannel } from "../installation/version"
 import { makeGlobalNode } from "../effect/app-node"
@@ -52,10 +53,11 @@ export function path() {
     if (Flag.KILO_DB === ":memory:" || isAbsolute(Flag.KILO_DB)) return Flag.KILO_DB
     return join(Global.Path.data, Flag.KILO_DB)
   }
+  const disableChannelDb = readOynxEnv("OYNX_DISABLE_CHANNEL_DB", "KILO_DISABLE_CHANNEL_DB")
   if (
     ["latest", "beta", "prod"].includes(InstallationChannel) ||
-    process.env.KILO_DISABLE_CHANNEL_DB === "1" ||
-    process.env.KILO_DISABLE_CHANNEL_DB === "true"
+    disableChannelDb === "1" ||
+    disableChannelDb === "true"
   )
     return join(Global.Path.data, "kilo.db")
   // onyx_change start - kilo-branded dev-channel db name, falling back to a pre-existing opencode-named db

@@ -1,3 +1,4 @@
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import { cmd } from "@/cli/cmd/cmd"
 import { type rpc } from "../tui/worker"
 import path from "path"
@@ -124,7 +125,7 @@ async function input(value?: string) {
 
 export function resolveThreadDirectory(project?: string, envPWD = process.env.PWD, cwd = process.cwd()) {
   // onyx_change start - ignore stale PWD from wrappers such as `bun --cwd`, except kilo-dev's caller cwd
-  const dev = process.env.KILO_DEV_CWD
+  const dev = readOynxEnv("OYNX_DEV_CWD", "KILO_DEV_CWD")
   const real = Filesystem.resolve(cwd)
   const root = dev
     ? Filesystem.resolve(dev)

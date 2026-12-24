@@ -1,3 +1,4 @@
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import { Bus } from "@/bus"
 import { BusEvent } from "@/bus/bus-event"
 import { InstanceState } from "@/effect/instance-state"
@@ -370,7 +371,7 @@ export namespace BackgroundProcess {
   }
 
   function infer() {
-    return Flag.KILO_CLIENT === "cli" && process.env.KILO_BACKGROUND_PROCESS_PORTS === "true"
+    return Flag.KILO_CLIENT === "cli" && readOynxEnv("OYNX_BACKGROUND_PROCESS_PORTS", "KILO_BACKGROUND_PROCESS_PORTS") === "true"
   }
 
   function update(active: Active, ports?: number[]) {

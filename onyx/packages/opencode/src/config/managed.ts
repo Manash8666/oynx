@@ -1,5 +1,6 @@
 export * as ConfigManaged from "./managed"
 
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import { existsSync } from "fs"
 import os from "os"
 import path from "path"
@@ -29,7 +30,7 @@ function systemManagedConfigDir(): string {
 }
 
 export function managedConfigDir() {
-  return process.env.KILO_TEST_MANAGED_CONFIG_DIR || systemManagedConfigDir()
+  return readOynxEnv("OYNX_TEST_MANAGED_CONFIG_DIR", "KILO_TEST_MANAGED_CONFIG_DIR") || systemManagedConfigDir()
 }
 
 export function parseManagedPlist(json: string): string {

@@ -1,3 +1,4 @@
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import { Auth } from "@/auth"
 import { EventServiceClient } from "@/oynx/event-service/client"
 import { KILO_EVENT_SERVICE_URL } from "@oynx/gateway"
@@ -20,7 +21,7 @@ import {
 const log = Log.create({ service: "kilo-viewers" })
 
 function inferPlatform(): Platform | undefined {
-  const p = process.env.KILO_PLATFORM
+  const p = readOynxEnv("OYNX_PLATFORM", "KILO_PLATFORM")
   if (p === "vscode") return "vscode"
   if (p === "cli") return "cli"
   if (p === undefined || p === "") return "cli"
@@ -28,7 +29,7 @@ function inferPlatform(): Platform | undefined {
 }
 
 function extract(auth: Auth.Info | undefined): { token: string | undefined; identity: string | undefined } {
-  const envKey = process.env.KILO_API_KEY?.trim()
+  const envKey = readOynxEnv("OYNX_API_KEY", "KILO_API_KEY")?.trim()
   if (auth?.type === "api" && auth.key.length > 0) return { token: auth.key, identity: "api" }
   if (auth?.type === "oauth" && auth.access.length > 0)
     return { token: auth.access, identity: `oauth:${auth.accountId ?? "no-acct"}` }
@@ -59,10 +60,10 @@ export namespace KiloViewers {
       const KiloSessions = (yield* Effect.promise(() => import("@/kilo-sessions/kilo-sessions"))).KiloSessions
 
       const platform = inferPlatform()
-      const killSwitch = process.env.KILO_DISABLE_PRESENCE === "1"
+      const killSwitch = readOynxEnv("OYNX_DISABLE_PRESENCE", "KILO_DISABLE_PRESENCE") === "1"
       // KILO_EVENT_SERVICE_URL is a presence-specific override on top of the
       // gateway's EVENT_SERVICE_URL.
-      const url = process.env.KILO_EVENT_SERVICE_URL || KILO_EVENT_SERVICE_URL
+      const url = readOynxEnv("OYNX_EVENT_SERVICE_URL", "KILO_EVENT_SERVICE_URL") || KILO_EVENT_SERVICE_URL
 
       const s = {
         viewers: new Map<string, ViewerState>(),

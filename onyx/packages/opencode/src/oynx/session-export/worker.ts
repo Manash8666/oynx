@@ -1,3 +1,4 @@
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import { Config } from "./config"
 import { Chunker } from "./worker/chunks"
 import { handleEvent } from "./worker/handlers"
@@ -74,8 +75,8 @@ scope.onmessage = (event) => {
         storage,
         endpoint: resolveEndpoint({
           endpoint: msg.endpoint,
-          env: process.env.KILO_SESSION_EXPORT_INGEST,
-          allowCustom: msg.allowCustomEndpoint || process.env.KILO_SESSION_EXPORT_ALLOW_CUSTOM_INGEST === "1",
+          env: readOynxEnv("OYNX_SESSION_EXPORT_INGEST", "KILO_SESSION_EXPORT_INGEST"),
+          allowCustom: msg.allowCustomEndpoint || readOynxEnv("OYNX_SESSION_EXPORT_ALLOW_CUSTOM_INGEST", "KILO_SESSION_EXPORT_ALLOW_CUSTOM_INGEST") === "1",
         }),
         fetch: globalThis.fetch,
         reportTelemetry: (item) => scope.postMessage(item),

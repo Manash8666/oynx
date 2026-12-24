@@ -1,3 +1,4 @@
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import fs from "node:fs/promises"
 import type { FileHandle } from "node:fs/promises"
 import os from "node:os"
@@ -228,7 +229,7 @@ async function runItem(state: Worker, item: ClientEvalPlanItem): Promise<void> {
     KILO_AUTH_CONTENT: JSON.stringify(resolved.auth),
     KILO_DISABLE_SESSION_INGEST: "1",
     KILO_API_URL: KILO_API_BASE,
-    ...(process.env.KILO_AI_GATEWAY_URL ? { KILO_AI_GATEWAY_URL: process.env.KILO_AI_GATEWAY_URL } : {}),
+    ...(readOynxEnv("OYNX_AI_GATEWAY_URL", "KILO_AI_GATEWAY_URL") ? { KILO_AI_GATEWAY_URL: readOynxEnv("OYNX_AI_GATEWAY_URL", "KILO_AI_GATEWAY_URL") } : {}),
     ...(state.input.organizationId ? { KILO_ORG_ID: state.input.organizationId } : {}),
     EVAL_TIMEOUT_MS: String(resolved.case.timeoutMs),
     NO_COLOR: "1",

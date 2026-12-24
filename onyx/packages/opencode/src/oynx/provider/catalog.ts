@@ -1,10 +1,11 @@
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import type { Auth } from "@/auth"
 import { fetchDefaultModel, getKiloUrlFromToken, KILO_API_BASE } from "@oynx/gateway"
 
 type Options = { kilocodeOrganizationId?: string; baseURL?: string; apiKey?: string; kilocodeToken?: string }
 
 export function token(options: Options | undefined, info: Auth.Info | undefined) {
-  if (process.env.KILO_API_KEY) return process.env.KILO_API_KEY
+  if (readOynxEnv("OYNX_API_KEY", "KILO_API_KEY")) return readOynxEnv("OYNX_API_KEY", "KILO_API_KEY")
   if (info?.type === "oauth") return info.access
   if (info?.type === "api") return info.key
   if (options?.kilocodeToken != null) return options.kilocodeToken
@@ -19,7 +20,7 @@ function scoped(url: string) {
 
 export function organization(options: Options | undefined, info: Auth.Info | undefined) {
   return (
-    process.env.KILO_ORG_ID ||
+    readOynxEnv("OYNX_ORG_ID", "KILO_ORG_ID") ||
     (info?.type === "oauth" ? info.accountId : undefined) ||
     options?.kilocodeOrganizationId ||
     scoped(getKiloUrlFromToken(options?.baseURL ?? "", token(options, info) ?? ""))

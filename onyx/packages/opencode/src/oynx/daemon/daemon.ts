@@ -1,3 +1,4 @@
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import path from "path"
 import { existsSync } from "fs"
 import { spawn } from "child_process"
@@ -87,11 +88,11 @@ export namespace Daemon {
   export type Identity = Pick<State, "pid" | "startedAt">
 
   function root() {
-    return process.env.KILO_TEST_DAEMON_STATE_DIR ?? Global.Path.state
+    return readOynxEnv("OYNX_TEST_DAEMON_STATE_DIR", "KILO_TEST_DAEMON_STATE_DIR") ?? Global.Path.state
   }
 
   function logs() {
-    return process.env.KILO_TEST_DAEMON_LOG_DIR ?? Global.Path.log
+    return readOynxEnv("OYNX_TEST_DAEMON_LOG_DIR", "KILO_TEST_DAEMON_LOG_DIR") ?? Global.Path.log
   }
 
   export function file() {

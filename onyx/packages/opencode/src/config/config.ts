@@ -1,3 +1,4 @@
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import { LayerNode } from "@opencode-ai/core/effect/layer-node"
 import { httpClient } from "@opencode-ai/core/effect/app-node-platform"
 import { serviceUse } from "@opencode-ai/core/effect/service-use"
@@ -898,13 +899,14 @@ const layer = Layer.effect(
           // onyx_change end
         }
 
-        if (process.env.KILO_CONFIG_CONTENT) {
+        const configContent = readOynxEnv("OYNX_CONFIG_CONTENT", "KILO_CONFIG_CONTENT")
+        if (configContent) {
           // onyx_change start - capture KILO_CONFIG_CONTENT parse failures as warnings
           const source = "KILO_CONFIG_CONTENT"
           yield* merge(
             source,
             yield* loadConfig(
-              process.env.KILO_CONFIG_CONTENT,
+              configContent,
               {
                 dir: ctx.directory,
                 source,

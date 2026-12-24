@@ -1,3 +1,4 @@
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import { Effect } from "effect"
 import type { Argv } from "yargs"
 import { UI } from "../ui"
@@ -173,7 +174,7 @@ import { enabled as prEnabled } from "@/kilo-sessions/pr-link"
 const NO_SESSION = "No session specified. Pass --session <id> or set KILO_SESSION_ID."
 
 function resolveSessionId(explicit?: string): string | undefined {
-  return explicit?.trim() || process.env.KILO_SESSION_ID?.trim() || process.env.KILO_SESSION?.trim() || undefined
+  return explicit?.trim() || readOynxEnv("OYNX_SESSION_ID", "KILO_SESSION_ID")?.trim() || readOynxEnv("OYNX_SESSION", "KILO_SESSION")?.trim() || undefined
 }
 
 export const prLinkHandler = Effect.fn("Cli.pr.link")(function* (args: { url: string; session?: string }) {

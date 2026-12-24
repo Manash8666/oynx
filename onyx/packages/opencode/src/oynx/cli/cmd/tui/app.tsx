@@ -5,6 +5,7 @@
  * via thin integration points so the upstream diff stays minimal.
  */
 
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import { createEffect, createMemo, on, onCleanup } from "solid-js"
 import { useKeyboard, useRenderer } from "@opentui/solid"
 import { resolveRenderLib, TextAttributes } from "@opentui/core"
@@ -80,7 +81,7 @@ export function useSessionEffects(deps: {
   sync: ReturnType<typeof useSync>
 }) {
   useLinkInteractions()
-  const pty = process.env.KILO_PTY_ID
+  const pty = readOynxEnv("OYNX_PTY_ID", "KILO_PTY_ID")
   const viewerId = crypto.randomUUID()
   const renderer = useRenderer()
   const session = createMemo(() => (deps.route.data.type === "session" ? deps.route.data.sessionID : undefined))
@@ -88,7 +89,7 @@ export function useSessionEffects(deps: {
   const meta = { prev: "" }
 
   KiloTerminalActivity.use({
-    enabled: process.env.KILO_TERMINAL_ACTIVITY,
+    enabled: readOynxEnv("OYNX_TERMINAL_ACTIVITY", "KILO_TERMINAL_ACTIVITY"),
     session,
     data: deps.sync.data,
     subscribe: (handler) =>

@@ -1,3 +1,4 @@
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import type { Argv } from "yargs"
 import type { Auth } from "@/auth"
 import * as Log from "@opencode-ai/core/util/log"
@@ -57,7 +58,7 @@ export namespace KiloCli {
       .command(WorktreeCommand)
       .command(UnslopCommand)
       .command(PentagiCommand)
-    if (process.env.KILO_PTY_SMOKE === "1") cli.command(PtySmokeCommand)
+    if (readOynxEnv("OYNX_PTY_SMOKE", "KILO_PTY_SMOKE") === "1") cli.command(PtySmokeCommand)
     if (InstallationBuildKind !== "release") cli.command(DevSetupCommand).command(DevAliasCommand)
     // Safe self-reference: `cli` is a typed parameter and yargs `.command()` returns the same
     // instance, so the help command can resolve the fully-built root at handler time. This also

@@ -1,3 +1,4 @@
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import type {
   IndexingConfigInput,
   IndexingTelemetryEvent,
@@ -161,7 +162,7 @@ export namespace IndexingWorker {
               root,
               config,
               baselineDirectory,
-              lancedbPath: process.env.KILO_LANCEDB_PATH,
+              lancedbPath: readOynxEnv("OYNX_LANCEDB_PATH", "KILO_LANCEDB_PATH"),
             },
           },
           (message) => {

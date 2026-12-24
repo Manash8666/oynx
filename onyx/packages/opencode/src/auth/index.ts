@@ -1,3 +1,4 @@
+import { readOynxEnv } from "@opencode-ai/core/oynx/env"
 import { LayerNode } from "@opencode-ai/core/effect/layer-node"
 import path from "path"
 import { Effect, Layer, Record, Result, Schema, Context } from "effect"
@@ -58,9 +59,10 @@ const layer = Layer.effect(
     const decode = Schema.decodeUnknownOption(Info)
 
     const all = Effect.fn("Auth.all")(function* () {
-      if (process.env.KILO_AUTH_CONTENT) {
+      const authContent = readOynxEnv("OYNX_AUTH_CONTENT", "KILO_AUTH_CONTENT")
+      if (authContent) {
         try {
-          return JSON.parse(process.env.KILO_AUTH_CONTENT)
+          return JSON.parse(authContent)
         } catch (err) {}
       }
 
